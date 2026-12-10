@@ -125,7 +125,11 @@ TANIMLAR = [
      {"ders_kodlari": ["CEC118", "CPE212", "BSM302", "CPE306", "OMD306", "OMD312"]}, None),
 ]
 
-OLUMSUZ = r"(hayır|olamaz|olamıyor|alamaz|alamıyor|uygun değil|mümkün değil|sağlamıyor|sağlanmıyor|tamamlanmamış|kazanamad|hak kazanmad)"
+# Türkçe olumsuzluk ekleri (-ma/-me, -amaz/-emez) için kökler; ilk sürüm "mezun olmamaktan",
+# "tamamlamadı" gibi doğru cevapları kaçırdığı için genişletildi (deney sonrası puanlayıcı denetimi).
+OLUMSUZ = (r"(hayır|olamaz|olamıyor|olamayacak|olmama|alamaz|alamıyor|alamayacak|uygun değil|uygun olmayan|"
+           r"mümkün değil|sağlamıyor|sağlanmıyor|sağlamad|sağlanmad|tamamlanmamış|tamamlamad|tamamlanmad|"
+           r"karşılamıyor|karşılanmıyor|kazanamad|hak kazanmad|\bno\b)")
 OLUMLU = r"(evet|olabilir|alabilir|uygundur|uygun|sağlıyor|sağlanıyor|hak kazand|mümkün)"
 
 

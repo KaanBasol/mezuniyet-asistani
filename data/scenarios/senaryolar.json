@@ -1,6 +1,6 @@
 {
  "olumlu_deseni": "(evet|olabilir|alabilir|uygundur|uygun|sağlıyor|sağlanıyor|hak kazand|mümkün)",
- "olumsuz_deseni": "(hayır|olamaz|olamıyor|alamaz|alamıyor|uygun değil|mümkün değil|sağlamıyor|sağlanmıyor|tamamlanmamış|kazanamad|hak kazanmad)",
+ "olumsuz_deseni": "(hayır|olamaz|olamıyor|olamayacak|olmama|alamaz|alamıyor|alamayacak|uygun değil|uygun olmayan|mümkün değil|sağlamıyor|sağlanmıyor|sağlamad|sağlanmad|tamamlanmamış|tamamlamad|tamamlanmad|karşılamıyor|karşılanmıyor|kazanamad|hak kazanmad|\\bno\\b)",
  "senaryolar": [
   {
    "id": "SNR01",

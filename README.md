@@ -57,7 +57,27 @@ Modeller [Ollama](https://ollama.com) ile yerelde çalıştırılır.
       deney (`scripts/deney.py`), analiz (`scripts/analiz.py` → `experiments/results/rapor.md`)
 - [x] Adım 8 — FastAPI sunucusu (`api/main.py`); toplam 73 test
 - [~] Adım 9 — Flutter mobil prototip kaynak kodu (`mobil/`; Flutter SDK kurulunca derlenecek)
-- [ ] Adım 10 — Bulguların raporlanması
+- [x] Adım 10 — İlk tam deney (450 çalıştırma) ve analiz raporu
+- [ ] Adım 11 — Örneklemin elle doğrulanması, bulguların tez/rapor metnine aktarılması
+
+## İlk deney sonuçları (450 çalıştırma, 2026-12-10)
+
+| Model | Kural uygulama doğruluğu | Araç çağırma başarısı | Ortanca yanıt süresi | Bellek |
+|---|---|---|---|---|
+| LFM3-1.7B | %51,3 | %54,7 | 4,3 sn | 1,2 GB |
+| Qwen2.5-1.5B-Instruct | %36,7 | %39,3 | 2,6 sn | 1,3 GB |
+| Gemma 3 1B IT | %23,3 | %18,7 | 2,5 sn | 0,9 GB |
+
+- En sık hata: Gemma'da **yanlış araç** (91/150; ör. var olmayan `mezun_kontrol` aracını uydurma),
+  Qwen'de **eksik araç çağırma** (53/150).
+- En zor kategori GNO ve başarısız dersler (Gemma %0); en kolay mezuniyet koşulları (LFM3 %77).
+- Elle incelenen örneklerde yorum hataları görüldü (ör. "GANO 2,56, 2,00'yi aşmıyor").
+- 50 senaryoda bilgi getirme Recall@5 = 0,753 (geliştirme setinde 0,923).
+- Ayrıntılar: [`experiments/results/rapor.md`](experiments/results/rapor.md)
+
+> Puanlama otomatiktir (`src/deney/puanlama.py`). İlk denetimde bazı Türkçe olumsuz kalıplar
+> ("mezun olmamaktan") kaçırılıyordu; kalıplar genişletildi ve tüm kayıtlar `scripts/yeniden_puanla.py`
+> ile yeniden puanlandı. Raporlamadan önce rastgele bir örneklemin elle kontrol edilmesi önerilir.
 
 ## Deneyi çalıştırma
 
