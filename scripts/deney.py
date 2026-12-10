@@ -53,6 +53,35 @@ def bellek_olcumu(model):
     return {"bellek_bayt": None, "ekran_karti_bellek_bayt": None}
 
 
+SICAK_ESIK, SERIN_ESIK = 78, 65   # °C: ekran kartı bu sıcaklığa ulaşınca mola, buna inince devam
+ARA_BEKLEME_SN = 1.5               # her çalıştırma arasında kısa dinlenme
+UZUN_MOLA_HER, UZUN_MOLA_SN = 50, 120
+
+
+def gpu_sicakligi():
+    import subprocess
+    try:
+        c = subprocess.run(["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader,nounits"],
+                           capture_output=True, text=True, timeout=10)
+        return int(c.stdout.strip().splitlines()[0])
+    except Exception:
+        return None
+
+
+def serinlet(yapilan_sayisi):
+    """Dizüstü bilgisayarın aşırı ısınmasını önler. Molalar ölçüm dışındadır; yanıt sürelerini etkilemez."""
+    time.sleep(ARA_BEKLEME_SN)
+    if yapilan_sayisi and yapilan_sayisi % UZUN_MOLA_HER == 0:
+        print(f"  ~ {UZUN_MOLA_HER} çalıştırma tamamlandı, {UZUN_MOLA_SN} sn soğuma molası", flush=True)
+        time.sleep(UZUN_MOLA_SN)
+    s = gpu_sicakligi()
+    if s is not None and s >= SICAK_ESIK:
+        print(f"  ~ ekran kartı {s}°C, {SERIN_ESIK}°C altına inene kadar mola", flush=True)
+        while (s := gpu_sicakligi()) is not None and s > SERIN_ESIK:
+            time.sleep(15)
+        print(f"  ~ {s}°C, devam", flush=True)
+
+
 def modeli_bosalt(model):
     try:
         ollama.generate(model=model, prompt="", keep_alive=0)
@@ -83,7 +112,7 @@ def main():
             yapilan.add((r["model"], r["senaryo_id"], r["tekrar"]))
 
     toplam = len(modeller) * len(senaryolar) * len(tohumlar)
-    sayac = 0
+    sayac = bu_oturumda = 0
     t_bas = time.perf_counter()
     for model in modeller:
         for m in modeller:
@@ -96,6 +125,8 @@ def main():
                 sayac += 1
                 if (model, s["id"], tekrar) in yapilan:
                     continue
+                bu_oturumda += 1
+                serinlet(bu_oturumda)
                 k = cevapla(model, s["soru"], s["ogrenci_id"], getirme[s["id"]]["parcalar"], secenekler)
                 p = puanla(k, s, veri["olumlu_deseni"], veri["olumsuz_deseni"])
                 kayit = {"model": model, "senaryo_id": s["id"], "kategori": s["kategori"], "tekrar": tekrar,
