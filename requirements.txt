@@ -1,0 +1,17 @@
+# Dil modeli istemcisi
+ollama
+
+# RAG
+pymupdf
+chromadb
+sentence-transformers
+
+# Analiz
+pandas
+
+# API
+fastapi
+uvicorn
+
+# Test
+pytest
