@@ -116,8 +116,14 @@ def dusunme_destegi(model: str) -> bool:
 def _sohbet(model: str, sistem: str, soru: str, secenekler: dict | None, maks_belirtec: int) -> tuple[str, dict]:
     t0 = time.perf_counter()
     ek = {"think": False} if dusunme_destegi(model) else {}
-    r = ollama.chat(model=model, **ek, options={**(secenekler or SECENEKLER), "num_predict": maks_belirtec}, messages=[
-        {"role": "system", "content": sistem}, {"role": "user", "content": soru}])
+    try:
+        r = ollama.chat(model=model, **ek, options={**(secenekler or SECENEKLER), "num_predict": maks_belirtec},
+                        messages=[{"role": "system", "content": sistem}, {"role": "user", "content": soru}])
+    except ollama.ResponseError as e:
+        # Ör. "token repeat limit reached": model aynı belirteci döngüyle tekrarladı; Ollama üretimi kesti.
+        # Bu bir model davranışıdır: deney durmaz, boş çıktı olarak kaydedilir.
+        return "", {"sure_sn": round(time.perf_counter() - t0, 3), "girdi_belirtec": None,
+                    "cikti_belirtec": None, "uretim_hatasi": str(e.error)[:200]}
     return r.message.content, {
         "sure_sn": round(time.perf_counter() - t0, 3),
         "girdi_belirtec": r.prompt_eval_count, "cikti_belirtec": r.eval_count,
