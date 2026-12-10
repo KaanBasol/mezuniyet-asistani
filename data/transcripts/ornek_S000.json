@@ -1,0 +1,39 @@
+{
+  "ogrenci_id": "S000",
+  "aciklama": "Format örneği: 2. sınıfı bitirmiş, bir dersten kalmış, bir dersi tekrar ederek geçmiş öğrenci",
+  "program": "Bilgisayar Mühendisliği (%30 İngilizce)",
+  "giris_yili": 2024,
+  "tamamlanan_yariyil": 4,
+  "dersler": [
+    {"kod": "BSM101", "yariyil": 1, "donem": "guz", "harf": "BA"},
+    {"kod": "CPE103", "yariyil": 1, "donem": "guz", "harf": "BB"},
+    {"kod": "FIZ195", "yariyil": 1, "donem": "guz", "harf": "CC"},
+    {"kod": "FOL183", "yariyil": 1, "donem": "guz", "harf": "AA"},
+    {"kod": "KIM195", "yariyil": 1, "donem": "guz", "harf": "CB"},
+    {"kod": "MAT195", "yariyil": 1, "donem": "guz", "harf": "FF"},
+    {"kod": "TUR181", "yariyil": 1, "donem": "guz", "harf": "AA"},
+
+    {"kod": "BSM104", "yariyil": 2, "donem": "bahar", "harf": "BB"},
+    {"kod": "CEC118", "yariyil": 2, "donem": "bahar", "harf": "DC"},
+    {"kod": "FIZ196", "yariyil": 2, "donem": "bahar", "harf": "CC"},
+    {"kod": "FOL184", "yariyil": 2, "donem": "bahar", "harf": "BA"},
+    {"kod": "MAT196", "yariyil": 2, "donem": "bahar", "harf": "CB"},
+    {"kod": "MAT198", "yariyil": 2, "donem": "bahar", "harf": "BB"},
+    {"kod": "TUR182", "yariyil": 2, "donem": "bahar", "harf": "AA"},
+
+    {"kod": "MAT195", "yariyil": 3, "donem": "guz", "harf": "CC"},
+    {"kod": "AIT181", "yariyil": 3, "donem": "guz", "harf": "AA"},
+    {"kod": "BSM203", "yariyil": 3, "donem": "guz", "harf": "BB"},
+    {"kod": "BSM205", "yariyil": 3, "donem": "guz", "harf": "DD"},
+    {"kod": "CPE207", "yariyil": 3, "donem": "guz", "harf": "BA"},
+    {"kod": "CPE209", "yariyil": 3, "donem": "guz", "harf": "CB"},
+    {"kod": "FOL281", "yariyil": 3, "donem": "guz", "harf": "BB"},
+
+    {"kod": "AIT182", "yariyil": 4, "donem": "bahar", "harf": "AA"},
+    {"kod": "BSM204", "yariyil": 4, "donem": "bahar", "harf": "CC"},
+    {"kod": "BSM206", "yariyil": 4, "donem": "bahar", "harf": "BB"},
+    {"kod": "CPE210", "yariyil": 4, "donem": "bahar", "harf": "BA"},
+    {"kod": "CPE212", "yariyil": 4, "donem": "bahar", "harf": "AA"},
+    {"kod": "FOL282", "yariyil": 4, "donem": "bahar", "harf": "BB"}
+  ]
+}

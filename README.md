@@ -48,7 +48,7 @@ Modeller [Ollama](https://ollama.com) ile yerelde çalıştırılır.
 - [x] Adım 0 — Proje kurulumu
 - [x] Adım 1 — Yönetmelik ve müfredat belgelerinin toplanması
 - [x] Adım 2 — Müfredatın `mufredat.json` olarak yapılandırılması (`scripts/build_mufredat.py`)
-- [ ] Adım 3 — Hesaplama araçları ve birim testleri
+- [x] Adım 3 — Hesaplama araçları ve birim testleri (6 araç, 34 test: `python -m pytest`)
 - [ ] Adım 4 — Sentetik transkript üretici
 - [ ] Adım 5 — RAG (bilgi getirme) sistemi
 - [ ] Adım 6 — İlk uçtan uca ajan demosu
