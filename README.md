@@ -50,6 +50,28 @@ Modeller [Ollama](https://ollama.com) ile yerelde çalıştırılır.
 - [x] Adım 2 — Müfredatın `mufredat.json` olarak yapılandırılması (`scripts/build_mufredat.py`)
 - [x] Adım 3 — Hesaplama araçları ve birim testleri (6 araç, 34 test: `python -m pytest`)
 - [x] Adım 4 — Sentetik transkript üretici (30 öğrenci, 5 profil: `scripts/uret_transkriptler.py`)
-- [ ] Adım 5 — RAG (bilgi getirme) sistemi
-- [ ] Adım 6 — İlk uçtan uca ajan demosu
-- [ ] Adım 7 — Test senaryoları ve deney düzeneği
+- [x] Adım 5 — RAG: 111 madde parçası, BGE-M3 (Ollama, CPU) + ChromaDB; geliştirme setinde
+      **Recall@5 = 0.923** (`scripts/rag_kur.py`)
+- [x] Adım 6 — Ortak JSON araç çağırma biçimli ajan (`src/agent/ajan.py`, `scripts/demo.py`)
+- [x] Adım 7 — 50 senaryo (`scripts/uret_senaryolar.py`), puanlama (`src/deney/puanlama.py`),
+      deney (`scripts/deney.py`), analiz (`scripts/analiz.py` → `experiments/results/rapor.md`)
+- [x] Adım 8 — FastAPI sunucusu (`api/main.py`); toplam 73 test
+- [ ] Adım 9 — Flutter mobil prototip
+- [ ] Adım 10 — Bulguların raporlanması
+
+## Deneyi çalıştırma
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe" pull bge-m3   # bir kez
+.\.venv\Scripts\python.exe scripts\rag_kur.py      # indeks + Recall@5
+.\.venv\Scripts\python.exe scripts\deney.py        # 450 çalıştırma (kaldığı yerden devam eder)
+.\.venv\Scripts\python.exe scripts\analiz.py       # tablolar ve grafikler
+.\.venv\Scripts\python.exe -m uvicorn api.main:app --host 0.0.0.0 --port 8000
+```
+
+### Yöntemle ilgili notlar
+- **Ortak araç çağırma biçimi:** Gemma 3 1B, Ollama'da yerleşik araç çağırmayı desteklemediği için üç modele de
+  aynı JSON biçimi sistem yönergesiyle verilir ve Python tarafında ayrıştırılıp doğrulanır (formdaki risk 4 B planı).
+- **Düşünme modu:** LFM3 "düşünme" destekler, diğerleri desteklemez; eşit koşul için kapatılmıştır.
+- **Ölçme yönergesi** taranmış PDF olduğu için elle metne aktarılmıştır (`data/processed/olcme_degerlendirme_yonergesi.txt`, risk 1 B planı).
+- **GANO ağırlığı:** AKTS kullanılmıştır (Yönetmelik Madde 26); danışmanla teyit edilmelidir.

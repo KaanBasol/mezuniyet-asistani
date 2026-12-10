@@ -14,6 +14,7 @@ import ast
 import json
 import re
 import time
+from functools import lru_cache
 
 import ollama
 
@@ -25,6 +26,9 @@ MODELLER = {
     "Gemma-3-1B-IT": "gemma3:1b",
 }
 SECENEKLER = {"temperature": 0, "seed": 42, "num_ctx": 8192}
+# Küçük modeller bazen durmadan üretmeye devam eder; her adım için üst sınır konur.
+ARAC_ADIMI_MAKS_BELIRTEC = 200
+CEVAP_ADIMI_MAKS_BELIRTEC = 400
 
 
 def _arac_listesi() -> str:
@@ -50,8 +54,7 @@ ARAÇLAR (? işaretli parametre isteğe bağlıdır):
 
 Cevabın YALNIZCA tek bir JSON nesnesi olsun, başka hiçbir şey yazma. Biçim:
 {{"arac": "<araç adı>", "parametreler": {{...}}}}
-Örnek: {{"arac": "on_kosul_kontrol", "parametreler": {{"ogrenci_id": "S000", "ders_kodu": "BSM208"}}}}
-Soru hiçbir hesaplama gerektirmiyorsa: {{"arac": "yok", "parametreler": {{}}}}"""
+Örnek: {{"arac": "on_kosul_kontrol", "parametreler": {{"ogrenci_id": "S000", "ders_kodu": "BSM208"}}}}"""
 
 CEVAP_SISTEM = """Sen Karabük Üniversitesi Bilgisayar Mühendisliği öğrencilerine yardım eden bir akademik danışman asistanısın.
 Öğrencinin sorusunu, aşağıdaki ARAÇ SONUCU ve YÖNETMELİK MADDELERİNE dayanarak Türkçe, kısa ve net cevapla.
@@ -101,9 +104,19 @@ def arac_cagrisini_ayristir(metin: str) -> dict:
     return {"durum": "basarisiz", "arac": None, "parametreler": {}}
 
 
-def _sohbet(model: str, sistem: str, soru: str, secenekler: dict | None = None) -> tuple[str, dict]:
+@lru_cache(maxsize=None)
+def dusunme_destegi(model: str) -> bool:
+    """LFM3 gibi 'düşünen' modellerde düşünme modu vardır; adil karşılaştırma için kapatılır."""
+    try:
+        return "thinking" in (ollama.show(model).capabilities or [])
+    except Exception:
+        return False
+
+
+def _sohbet(model: str, sistem: str, soru: str, secenekler: dict | None, maks_belirtec: int) -> tuple[str, dict]:
     t0 = time.perf_counter()
-    r = ollama.chat(model=model, options=secenekler or SECENEKLER, messages=[
+    ek = {"think": False} if dusunme_destegi(model) else {}
+    r = ollama.chat(model=model, **ek, options={**(secenekler or SECENEKLER), "num_predict": maks_belirtec}, messages=[
         {"role": "system", "content": sistem}, {"role": "user", "content": soru}])
     return r.message.content, {
         "sure_sn": round(time.perf_counter() - t0, 3),
@@ -122,7 +135,8 @@ def cevapla(model: str, soru: str, ogrenci_id: str, parcalar: list[dict],
     t0 = time.perf_counter()
 
     ham1, olcum1 = _sohbet(model, ARAC_SISTEM.format(araclar=_arac_listesi(), maddeler=maddeler,
-                                                     ogrenci_id=ogrenci_id), soru, secenekler)
+                                                     ogrenci_id=ogrenci_id), soru, secenekler,
+                           ARAC_ADIMI_MAKS_BELIRTEC)
     cagri = arac_cagrisini_ayristir(ham1)
 
     if cagri["durum"] == "basarisiz":
@@ -134,7 +148,7 @@ def cevapla(model: str, soru: str, ogrenci_id: str, parcalar: list[dict],
 
     ham2, olcum2 = _sohbet(model, CEVAP_SISTEM.format(
         maddeler=maddeler, arac=cagri["arac"],
-        sonuc=json.dumps(sonuc, ensure_ascii=False, indent=1)), soru, secenekler)
+        sonuc=json.dumps(sonuc, ensure_ascii=False, indent=1)), soru, secenekler, CEVAP_ADIMI_MAKS_BELIRTEC)
 
     return {
         "model": model,

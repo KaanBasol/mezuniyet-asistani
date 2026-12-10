@@ -14,5 +14,7 @@
     "tekrar_tohumlari": [1, 2, 3],
     "not": "Üç tekrar arasındaki değişkenliğin incelenebilmesi için düşük sıcaklık (0.3) ve her tekrarda farklı, sabit tohum kullanılır."
   },
-  "arac_cagirma_bicimi": "Tüm modellerde ortak, sistem yönergesiyle tanımlanan JSON biçimi (src/agent/ajan.py)"
+  "arac_cagirma_bicimi": "Tüm modellerde ortak, sistem yönergesiyle tanımlanan JSON biçimi (src/agent/ajan.py)",
+  "dusunme_modu": "Kapalı (think=False). LFM3-1.7B düşünme (reasoning) destekler; Qwen2.5 ve Gemma 3'te bu mod yoktur. Eşit koşul için kapatılmıştır.",
+  "maks_uretim_belirteci": {"arac_adimi": 200, "cevap_adimi": 400}
 }

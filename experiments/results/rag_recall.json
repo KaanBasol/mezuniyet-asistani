@@ -1,0 +1,430 @@
+{
+  "k": 5,
+  "soru_sayisi": 26,
+  "recall@5": 0.923,
+  "isabet@5": 0.962,
+  "mrr": 0.745,
+  "ayrintilar": [
+    {
+      "soru": "Mezun olabilmek için not ortalamamın en az kaç olması lazım?",
+      "ilgili": [
+        "mezuniyet:4",
+        "olcme:11",
+        "yonetmelik:29"
+      ],
+      "getirilen": [
+        "olcme:11",
+        "yonetmelik:29",
+        "mezuniyet:4",
+        "yonetmelik:26",
+        "mezuniyet:5"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 1
+    },
+    {
+      "soru": "Lisans programından mezun olmak için toplam kaç AKTS gerekiyor?",
+      "ilgili": [
+        "mezuniyet:4"
+      ],
+      "getirilen": [
+        "mezuniyet:4",
+        "yonetmelik:4",
+        "yonetmelik:11",
+        "yonetmelik:10",
+        "yonetmelik:21"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 1
+    },
+    {
+      "soru": "Bir dönemde en fazla kaç AKTS ders alabilirim?",
+      "ilgili": [
+        "yonetmelik:21"
+      ],
+      "getirilen": [
+        "yaz_okulu:5",
+        "yonetmelik:21",
+        "yonetmelik:4",
+        "mezuniyet:4",
+        "yaz_okulu:8"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 2
+    },
+    {
+      "soru": "Ortalamam 3'ün üzerindeyse üst sınıftan ders seçebilir miyim?",
+      "ilgili": [
+        "yonetmelik:21"
+      ],
+      "getirilen": [
+        "yonetmelik:30",
+        "yonetmelik:20",
+        "yonetmelik:21",
+        "olcme:11",
+        "yonetmelik:23"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 3
+    },
+    {
+      "soru": "Son iki dönemde mezun olabilecek durumdaysam 40 AKTS'den fazla ders alabilir miyim?",
+      "ilgili": [
+        "yonetmelik:21"
+      ],
+      "getirilen": [
+        "mezuniyet:4",
+        "yonetmelik:21",
+        "yonetmelik:4",
+        "yaz_okulu:5",
+        "yonetmelik:11"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 2
+    },
+    {
+      "soru": "Güz döneminde kaldığım dersi bahar döneminde tekrar alabilir miyim?",
+      "ilgili": [
+        "yonetmelik:21"
+      ],
+      "getirilen": [
+        "yonetmelik:21",
+        "yaz_okulu:8",
+        "yaz_okulu:10",
+        "yaz_okulu:12",
+        "yaz_okulu:5"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 1
+    },
+    {
+      "soru": "Bir dersi tekrar aldığımda ortalamaya hangi not sayılır?",
+      "ilgili": [
+        "yaz_okulu:9",
+        "yonetmelik:21"
+      ],
+      "getirilen": [
+        "yonetmelik:26",
+        "olcme:10",
+        "olcme:11",
+        "olcme:9",
+        "yonetmelik:21"
+      ],
+      "recall": 0.5,
+      "isabet": true,
+      "ilk_dogru_sira": 5
+    },
+    {
+      "soru": "Genel not ortalaması nasıl hesaplanıyor, virgülden sonra kaç basamak yuvarlanıyor?",
+      "ilgili": [
+        "yonetmelik:26"
+      ],
+      "getirilen": [
+        "yonetmelik:26",
+        "olcme:8",
+        "olcme:9",
+        "olcme:11",
+        "olcme:4"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 1
+    },
+    {
+      "soru": "DC notu geçer not mu sayılıyor?",
+      "ilgili": [
+        "olcme:10"
+      ],
+      "getirilen": [
+        "olcme:10",
+        "olcme:9",
+        "olcme:11",
+        "yonetmelik:24",
+        "olcme:8"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 1
+    },
+    {
+      "soru": "Ortalamam 2'nin altına düştü, hangi dersleri tekrar almam gerekiyor?",
+      "ilgili": [
+        "olcme:11"
+      ],
+      "getirilen": [
+        "olcme:11",
+        "yonetmelik:21",
+        "yonetmelik:21",
+        "yonetmelik:23",
+        "yonetmelik:22"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 1
+    },
+    {
+      "soru": "Hangi harf notları dersten kaldığım anlamına geliyor?",
+      "ilgili": [
+        "olcme:10",
+        "olcme:9"
+      ],
+      "getirilen": [
+        "olcme:10",
+        "olcme:12",
+        "olcme:7",
+        "olcme:8",
+        "yonetmelik:21"
+      ],
+      "recall": 0.5,
+      "isabet": true,
+      "ilk_dogru_sira": 1
+    },
+    {
+      "soru": "Ham başarı notu 75 olursa mutlak değerlendirmede harf notum ne olur?",
+      "ilgili": [
+        "olcme:9"
+      ],
+      "getirilen": [
+        "olcme:8",
+        "olcme:9",
+        "olcme:7",
+        "olcme:12",
+        "olcme:10"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 2
+    },
+    {
+      "soru": "Final sınavından 50'nin altında alırsam bağıl değerlendirmeye girmeden kalır mıyım?",
+      "ilgili": [
+        "olcme:8"
+      ],
+      "getirilen": [
+        "olcme:8",
+        "olcme:9",
+        "olcme:4",
+        "olcme:10",
+        "olcme:8"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 1
+    },
+    {
+      "soru": "Vize ve finalin başarı notuna etkisi yüzde kaç?",
+      "ilgili": [
+        "olcme:7"
+      ],
+      "getirilen": [
+        "olcme:9",
+        "olcme:7",
+        "yonetmelik:26",
+        "olcme:10",
+        "yonetmelik:24"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 2
+    },
+    {
+      "soru": "Ön koşullu ders ne demek, nasıl alınır?",
+      "ilgili": [
+        "yonetmelik:20"
+      ],
+      "getirilen": [
+        "yonetmelik:20",
+        "yonetmelik:20",
+        "yonetmelik:21",
+        "mezuniyet:4",
+        "mezuniyet:16"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 1
+    },
+    {
+      "soru": "Derslere devam zorunluluğu yüzde kaç, devamsızlıktan kalırsam ne olur?",
+      "ilgili": [
+        "yonetmelik:22"
+      ],
+      "getirilen": [
+        "yonetmelik:22",
+        "yaz_okulu:9",
+        "yonetmelik:27",
+        "yonetmelik:21",
+        "yonetmelik:21"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 1
+    },
+    {
+      "soru": "Finale girmediysem bütünleme sınavına girebilir miyim?",
+      "ilgili": [
+        "yonetmelik:23"
+      ],
+      "getirilen": [
+        "yonetmelik:23",
+        "yonetmelik:23",
+        "olcme:9",
+        "yonetmelik:22",
+        "mezuniyet:16"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 1
+    },
+    {
+      "soru": "Mezuniyetime tek dersim kaldı, tek ders sınavına girebilir miyim?",
+      "ilgili": [
+        "yaz_okulu:10",
+        "yonetmelik:23"
+      ],
+      "getirilen": [
+        "yaz_okulu:10",
+        "yonetmelik:23",
+        "secmeli:7",
+        "yonetmelik:23",
+        "yonetmelik:22"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 1
+    },
+    {
+      "soru": "Dört yıllık bölümü en fazla kaç yılda bitirmem gerekiyor?",
+      "ilgili": [
+        "yonetmelik:10"
+      ],
+      "getirilen": [
+        "mezuniyet:4",
+        "yonetmelik:10",
+        "mezuniyet:5",
+        "mezuniyet:16",
+        "yonetmelik:9"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 2
+    },
+    {
+      "soru": "Kaydımı kaç dönem dondurabilirim?",
+      "ilgili": [
+        "yonetmelik:27"
+      ],
+      "getirilen": [
+        "yonetmelik:27",
+        "yonetmelik:27",
+        "yonetmelik:8",
+        "yonetmelik:21",
+        "yonetmelik:28"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 1
+    },
+    {
+      "soru": "Onur öğrencisi olmak için ortalamanın kaç olması gerekir?",
+      "ilgili": [
+        "mezuniyet:5"
+      ],
+      "getirilen": [
+        "yonetmelik:30",
+        "olcme:11",
+        "mezuniyet:5",
+        "yonetmelik:29",
+        "mezuniyet:4"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 3
+    },
+    {
+      "soru": "Yaz okulunda en fazla kaç ders alabilirim?",
+      "ilgili": [
+        "yaz_okulu:8"
+      ],
+      "getirilen": [
+        "yaz_okulu:8",
+        "yaz_okulu:7",
+        "yaz_okulu:5",
+        "yaz_okulu:8",
+        "yaz_okulu:12"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 1
+    },
+    {
+      "soru": "DC aldığım dersi ortalamamı yükseltmek için yaz okulunda alabilir miyim?",
+      "ilgili": [
+        "yaz_okulu:8"
+      ],
+      "getirilen": [
+        "yaz_okulu:12",
+        "yaz_okulu:8",
+        "yaz_okulu:8",
+        "yaz_okulu:9",
+        "yaz_okulu:5"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 2
+    },
+    {
+      "soru": "Yaz okulunda dersleri bitirirsem ne zaman mezun sayılırım?",
+      "ilgili": [
+        "yaz_okulu:11"
+      ],
+      "getirilen": [
+        "yaz_okulu:11",
+        "yaz_okulu:5",
+        "yaz_okulu:8",
+        "yaz_okulu:9",
+        "yaz_okulu:10"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 1
+    },
+    {
+      "soru": "Üniversite seçmeli dersleri not ortalamama etki ediyor mu?",
+      "ilgili": [
+        "secmeli:7"
+      ],
+      "getirilen": [
+        "yonetmelik:26",
+        "secmeli:5",
+        "secmeli:6",
+        "olcme:7",
+        "yonetmelik:20"
+      ],
+      "recall": 0.0,
+      "isabet": false,
+      "ilk_dogru_sira": null
+    },
+    {
+      "soru": "Toplam kaç tane üniversite seçmeli dersi alabilirim?",
+      "ilgili": [
+        "secmeli:6"
+      ],
+      "getirilen": [
+        "secmeli:5",
+        "secmeli:6",
+        "yonetmelik:20",
+        "secmeli:7",
+        "secmeli:2"
+      ],
+      "recall": 1.0,
+      "isabet": true,
+      "ilk_dogru_sira": 2
+    }
+  ]
+}

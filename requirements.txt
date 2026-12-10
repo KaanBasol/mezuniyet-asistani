@@ -15,3 +15,5 @@ uvicorn
 
 # Test
 pytest
+matplotlib
+tabulate
