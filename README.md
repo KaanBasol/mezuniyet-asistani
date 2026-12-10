@@ -56,7 +56,7 @@ Modeller [Ollama](https://ollama.com) ile yerelde çalıştırılır.
 - [x] Adım 7 — 50 senaryo (`scripts/uret_senaryolar.py`), puanlama (`src/deney/puanlama.py`),
       deney (`scripts/deney.py`), analiz (`scripts/analiz.py` → `experiments/results/rapor.md`)
 - [x] Adım 8 — FastAPI sunucusu (`api/main.py`); toplam 73 test
-- [ ] Adım 9 — Flutter mobil prototip
+- [~] Adım 9 — Flutter mobil prototip kaynak kodu (`mobil/`; Flutter SDK kurulunca derlenecek)
 - [ ] Adım 10 — Bulguların raporlanması
 
 ## Deneyi çalıştırma
