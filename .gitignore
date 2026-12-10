@@ -5,3 +5,4 @@ __pycache__/
 data/processed/chroma/
 *.gguf
 .env
+data/transcripts/Y[0-9][0-9][0-9].json

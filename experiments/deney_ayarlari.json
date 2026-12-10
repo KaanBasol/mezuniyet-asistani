@@ -1,0 +1,18 @@
+{
+  "aciklama": "Karşılaştırmalı deney ayarları (TÜBİTAK formu 2.4-2.5). Sonuçların tekrarlanabilirliği için kayıt altındadır.",
+  "modeller": {
+    "LFM3-1.7B": "lfm3:1.7b",
+    "Qwen2.5-1.5B-Instruct": "qwen2.5:1.5b",
+    "Gemma-3-1B-IT": "gemma3:1b"
+  },
+  "tekrar_sayisi": 3,
+  "getirilen_parca_sayisi": 5,
+  "vektorlestirme_modeli": "bge-m3 (Ollama, BAAI/bge-m3)",
+  "uretim_ayarlari": {
+    "temperature": 0.3,
+    "num_ctx": 8192,
+    "tekrar_tohumlari": [1, 2, 3],
+    "not": "Üç tekrar arasındaki değişkenliğin incelenebilmesi için düşük sıcaklık (0.3) ve her tekrarda farklı, sabit tohum kullanılır."
+  },
+  "arac_cagirma_bicimi": "Tüm modellerde ortak, sistem yönergesiyle tanımlanan JSON biçimi (src/agent/ajan.py)"
+}

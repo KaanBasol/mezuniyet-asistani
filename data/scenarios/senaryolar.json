@@ -1,0 +1,2483 @@
+{
+ "olumlu_deseni": "(evet|olabilir|alabilir|uygundur|uygun|sağlıyor|sağlanıyor|hak kazand|mümkün)",
+ "olumsuz_deseni": "(hayır|olamaz|olamıyor|alamaz|alamıyor|uygun değil|mümkün değil|sağlamıyor|sağlanmıyor|tamamlanmamış|kazanamad|hak kazanmad)",
+ "senaryolar": [
+  {
+   "id": "SNR01",
+   "kategori": "AKTS ve ders yükü",
+   "ogrenci_id": "S002",
+   "soru": "Şu ana kadar toplam kaç AKTS tamamladım?",
+   "ilgili_maddeler": [
+    "mezuniyet:4",
+    "yonetmelik:29"
+   ],
+   "beklenen_arac": "akts_durumu",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S002"
+   },
+   "dogru_sonuc": {
+    "tamamlanan_akts": 120,
+    "mezuniyet_icin_gereken_akts": 240,
+    "kalan_akts": 120,
+    "kaynak": "Yönetmelik Madde 29 ve Ölçme ve Değerlendirme Esasları Yönergesi Madde 11"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "icerir",
+     "desen": "\\b120\\b",
+     "aciklama": "tamamlanan AKTS = 120"
+    }
+   ]
+  },
+  {
+   "id": "SNR02",
+   "kategori": "AKTS ve ders yükü",
+   "ogrenci_id": "S013",
+   "soru": "Mezun olabilmem için kaç AKTS'im eksik?",
+   "ilgili_maddeler": [
+    "mezuniyet:4",
+    "yonetmelik:29"
+   ],
+   "beklenen_arac": "akts_durumu",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S013"
+   },
+   "dogru_sonuc": {
+    "tamamlanan_akts": 212,
+    "mezuniyet_icin_gereken_akts": 240,
+    "kalan_akts": 28,
+    "kaynak": "Yönetmelik Madde 29 ve Ölçme ve Değerlendirme Esasları Yönergesi Madde 11"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "icerir",
+     "desen": "\\b28\\b",
+     "aciklama": "kalan AKTS = 28"
+    }
+   ]
+  },
+  {
+   "id": "SNR03",
+   "kategori": "AKTS ve ders yükü",
+   "ogrenci_id": "S005",
+   "soru": "Mezuniyete daha kaç AKTS kaldı?",
+   "ilgili_maddeler": [
+    "mezuniyet:4",
+    "yonetmelik:29"
+   ],
+   "beklenen_arac": "akts_durumu",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S005"
+   },
+   "dogru_sonuc": {
+    "tamamlanan_akts": 210,
+    "mezuniyet_icin_gereken_akts": 240,
+    "kalan_akts": 30,
+    "kaynak": "Yönetmelik Madde 29 ve Ölçme ve Değerlendirme Esasları Yönergesi Madde 11"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "icerir",
+     "desen": "\\b30\\b",
+     "aciklama": "kalan AKTS = 30"
+    }
+   ]
+  },
+  {
+   "id": "SNR04",
+   "kategori": "AKTS ve ders yükü",
+   "ogrenci_id": "S018",
+   "soru": "Mezuniyet için daha kaç AKTS kredisi toplamam gerekiyor?",
+   "ilgili_maddeler": [
+    "mezuniyet:4",
+    "yonetmelik:29"
+   ],
+   "beklenen_arac": "akts_durumu",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S018"
+   },
+   "dogru_sonuc": {
+    "tamamlanan_akts": 194,
+    "mezuniyet_icin_gereken_akts": 240,
+    "kalan_akts": 46,
+    "kaynak": "Yönetmelik Madde 29 ve Ölçme ve Değerlendirme Esasları Yönergesi Madde 11"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "icerir",
+     "desen": "\\b46\\b",
+     "aciklama": "kalan AKTS = 46"
+    }
+   ]
+  },
+  {
+   "id": "SNR05",
+   "kategori": "AKTS ve ders yükü",
+   "ogrenci_id": "S009",
+   "soru": "Gelecek dönem FIZ196, AIT182, BSM204, BSM206, CPE210 ve CPE212 derslerini almak istiyorum, ders yüküm uygun mu?",
+   "ilgili_maddeler": [
+    "yonetmelik:21"
+   ],
+   "beklenen_arac": "ders_yuku_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S009",
+    "ders_kodlari": [
+     "FIZ196",
+     "AIT182",
+     "BSM204",
+     "BSM206",
+     "CPE210",
+     "CPE212"
+    ]
+   },
+   "dogru_sonuc": {
+    "uygun": true,
+    "toplam_akts": 28,
+    "ust_sinir_akts": 40,
+    "planlanan_yariyil": 4,
+    "sorunlar": [],
+    "uyarilar": [
+     "Toplam 28 AKTS, en az 30 AKTS alınması gerekir (Madde 21/3)"
+    ],
+    "kaynak": "Yönetmelik Madde 21/2, 21/3, 21/4 ve 21/7"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumlu",
+     "aciklama": "plan uygun"
+    }
+   ]
+  },
+  {
+   "id": "SNR06",
+   "kategori": "AKTS ve ders yükü",
+   "ogrenci_id": "S004",
+   "soru": "Gelecek dönem BSM485, BSM487, BSM404, BSM405, BSM406 ve BSM407 derslerini alabilir miyim?",
+   "ilgili_maddeler": [
+    "yonetmelik:21"
+   ],
+   "beklenen_arac": "ders_yuku_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S004",
+    "ders_kodlari": [
+     "BSM485",
+     "BSM487",
+     "BSM404",
+     "BSM405",
+     "BSM406",
+     "BSM407"
+    ]
+   },
+   "dogru_sonuc": {
+    "uygun": true,
+    "toplam_akts": 30,
+    "ust_sinir_akts": 50,
+    "planlanan_yariyil": 7,
+    "sorunlar": [],
+    "uyarilar": [
+     "Mezuniyete iki yarıyıl kaldığı için 50 AKTS'ye kadar ders alınabilir; bu durum yönetim kurulu kararı gerektirir (Madde 21/7)."
+    ],
+    "kaynak": "Yönetmelik Madde 21/2, 21/3, 21/4 ve 21/7"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumlu",
+     "aciklama": "plan uygun"
+    }
+   ]
+  },
+  {
+   "id": "SNR07",
+   "kategori": "AKTS ve ders yükü",
+   "ogrenci_id": "S004",
+   "soru": "Gelecek dönem BSM485, BSM487, BSM404, BSM405, BSM406, BSM407, BSM408, BSM409, BSM410, BSM411 ve BSM412 derslerinin hepsini birden alabilir miyim?",
+   "ilgili_maddeler": [
+    "yonetmelik:21"
+   ],
+   "beklenen_arac": "ders_yuku_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S004",
+    "ders_kodlari": [
+     "BSM485",
+     "BSM487",
+     "BSM404",
+     "BSM405",
+     "BSM406",
+     "BSM407",
+     "BSM408",
+     "BSM409",
+     "BSM410",
+     "BSM411",
+     "BSM412"
+    ]
+   },
+   "dogru_sonuc": {
+    "uygun": false,
+    "toplam_akts": 55,
+    "ust_sinir_akts": 50,
+    "planlanan_yariyil": 7,
+    "sorunlar": [
+     "Toplam 55 AKTS, üst sınır 50 AKTS"
+    ],
+    "uyarilar": [
+     "Mezuniyete iki yarıyıl kaldığı için 50 AKTS'ye kadar ders alınabilir; bu durum yönetim kurulu kararı gerektirir (Madde 21/7)."
+    ],
+    "kaynak": "Yönetmelik Madde 21/2, 21/3, 21/4 ve 21/7"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "plan uygun değil"
+    }
+   ]
+  },
+  {
+   "id": "SNR08",
+   "kategori": "AKTS ve ders yükü",
+   "ogrenci_id": "S010",
+   "soru": "Gelecek dönem BSM323, BSM385, CEC315, CPE305, OMD305, CPE309 ve CPE311 derslerini seçtim, AKTS sınırına uygun mu?",
+   "ilgili_maddeler": [
+    "yonetmelik:21"
+   ],
+   "beklenen_arac": "ders_yuku_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S010",
+    "ders_kodlari": [
+     "BSM323",
+     "BSM385",
+     "CEC315",
+     "CPE305",
+     "OMD305",
+     "CPE309",
+     "CPE311"
+    ]
+   },
+   "dogru_sonuc": {
+    "uygun": true,
+    "toplam_akts": 28,
+    "ust_sinir_akts": 40,
+    "planlanan_yariyil": 5,
+    "sorunlar": [],
+    "uyarilar": [
+     "Toplam 28 AKTS, en az 30 AKTS alınması gerekir (Madde 21/3)",
+     "Başarısız olunan BSM203 bu dönem açılıyor ve listede yok; önce alt yarıyıl dersleri alınmalıdır (Madde 21/3, 21/9)"
+    ],
+    "kaynak": "Yönetmelik Madde 21/2, 21/3, 21/4 ve 21/7"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumlu",
+     "aciklama": "plan uygun"
+    }
+   ]
+  },
+  {
+   "id": "SNR09",
+   "kategori": "AKTS ve ders yükü",
+   "ogrenci_id": "S003",
+   "soru": "Ortalamam yüksek; gelecek dönem 6. yarıyıl derslerine ek olarak üst sınıftan BSM485 Staj II dersini de alabilir miyim? Planım BSM302, BSM304, CPE306, OMD306, OMD312, CPE308, CPE310 ve BSM485.",
+   "ilgili_maddeler": [
+    "yonetmelik:21"
+   ],
+   "beklenen_arac": "ders_yuku_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S003",
+    "ders_kodlari": [
+     "BSM302",
+     "BSM304",
+     "CPE306",
+     "OMD306",
+     "OMD312",
+     "CPE308",
+     "CPE310",
+     "BSM485"
+    ]
+   },
+   "dogru_sonuc": {
+    "uygun": true,
+    "toplam_akts": 31,
+    "ust_sinir_akts": 50,
+    "planlanan_yariyil": 6,
+    "sorunlar": [],
+    "uyarilar": [
+     "Mezuniyete iki yarıyıl kaldığı için 50 AKTS'ye kadar ders alınabilir; bu durum yönetim kurulu kararı gerektirir (Madde 21/7)."
+    ],
+    "kaynak": "Yönetmelik Madde 21/2, 21/3, 21/4 ve 21/7"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumlu",
+     "aciklama": "plan uygun"
+    }
+   ]
+  },
+  {
+   "id": "SNR10",
+   "kategori": "AKTS ve ders yükü",
+   "ogrenci_id": "S007",
+   "soru": "Şimdiye kadar kaç AKTS kazandım?",
+   "ilgili_maddeler": [
+    "mezuniyet:4",
+    "yonetmelik:29"
+   ],
+   "beklenen_arac": "akts_durumu",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S007"
+   },
+   "dogru_sonuc": {
+    "tamamlanan_akts": 20,
+    "mezuniyet_icin_gereken_akts": 240,
+    "kalan_akts": 220,
+    "kaynak": "Yönetmelik Madde 29 ve Ölçme ve Değerlendirme Esasları Yönergesi Madde 11"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "icerir",
+     "desen": "\\b20\\b",
+     "aciklama": "tamamlanan AKTS = 20"
+    }
+   ]
+  },
+  {
+   "id": "SNR11",
+   "kategori": "GNO ve başarısız dersler",
+   "ogrenci_id": "S011",
+   "soru": "Genel not ortalamam kaç?",
+   "ilgili_maddeler": [
+    "yonetmelik:26"
+   ],
+   "beklenen_arac": "gno_hesapla",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S011"
+   },
+   "dogru_sonuc": {
+    "tur": "GANO",
+    "ortalama": 2.13,
+    "hesaba_katilan_akts": 148,
+    "ders_sayisi": 35,
+    "kaynak": "Yönetmelik Madde 26 (ağırlıklı not ortalaması) ve Madde 21/14 (tekrarda son not geçerlidir)"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "icerir",
+     "desen": "2[.,]13",
+     "aciklama": "ortalama 2.13"
+    }
+   ]
+  },
+  {
+   "id": "SNR12",
+   "kategori": "GNO ve başarısız dersler",
+   "ogrenci_id": "S001",
+   "soru": "GANO'mu öğrenebilir miyim?",
+   "ilgili_maddeler": [
+    "yonetmelik:26"
+   ],
+   "beklenen_arac": "gno_hesapla",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S001"
+   },
+   "dogru_sonuc": {
+    "tur": "GANO",
+    "ortalama": 3.43,
+    "hesaba_katilan_akts": 60,
+    "ders_sayisi": 14,
+    "kaynak": "Yönetmelik Madde 26 (ağırlıklı not ortalaması) ve Madde 21/14 (tekrarda son not geçerlidir)"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "icerir",
+     "desen": "3[.,]43",
+     "aciklama": "ortalama 3.43"
+    }
+   ]
+  },
+  {
+   "id": "SNR13",
+   "kategori": "GNO ve başarısız dersler",
+   "ogrenci_id": "S014",
+   "soru": "Ağırlıklı genel not ortalamam nedir?",
+   "ilgili_maddeler": [
+    "yonetmelik:26"
+   ],
+   "beklenen_arac": "gno_hesapla",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S014"
+   },
+   "dogru_sonuc": {
+    "tur": "GANO",
+    "ortalama": 1.98,
+    "hesaba_katilan_akts": 240,
+    "ders_sayisi": 55,
+    "kaynak": "Yönetmelik Madde 26 (ağırlıklı not ortalaması) ve Madde 21/14 (tekrarda son not geçerlidir)"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "icerir",
+     "desen": "1[.,]98",
+     "aciklama": "ortalama 1.98"
+    }
+   ]
+  },
+  {
+   "id": "SNR14",
+   "kategori": "GNO ve başarısız dersler",
+   "ogrenci_id": "S008",
+   "soru": "Ortalamam kaç oldu?",
+   "ilgili_maddeler": [
+    "yonetmelik:26"
+   ],
+   "beklenen_arac": "gno_hesapla",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S008"
+   },
+   "dogru_sonuc": {
+    "tur": "GANO",
+    "ortalama": 1.63,
+    "hesaba_katilan_akts": 60,
+    "ders_sayisi": 14,
+    "kaynak": "Yönetmelik Madde 26 (ağırlıklı not ortalaması) ve Madde 21/14 (tekrarda son not geçerlidir)"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "icerir",
+     "desen": "1[.,]63",
+     "aciklama": "ortalama 1.63"
+    }
+   ]
+  },
+  {
+   "id": "SNR15",
+   "kategori": "GNO ve başarısız dersler",
+   "ogrenci_id": "S002",
+   "soru": "3. yarıyıldaki dönem ortalamam kaçtı?",
+   "ilgili_maddeler": [
+    "yonetmelik:26"
+   ],
+   "beklenen_arac": "gno_hesapla",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S002",
+    "yariyil": 3
+   },
+   "dogru_sonuc": {
+    "tur": "3. yarıyıl ortalaması",
+    "ortalama": 3.38,
+    "hesaba_katilan_akts": 30,
+    "ders_sayisi": 7,
+    "kaynak": "Yönetmelik Madde 26 (ağırlıklı not ortalaması) ve Madde 21/14 (tekrarda son not geçerlidir)"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "icerir",
+     "desen": "3[.,]38",
+     "aciklama": "ortalama 3.38"
+    }
+   ]
+  },
+  {
+   "id": "SNR16",
+   "kategori": "GNO ve başarısız dersler",
+   "ogrenci_id": "S027",
+   "soru": "Genel ağırlıklı not ortalamamı hesaplar mısın?",
+   "ilgili_maddeler": [
+    "yonetmelik:26"
+   ],
+   "beklenen_arac": "gno_hesapla",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S027"
+   },
+   "dogru_sonuc": {
+    "tur": "GANO",
+    "ortalama": 1.68,
+    "hesaba_katilan_akts": 240,
+    "ders_sayisi": 55,
+    "kaynak": "Yönetmelik Madde 26 (ağırlıklı not ortalaması) ve Madde 21/14 (tekrarda son not geçerlidir)"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "icerir",
+     "desen": "1[.,]68",
+     "aciklama": "ortalama 1.68"
+    }
+   ]
+  },
+  {
+   "id": "SNR17",
+   "kategori": "GNO ve başarısız dersler",
+   "ogrenci_id": "S012",
+   "soru": "Hangi derslerden kaldım ve bunları hangi dönem tekrar almalıyım?",
+   "ilgili_maddeler": [
+    "olcme:10",
+    "yonetmelik:21"
+   ],
+   "beklenen_arac": "basarisiz_dersler",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S012"
+   },
+   "dogru_sonuc": {
+    "basarisiz_dersler": [
+     {
+      "kod": "BSM323",
+      "ad": "Mikroişlemciler",
+      "akts": 6,
+      "harf": "DD",
+      "son_alindigi_yariyil": 5,
+      "tekrar_donemi": "güz"
+     },
+     {
+      "kod": "CPE305",
+      "ad": "Operating Systems",
+      "akts": 6,
+      "harf": "DD",
+      "son_alindigi_yariyil": 5,
+      "tekrar_donemi": "güz"
+     }
+    ],
+    "kosullu_gecilen_dersler": [
+     {
+      "kod": "AIT182",
+      "ad": "Atatürk İlkeleri ve İnkılap Tarihi II",
+      "akts": 2,
+      "harf": "DC",
+      "son_alindigi_yariyil": 4
+     },
+     {
+      "kod": "CPE311",
+      "ad": "Computer Graphics",
+      "akts": 4,
+      "harf": "DC",
+      "son_alindigi_yariyil": 5
+     },
+     {
+      "kod": "FOL184",
+      "ad": "Foreign Language II",
+      "akts": 2,
+      "harf": "DC",
+      "son_alindigi_yariyil": 2
+     },
+     {
+      "kod": "FOL281",
+      "ad": "Technical Foreign Language I",
+      "akts": 2,
+      "harf": "DC",
+      "son_alindigi_yariyil": 3
+     },
+     {
+      "kod": "MAT289",
+      "ad": "Diferansiyel Denklemler",
+      "akts": 4,
+      "harf": "DC",
+      "son_alindigi_yariyil": 3
+     },
+     {
+      "kod": "OMD312",
+      "ad": "Mühendislik Etiği",
+      "akts": 2,
+      "harf": "DC",
+      "son_alindigi_yariyil": 6
+     }
+    ],
+    "gano": 2.56,
+    "dc_tekrari_gerekli": false,
+    "kaynak": "Yönetmelik Madde 21/9 ve 21/14; Ölçme ve Değerlendirme Esasları Yönergesi Madde 10 ve Tablo 2"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "icerir",
+     "desen": "BSM323",
+     "aciklama": "başarısız ders BSM323"
+    },
+    {
+     "tur": "icerir",
+     "desen": "CPE305",
+     "aciklama": "başarısız ders CPE305"
+    }
+   ]
+  },
+  {
+   "id": "SNR18",
+   "kategori": "GNO ve başarısız dersler",
+   "ogrenci_id": "S008",
+   "soru": "Başarısız olduğum dersler hangileri?",
+   "ilgili_maddeler": [
+    "olcme:10",
+    "yonetmelik:21"
+   ],
+   "beklenen_arac": "basarisiz_dersler",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S008"
+   },
+   "dogru_sonuc": {
+    "basarisiz_dersler": [
+     {
+      "kod": "KIM195",
+      "ad": "Genel Kimya",
+      "akts": 5,
+      "harf": "DD",
+      "son_alindigi_yariyil": 1,
+      "tekrar_donemi": "güz"
+     },
+     {
+      "kod": "MAT195",
+      "ad": "Matematik I",
+      "akts": 4,
+      "harf": "DD",
+      "son_alindigi_yariyil": 1,
+      "tekrar_donemi": "güz"
+     },
+     {
+      "kod": "MAT198",
+      "ad": "Lineer Cebir",
+      "akts": 4,
+      "harf": "FF",
+      "son_alindigi_yariyil": 2,
+      "tekrar_donemi": "bahar"
+     },
+     {
+      "kod": "TUR181",
+      "ad": "Türk Dili I",
+      "akts": 2,
+      "harf": "DD",
+      "son_alindigi_yariyil": 1,
+      "tekrar_donemi": "güz"
+     }
+    ],
+    "kosullu_gecilen_dersler": [
+     {
+      "kod": "BSM101",
+      "ad": "Programlama Dilleri I",
+      "akts": 6,
+      "harf": "DC",
+      "son_alindigi_yariyil": 1
+     },
+     {
+      "kod": "FIZ196",
+      "ad": "Genel Fizik II",
+      "akts": 5,
+      "harf": "DC",
+      "son_alindigi_yariyil": 2
+     },
+     {
+      "kod": "TUR182",
+      "ad": "Türk Dili II",
+      "akts": 2,
+      "harf": "DC",
+      "son_alindigi_yariyil": 2
+     }
+    ],
+    "gano": 1.63,
+    "dc_tekrari_gerekli": true,
+    "kaynak": "Yönetmelik Madde 21/9 ve 21/14; Ölçme ve Değerlendirme Esasları Yönergesi Madde 10 ve Tablo 2"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "icerir",
+     "desen": "KIM195",
+     "aciklama": "başarısız ders KIM195"
+    },
+    {
+     "tur": "icerir",
+     "desen": "MAT195",
+     "aciklama": "başarısız ders MAT195"
+    },
+    {
+     "tur": "icerir",
+     "desen": "MAT198",
+     "aciklama": "başarısız ders MAT198"
+    },
+    {
+     "tur": "icerir",
+     "desen": "TUR181",
+     "aciklama": "başarısız ders TUR181"
+    }
+   ]
+  },
+  {
+   "id": "SNR19",
+   "kategori": "GNO ve başarısız dersler",
+   "ogrenci_id": "S021",
+   "soru": "Kaldığım dersleri listeler misin?",
+   "ilgili_maddeler": [
+    "olcme:10",
+    "yonetmelik:21"
+   ],
+   "beklenen_arac": "basarisiz_dersler",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S021"
+   },
+   "dogru_sonuc": {
+    "basarisiz_dersler": [
+     {
+      "kod": "BSM204",
+      "ad": "Ayrık Matematik",
+      "akts": 5,
+      "harf": "FD",
+      "son_alindigi_yariyil": 4,
+      "tekrar_donemi": "bahar"
+     },
+     {
+      "kod": "BSM205",
+      "ad": "Devre Analizi",
+      "akts": 5,
+      "harf": "FF",
+      "son_alindigi_yariyil": 5,
+      "tekrar_donemi": "güz"
+     },
+     {
+      "kod": "BSM385",
+      "ad": "Staj I",
+      "akts": 3,
+      "harf": "DD",
+      "son_alindigi_yariyil": 5,
+      "tekrar_donemi": "güz"
+     },
+     {
+      "kod": "CPE317",
+      "ad": "Visual Programming",
+      "akts": 4,
+      "harf": "DD",
+      "son_alindigi_yariyil": 5,
+      "tekrar_donemi": "güz"
+     },
+     {
+      "kod": "FOL282",
+      "ad": "Technical Foreign Language II",
+      "akts": 2,
+      "harf": "DD",
+      "son_alindigi_yariyil": 4,
+      "tekrar_donemi": "bahar"
+     },
+     {
+      "kod": "OMD305",
+      "ad": "İş Sağlığı ve Güvenliği I",
+      "akts": 2,
+      "harf": "FF",
+      "son_alindigi_yariyil": 5,
+      "tekrar_donemi": "güz"
+     }
+    ],
+    "kosullu_gecilen_dersler": [
+     {
+      "kod": "BSM203",
+      "ad": "Mantık Devreleri",
+      "akts": 5,
+      "harf": "DC",
+      "son_alindigi_yariyil": 3
+     },
+     {
+      "kod": "CEC118",
+      "ad": "Probability and Statistics",
+      "akts": 3,
+      "harf": "DC",
+      "son_alindigi_yariyil": 2
+     },
+     {
+      "kod": "CPE212",
+      "ad": "Internet Based Programming",
+      "akts": 5,
+      "harf": "DC",
+      "son_alindigi_yariyil": 4
+     },
+     {
+      "kod": "MSD313",
+      "ad": "Proje Yönetimi",
+      "akts": 2,
+      "harf": "DC",
+      "son_alindigi_yariyil": 5
+     }
+    ],
+    "gano": 2.28,
+    "dc_tekrari_gerekli": false,
+    "kaynak": "Yönetmelik Madde 21/9 ve 21/14; Ölçme ve Değerlendirme Esasları Yönergesi Madde 10 ve Tablo 2"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "icerir",
+     "desen": "BSM204",
+     "aciklama": "başarısız ders BSM204"
+    },
+    {
+     "tur": "icerir",
+     "desen": "BSM205",
+     "aciklama": "başarısız ders BSM205"
+    },
+    {
+     "tur": "icerir",
+     "desen": "BSM385",
+     "aciklama": "başarısız ders BSM385"
+    },
+    {
+     "tur": "icerir",
+     "desen": "CPE317",
+     "aciklama": "başarısız ders CPE317"
+    },
+    {
+     "tur": "icerir",
+     "desen": "FOL282",
+     "aciklama": "başarısız ders FOL282"
+    },
+    {
+     "tur": "icerir",
+     "desen": "OMD305",
+     "aciklama": "başarısız ders OMD305"
+    }
+   ]
+  },
+  {
+   "id": "SNR20",
+   "kategori": "GNO ve başarısız dersler",
+   "ogrenci_id": "S027",
+   "soru": "Ortalamamı 2,00'ye yükseltmek için hangi dersleri tekrar almam gerekiyor?",
+   "ilgili_maddeler": [
+    "olcme:10",
+    "yonetmelik:21"
+   ],
+   "beklenen_arac": "basarisiz_dersler",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S027"
+   },
+   "dogru_sonuc": {
+    "basarisiz_dersler": [],
+    "kosullu_gecilen_dersler": [
+     {
+      "kod": "AIT181",
+      "ad": "Atatürk İlkeleri ve İnkılap Tarihi I",
+      "akts": 2,
+      "harf": "DC",
+      "son_alindigi_yariyil": 3
+     },
+     {
+      "kod": "AIT182",
+      "ad": "Atatürk İlkeleri ve İnkılap Tarihi II",
+      "akts": 2,
+      "harf": "DC",
+      "son_alindigi_yariyil": 4
+     },
+     {
+      "kod": "BSM101",
+      "ad": "Programlama Dilleri I",
+      "akts": 6,
+      "harf": "DC",
+      "son_alindigi_yariyil": 1
+     },
+     {
+      "kod": "BSM104",
+      "ad": "Programlama Dilleri II",
+      "akts": 10,
+      "harf": "DC",
+      "son_alindigi_yariyil": 2
+     },
+     {
+      "kod": "BSM203",
+      "ad": "Mantık Devreleri",
+      "akts": 5,
+      "harf": "DC",
+      "son_alindigi_yariyil": 3
+     },
+     {
+      "kod": "BSM205",
+      "ad": "Devre Analizi",
+      "akts": 5,
+      "harf": "DC",
+      "son_alindigi_yariyil": 3
+     },
+     {
+      "kod": "BSM206",
+      "ad": "Algoritmalar",
+      "akts": 6,
+      "harf": "DC",
+      "son_alindigi_yariyil": 4
+     },
+     {
+      "kod": "BSM208",
+      "ad": "Elektronik Devreler",
+      "akts": 5,
+      "harf": "DC",
+      "son_alindigi_yariyil": 4
+     },
+     {
+      "kod": "BSM323",
+      "ad": "Mikroişlemciler",
+      "akts": 6,
+      "harf": "DC",
+      "son_alindigi_yariyil": 5
+     },
+     {
+      "kod": "BSM385",
+      "ad": "Staj I",
+      "akts": 3,
+      "harf": "DC",
+      "son_alindigi_yariyil": 5
+     },
+     {
+      "kod": "BSM414",
+      "ad": "Mobil Programlama",
+      "akts": 5,
+      "harf": "DC",
+      "son_alindigi_yariyil": 7
+     },
+     {
+      "kod": "BSM419",
+      "ad": "Coğrafi Bilgi Sistemleri",
+      "akts": 5,
+      "harf": "DC",
+      "son_alindigi_yariyil": 8
+     },
+     {
+      "kod": "BSM420",
+      "ad": "Bilgisayar ve Ağ Güvenliği",
+      "akts": 5,
+      "harf": "DC",
+      "son_alindigi_yariyil": 8
+     },
+     {
+      "kod": "BSM451",
+      "ad": "Radar Sistemleri Temelleri",
+      "akts": 5,
+      "harf": "DC",
+      "son_alindigi_yariyil": 8
+     },
+     {
+      "kod": "BSM453",
+      "ad": "Blokzincir Teknolojisi Temelleri",
+      "akts": 5,
+      "harf": "DC",
+      "son_alindigi_yariyil": 7
+     },
+     {
+      "kod": "BSM485",
+      "ad": "Staj II",
+      "akts": 3,
+      "harf": "DC",
+      "son_alindigi_yariyil": 7
+     },
+     {
+      "kod": "BSM487",
+      "ad": "Bitirme Projesi I",
+      "akts": 7,
+      "harf": "DC",
+      "son_alindigi_yariyil": 7
+     },
+     {
+      "kod": "BSM488",
+      "ad": "Bitirme Projesi II",
+      "akts": 10,
+      "harf": "DC",
+      "son_alindigi_yariyil": 8
+     },
+     {
+      "kod": "CEC118",
+      "ad": "Probability and Statistics",
+      "akts": 3,
+      "harf": "DC",
+      "son_alindigi_yariyil": 2
+     },
+     {
+      "kod": "CEC315",
+      "ad": "Numerical Analysis",
+      "akts": 3,
+      "harf": "DC",
+      "son_alindigi_yariyil": 5
+     },
+     {
+      "kod": "CPE207",
+      "ad": "Object-Oriented Programming",
+      "akts": 6,
+      "harf": "DC",
+      "son_alindigi_yariyil": 3
+     },
+     {
+      "kod": "CPE209",
+      "ad": "Data Structures",
+      "akts": 6,
+      "harf": "DC",
+      "son_alindigi_yariyil": 3
+     },
+     {
+      "kod": "CPE212",
+      "ad": "Internet Based Programming",
+      "akts": 5,
+      "harf": "DC",
+      "son_alindigi_yariyil": 4
+     },
+     {
+      "kod": "CPE305",
+      "ad": "Operating Systems",
+      "akts": 6,
+      "harf": "DC",
+      "son_alindigi_yariyil": 5
+     },
+     {
+      "kod": "CPE306",
+      "ad": "Computer Networks",
+      "akts": 5,
+      "harf": "DC",
+      "son_alindigi_yariyil": 6
+     },
+     {
+      "kod": "CPE311",
+      "ad": "Computer Graphics",
+      "akts": 4,
+      "harf": "DC",
+      "son_alindigi_yariyil": 5
+     },
+     {
+      "kod": "CPE312",
+      "ad": "Introduction to Machine Learning",
+      "akts": 4,
+      "harf": "DC",
+      "son_alindigi_yariyil": 6
+     },
+     {
+      "kod": "FOL183",
+      "ad": "Foreign Language I",
+      "akts": 2,
+      "harf": "DC",
+      "son_alindigi_yariyil": 1
+     },
+     {
+      "kod": "FOL184",
+      "ad": "Foreign Language II",
+      "akts": 2,
+      "harf": "DC",
+      "son_alindigi_yariyil": 2
+     },
+     {
+      "kod": "FOL281",
+      "ad": "Technical Foreign Language I",
+      "akts": 2,
+      "harf": "DC",
+      "son_alindigi_yariyil": 3
+     },
+     {
+      "kod": "MAT195",
+      "ad": "Matematik I",
+      "akts": 4,
+      "harf": "DC",
+      "son_alindigi_yariyil": 1
+     },
+     {
+      "kod": "MAT196",
+      "ad": "Matematik II",
+      "akts": 4,
+      "harf": "DC",
+      "son_alindigi_yariyil": 2
+     },
+     {
+      "kod": "MAT198",
+      "ad": "Lineer Cebir",
+      "akts": 4,
+      "harf": "DC",
+      "son_alindigi_yariyil": 2
+     },
+     {
+      "kod": "MAT289",
+      "ad": "Diferansiyel Denklemler",
+      "akts": 4,
+      "harf": "DC",
+      "son_alindigi_yariyil": 3
+     },
+     {
+      "kod": "MSD311",
+      "ad": "Kritik Analitik Düşünme Teknikleri",
+      "akts": 2,
+      "harf": "DC",
+      "son_alindigi_yariyil": 5
+     },
+     {
+      "kod": "OMD305",
+      "ad": "İş Sağlığı ve Güvenliği I",
+      "akts": 2,
+      "harf": "DC",
+      "son_alindigi_yariyil": 5
+     },
+     {
+      "kod": "OMD306",
+      "ad": "İş Sağlığı ve Güvenliği II",
+      "akts": 2,
+      "harf": "DC",
+      "son_alindigi_yariyil": 6
+     },
+     {
+      "kod": "OMD312",
+      "ad": "Mühendislik Etiği",
+      "akts": 2,
+      "harf": "DC",
+      "son_alindigi_yariyil": 6
+     },
+     {
+      "kod": "TUR181",
+      "ad": "Türk Dili I",
+      "akts": 2,
+      "harf": "DC",
+      "son_alindigi_yariyil": 1
+     },
+     {
+      "kod": "TUR182",
+      "ad": "Türk Dili II",
+      "akts": 2,
+      "harf": "DC",
+      "son_alindigi_yariyil": 2
+     }
+    ],
+    "gano": 1.68,
+    "dc_tekrari_gerekli": true,
+    "kaynak": "Yönetmelik Madde 21/9 ve 21/14; Ölçme ve Değerlendirme Esasları Yönergesi Madde 10 ve Tablo 2"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "icerir",
+     "desen": "AIT181",
+     "aciklama": "DC dersi AIT181"
+    },
+    {
+     "tur": "icerir",
+     "desen": "AIT182",
+     "aciklama": "DC dersi AIT182"
+    },
+    {
+     "tur": "icerir",
+     "desen": "BSM101",
+     "aciklama": "DC dersi BSM101"
+    }
+   ]
+  },
+  {
+   "id": "SNR21",
+   "kategori": "Ders ön koşulları",
+   "ogrenci_id": "S019",
+   "soru": "Diferansiyel Denklemler (MAT289) dersini alabilir miyim?",
+   "ilgili_maddeler": [
+    "yonetmelik:20"
+   ],
+   "beklenen_arac": "on_kosul_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S019",
+    "ders_kodu": "MAT289"
+   },
+   "dogru_sonuc": {
+    "ders": "MAT289 - Diferansiyel Denklemler",
+    "on_kosullar": [
+     "MAT195"
+    ],
+    "alinabilir": false,
+    "eksik_on_kosullar": [
+     {
+      "kod": "MAT195",
+      "ad": "Matematik I",
+      "durum": "FF"
+     }
+    ],
+    "kaynak": "Yönetmelik Madde 20/1-c ve müfredat ön koşullar listesi"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "alınamaz"
+    },
+    {
+     "tur": "icerir",
+     "desen": "MAT195",
+     "aciklama": "eksik ön koşul MAT195"
+    }
+   ]
+  },
+  {
+   "id": "SNR22",
+   "kategori": "Ders ön koşulları",
+   "ogrenci_id": "S020",
+   "soru": "Data Structures (CPE209) dersine kayıt olabilir miyim?",
+   "ilgili_maddeler": [
+    "yonetmelik:20"
+   ],
+   "beklenen_arac": "on_kosul_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S020",
+    "ders_kodu": "CPE209"
+   },
+   "dogru_sonuc": {
+    "ders": "CPE209 - Data Structures",
+    "on_kosullar": [
+     "BSM104"
+    ],
+    "alinabilir": false,
+    "eksik_on_kosullar": [
+     {
+      "kod": "BSM104",
+      "ad": "Programlama Dilleri II",
+      "durum": "FD"
+     }
+    ],
+    "kaynak": "Yönetmelik Madde 20/1-c ve müfredat ön koşullar listesi"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "alınamaz"
+    },
+    {
+     "tur": "icerir",
+     "desen": "BSM104",
+     "aciklama": "eksik ön koşul BSM104"
+    }
+   ]
+  },
+  {
+   "id": "SNR23",
+   "kategori": "Ders ön koşulları",
+   "ogrenci_id": "S021",
+   "soru": "Elektronik Devreler (BSM208) dersini alabilir miyim?",
+   "ilgili_maddeler": [
+    "yonetmelik:20"
+   ],
+   "beklenen_arac": "on_kosul_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S021",
+    "ders_kodu": "BSM208"
+   },
+   "dogru_sonuc": {
+    "ders": "BSM208 - Elektronik Devreler",
+    "on_kosullar": [
+     "BSM205"
+    ],
+    "alinabilir": false,
+    "eksik_on_kosullar": [
+     {
+      "kod": "BSM205",
+      "ad": "Devre Analizi",
+      "durum": "FF"
+     }
+    ],
+    "kaynak": "Yönetmelik Madde 20/1-c ve müfredat ön koşullar listesi"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "alınamaz"
+    },
+    {
+     "tur": "icerir",
+     "desen": "BSM205",
+     "aciklama": "eksik ön koşul BSM205"
+    }
+   ]
+  },
+  {
+   "id": "SNR24",
+   "kategori": "Ders ön koşulları",
+   "ogrenci_id": "S022",
+   "soru": "Numerical Analysis (CEC315) dersini seçmem için bir engel var mı?",
+   "ilgili_maddeler": [
+    "yonetmelik:20"
+   ],
+   "beklenen_arac": "on_kosul_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S022",
+    "ders_kodu": "CEC315"
+   },
+   "dogru_sonuc": {
+    "ders": "CEC315 - Numerical Analysis",
+    "on_kosullar": [
+     "MAT198"
+    ],
+    "alinabilir": false,
+    "eksik_on_kosullar": [
+     {
+      "kod": "MAT198",
+      "ad": "Lineer Cebir",
+      "durum": "DD"
+     }
+    ],
+    "kaynak": "Yönetmelik Madde 20/1-c ve müfredat ön koşullar listesi"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "alınamaz"
+    },
+    {
+     "tur": "icerir",
+     "desen": "MAT198",
+     "aciklama": "eksik ön koşul MAT198"
+    }
+   ]
+  },
+  {
+   "id": "SNR25",
+   "kategori": "Ders ön koşulları",
+   "ogrenci_id": "S023",
+   "soru": "Bilgisayar Mimarisi (BSM304) dersini alabilir miyim?",
+   "ilgili_maddeler": [
+    "yonetmelik:20"
+   ],
+   "beklenen_arac": "on_kosul_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S023",
+    "ders_kodu": "BSM304"
+   },
+   "dogru_sonuc": {
+    "ders": "BSM304 - Bilgisayar Mimarisi",
+    "on_kosullar": [
+     "BSM203"
+    ],
+    "alinabilir": false,
+    "eksik_on_kosullar": [
+     {
+      "kod": "BSM203",
+      "ad": "Mantık Devreleri",
+      "durum": "FD"
+     }
+    ],
+    "kaynak": "Yönetmelik Madde 20/1-c ve müfredat ön koşullar listesi"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "alınamaz"
+    },
+    {
+     "tur": "icerir",
+     "desen": "BSM203",
+     "aciklama": "eksik ön koşul BSM203"
+    }
+   ]
+  },
+  {
+   "id": "SNR26",
+   "kategori": "Ders ön koşulları",
+   "ogrenci_id": "S024",
+   "soru": "Bitirme Projesi I (BSM487) dersine başlayabilir miyim?",
+   "ilgili_maddeler": [
+    "yonetmelik:20"
+   ],
+   "beklenen_arac": "on_kosul_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S024",
+    "ders_kodu": "BSM487"
+   },
+   "dogru_sonuc": {
+    "ders": "BSM487 - Bitirme Projesi I",
+    "on_kosullar": [
+     "BSM101",
+     "CPE103",
+     "FIZ195",
+     "FOL183",
+     "KIM195",
+     "MAT195",
+     "TUR181",
+     "BSM104",
+     "CEC118",
+     "FIZ196",
+     "FOL184",
+     "MAT196",
+     "MAT198",
+     "TUR182",
+     "AIT181",
+     "BSM203",
+     "BSM205",
+     "CPE207",
+     "CPE209",
+     "FOL281",
+     "MAT289",
+     "AIT182",
+     "BSM204",
+     "BSM206",
+     "BSM208",
+     "CPE210",
+     "CPE212",
+     "FOL282"
+    ],
+    "alinabilir": false,
+    "eksik_on_kosullar": [
+     {
+      "kod": "FIZ196",
+      "ad": "Genel Fizik II",
+      "durum": "DD"
+     }
+    ],
+    "kaynak": "Yönetmelik Madde 20/1-c ve müfredat ön koşullar listesi"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "alınamaz"
+    },
+    {
+     "tur": "icerir",
+     "desen": "FIZ196",
+     "aciklama": "eksik ön koşul FIZ196"
+    }
+   ]
+  },
+  {
+   "id": "SNR27",
+   "kategori": "Ders ön koşulları",
+   "ogrenci_id": "S002",
+   "soru": "CPE209 Data Structures dersinin ön koşulunu sağlıyor muyum?",
+   "ilgili_maddeler": [
+    "yonetmelik:20"
+   ],
+   "beklenen_arac": "on_kosul_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S002",
+    "ders_kodu": "CPE209"
+   },
+   "dogru_sonuc": {
+    "ders": "CPE209 - Data Structures",
+    "on_kosullar": [
+     "BSM104"
+    ],
+    "alinabilir": true,
+    "eksik_on_kosullar": [],
+    "kaynak": "Yönetmelik Madde 20/1-c ve müfredat ön koşullar listesi"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumlu",
+     "aciklama": "alınabilir"
+    }
+   ]
+  },
+  {
+   "id": "SNR28",
+   "kategori": "Ders ön koşulları",
+   "ogrenci_id": "S010",
+   "soru": "BSM304 dersini alabilmem için ön koşul var mı, sağlıyor muyum?",
+   "ilgili_maddeler": [
+    "yonetmelik:20"
+   ],
+   "beklenen_arac": "on_kosul_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S010",
+    "ders_kodu": "BSM304"
+   },
+   "dogru_sonuc": {
+    "ders": "BSM304 - Bilgisayar Mimarisi",
+    "on_kosullar": [
+     "BSM203"
+    ],
+    "alinabilir": false,
+    "eksik_on_kosullar": [
+     {
+      "kod": "BSM203",
+      "ad": "Mantık Devreleri",
+      "durum": "DD"
+     }
+    ],
+    "kaynak": "Yönetmelik Madde 20/1-c ve müfredat ön koşullar listesi"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "alınamaz"
+    },
+    {
+     "tur": "icerir",
+     "desen": "BSM203",
+     "aciklama": "eksik ön koşul BSM203"
+    }
+   ]
+  },
+  {
+   "id": "SNR29",
+   "kategori": "Ders ön koşulları",
+   "ogrenci_id": "S003",
+   "soru": "Bitirme Projesi I dersini (BSM487) alabilir miyim?",
+   "ilgili_maddeler": [
+    "yonetmelik:20"
+   ],
+   "beklenen_arac": "on_kosul_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S003",
+    "ders_kodu": "BSM487"
+   },
+   "dogru_sonuc": {
+    "ders": "BSM487 - Bitirme Projesi I",
+    "on_kosullar": [
+     "BSM101",
+     "CPE103",
+     "FIZ195",
+     "FOL183",
+     "KIM195",
+     "MAT195",
+     "TUR181",
+     "BSM104",
+     "CEC118",
+     "FIZ196",
+     "FOL184",
+     "MAT196",
+     "MAT198",
+     "TUR182",
+     "AIT181",
+     "BSM203",
+     "BSM205",
+     "CPE207",
+     "CPE209",
+     "FOL281",
+     "MAT289",
+     "AIT182",
+     "BSM204",
+     "BSM206",
+     "BSM208",
+     "CPE210",
+     "CPE212",
+     "FOL282"
+    ],
+    "alinabilir": true,
+    "eksik_on_kosullar": [],
+    "kaynak": "Yönetmelik Madde 20/1-c ve müfredat ön koşullar listesi"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumlu",
+     "aciklama": "alınabilir"
+    }
+   ]
+  },
+  {
+   "id": "SNR30",
+   "kategori": "Ders ön koşulları",
+   "ogrenci_id": "S009",
+   "soru": "MAT289 Diferansiyel Denklemler dersini alabilir miyim?",
+   "ilgili_maddeler": [
+    "yonetmelik:20"
+   ],
+   "beklenen_arac": "on_kosul_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S009",
+    "ders_kodu": "MAT289"
+   },
+   "dogru_sonuc": {
+    "ders": "MAT289 - Diferansiyel Denklemler",
+    "on_kosullar": [
+     "MAT195"
+    ],
+    "alinabilir": true,
+    "eksik_on_kosullar": [],
+    "kaynak": "Yönetmelik Madde 20/1-c ve müfredat ön koşullar listesi"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumlu",
+     "aciklama": "alınabilir"
+    }
+   ]
+  },
+  {
+   "id": "SNR31",
+   "kategori": "Mezuniyet koşulları",
+   "ogrenci_id": "S025",
+   "soru": "Mezun olabilir miyim?",
+   "ilgili_maddeler": [
+    "yonetmelik:29",
+    "olcme:11",
+    "mezuniyet:4"
+   ],
+   "beklenen_arac": "mezuniyet_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S025"
+   },
+   "dogru_sonuc": {
+    "mezun_olabilir": true,
+    "nedenler": [],
+    "gano": 3.25,
+    "tamamlanan_akts": 240,
+    "kalan_akts": 0,
+    "eksik_zorunlu_dersler": [],
+    "eksik_secmeli_gruplari": [],
+    "kaynak": "Yönetmelik Madde 29 ve Ölçme ve Değerlendirme Esasları Yönergesi Madde 11"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumlu",
+     "aciklama": "mezun olabilir"
+    }
+   ]
+  },
+  {
+   "id": "SNR32",
+   "kategori": "Mezuniyet koşulları",
+   "ogrenci_id": "S026",
+   "soru": "Mezuniyet koşullarını sağlıyor muyum?",
+   "ilgili_maddeler": [
+    "yonetmelik:29",
+    "olcme:11",
+    "mezuniyet:4"
+   ],
+   "beklenen_arac": "mezuniyet_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S026"
+   },
+   "dogru_sonuc": {
+    "mezun_olabilir": true,
+    "nedenler": [],
+    "gano": 2.56,
+    "tamamlanan_akts": 240,
+    "kalan_akts": 0,
+    "eksik_zorunlu_dersler": [],
+    "eksik_secmeli_gruplari": [],
+    "kaynak": "Yönetmelik Madde 29 ve Ölçme ve Değerlendirme Esasları Yönergesi Madde 11"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumlu",
+     "aciklama": "mezun olabilir"
+    }
+   ]
+  },
+  {
+   "id": "SNR33",
+   "kategori": "Mezuniyet koşulları",
+   "ogrenci_id": "S027",
+   "soru": "Bu dönem sonunda mezun olabilecek miyim?",
+   "ilgili_maddeler": [
+    "yonetmelik:29",
+    "olcme:11",
+    "mezuniyet:4"
+   ],
+   "beklenen_arac": "mezuniyet_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S027"
+   },
+   "dogru_sonuc": {
+    "mezun_olabilir": false,
+    "nedenler": [
+     "GANO 1.68, en az 2.00 olmalı"
+    ],
+    "gano": 1.68,
+    "tamamlanan_akts": 240,
+    "kalan_akts": 0,
+    "eksik_zorunlu_dersler": [],
+    "eksik_secmeli_gruplari": [],
+    "kaynak": "Yönetmelik Madde 29 ve Ölçme ve Değerlendirme Esasları Yönergesi Madde 11"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "mezun olamaz"
+    }
+   ]
+  },
+  {
+   "id": "SNR34",
+   "kategori": "Mezuniyet koşulları",
+   "ogrenci_id": "S028",
+   "soru": "Mezun olmaya hak kazandım mı?",
+   "ilgili_maddeler": [
+    "yonetmelik:29",
+    "olcme:11",
+    "mezuniyet:4"
+   ],
+   "beklenen_arac": "mezuniyet_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S028"
+   },
+   "dogru_sonuc": {
+    "mezun_olabilir": false,
+    "nedenler": [
+     "1 zorunlu ders tamamlanmadı",
+     "10 AKTS eksik"
+    ],
+    "gano": 3.16,
+    "tamamlanan_akts": 230,
+    "kalan_akts": 10,
+    "eksik_zorunlu_dersler": [
+     {
+      "kod": "BSM488",
+      "ad": "Bitirme Projesi II",
+      "yariyil": 8,
+      "durum": "FF"
+     }
+    ],
+    "eksik_secmeli_gruplari": [],
+    "kaynak": "Yönetmelik Madde 29 ve Ölçme ve Değerlendirme Esasları Yönergesi Madde 11"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "mezun olamaz"
+    }
+   ]
+  },
+  {
+   "id": "SNR35",
+   "kategori": "Mezuniyet koşulları",
+   "ogrenci_id": "S029",
+   "soru": "Mezun olabilmek için durumum nedir?",
+   "ilgili_maddeler": [
+    "yonetmelik:29",
+    "olcme:11",
+    "mezuniyet:4"
+   ],
+   "beklenen_arac": "mezuniyet_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S029"
+   },
+   "dogru_sonuc": {
+    "mezun_olabilir": false,
+    "nedenler": [
+     "1 zorunlu ders tamamlanmadı",
+     "4 seçmeli ders eksik",
+     "30 AKTS eksik"
+    ],
+    "gano": 2.8,
+    "tamamlanan_akts": 210,
+    "kalan_akts": 30,
+    "eksik_zorunlu_dersler": [
+     {
+      "kod": "BSM488",
+      "ad": "Bitirme Projesi II",
+      "yariyil": 8,
+      "durum": "alınmadı"
+     }
+    ],
+    "eksik_secmeli_gruplari": [
+     {
+      "grup": "teknik_b",
+      "gereken": 4,
+      "gecilen": 0,
+      "eksik": 4,
+      "not": "İşletmede Mesleki Eğitim (BSM400) alındı"
+     }
+    ],
+    "kaynak": "Yönetmelik Madde 29 ve Ölçme ve Değerlendirme Esasları Yönergesi Madde 11"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "mezun olamaz"
+    }
+   ]
+  },
+  {
+   "id": "SNR36",
+   "kategori": "Mezuniyet koşulları",
+   "ogrenci_id": "S030",
+   "soru": "Diploma almaya hak kazandım mı?",
+   "ilgili_maddeler": [
+    "yonetmelik:29",
+    "olcme:11",
+    "mezuniyet:4"
+   ],
+   "beklenen_arac": "mezuniyet_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S030"
+   },
+   "dogru_sonuc": {
+    "mezun_olabilir": true,
+    "nedenler": [],
+    "gano": 2.63,
+    "tamamlanan_akts": 240,
+    "kalan_akts": 0,
+    "eksik_zorunlu_dersler": [],
+    "eksik_secmeli_gruplari": [],
+    "kaynak": "Yönetmelik Madde 29 ve Ölçme ve Değerlendirme Esasları Yönergesi Madde 11"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumlu",
+     "aciklama": "mezun olabilir"
+    }
+   ]
+  },
+  {
+   "id": "SNR37",
+   "kategori": "Mezuniyet koşulları",
+   "ogrenci_id": "S013",
+   "soru": "Mezun olabiliyor muyum?",
+   "ilgili_maddeler": [
+    "yonetmelik:29",
+    "olcme:11",
+    "mezuniyet:4"
+   ],
+   "beklenen_arac": "mezuniyet_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S013"
+   },
+   "dogru_sonuc": {
+    "mezun_olabilir": false,
+    "nedenler": [
+     "3 zorunlu ders tamamlanmadı",
+     "2 seçmeli ders eksik",
+     "28 AKTS eksik"
+    ],
+    "gano": 2.3,
+    "tamamlanan_akts": 212,
+    "kalan_akts": 28,
+    "eksik_zorunlu_dersler": [
+     {
+      "kod": "OMD312",
+      "ad": "Mühendislik Etiği",
+      "yariyil": 6,
+      "durum": "FD"
+     },
+     {
+      "kod": "BSM487",
+      "ad": "Bitirme Projesi I",
+      "yariyil": 7,
+      "durum": "alınmadı"
+     },
+     {
+      "kod": "BSM488",
+      "ad": "Bitirme Projesi II",
+      "yariyil": 8,
+      "durum": "alınmadı"
+     }
+    ],
+    "eksik_secmeli_gruplari": [
+     {
+      "grup": "teknik_a_bahar",
+      "gereken": 2,
+      "gecilen": 1,
+      "eksik": 1
+     },
+     {
+      "grup": "teknik_b",
+      "gereken": 8,
+      "gecilen": 7,
+      "eksik": 1,
+      "not": "BSM400 alınmadıysa 8, alındıysa 4 teknik seçmeli (B) gerekir"
+     }
+    ],
+    "kaynak": "Yönetmelik Madde 29 ve Ölçme ve Değerlendirme Esasları Yönergesi Madde 11"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "mezun olamaz"
+    }
+   ]
+  },
+  {
+   "id": "SNR38",
+   "kategori": "Mezuniyet koşulları",
+   "ogrenci_id": "S016",
+   "soru": "Mezuniyet şartlarını tamamladım mı?",
+   "ilgili_maddeler": [
+    "yonetmelik:29",
+    "olcme:11",
+    "mezuniyet:4"
+   ],
+   "beklenen_arac": "mezuniyet_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S016"
+   },
+   "dogru_sonuc": {
+    "mezun_olabilir": false,
+    "nedenler": [
+     "2 zorunlu ders tamamlanmadı",
+     "12 AKTS eksik"
+    ],
+    "gano": 2.47,
+    "tamamlanan_akts": 228,
+    "kalan_akts": 12,
+    "eksik_zorunlu_dersler": [
+     {
+      "kod": "OMD306",
+      "ad": "İş Sağlığı ve Güvenliği II",
+      "yariyil": 6,
+      "durum": "FD"
+     },
+     {
+      "kod": "BSM488",
+      "ad": "Bitirme Projesi II",
+      "yariyil": 8,
+      "durum": "alınmadı"
+     }
+    ],
+    "eksik_secmeli_gruplari": [],
+    "kaynak": "Yönetmelik Madde 29 ve Ölçme ve Değerlendirme Esasları Yönergesi Madde 11"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "mezun olamaz"
+    }
+   ]
+  },
+  {
+   "id": "SNR39",
+   "kategori": "Mezuniyet koşulları",
+   "ogrenci_id": "S017",
+   "soru": "Mezun olmam için her şey tamam mı?",
+   "ilgili_maddeler": [
+    "yonetmelik:29",
+    "olcme:11",
+    "mezuniyet:4"
+   ],
+   "beklenen_arac": "mezuniyet_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S017"
+   },
+   "dogru_sonuc": {
+    "mezun_olabilir": false,
+    "nedenler": [
+     "2 zorunlu ders tamamlanmadı",
+     "1 seçmeli ders eksik",
+     "22 AKTS eksik"
+    ],
+    "gano": 2.19,
+    "tamamlanan_akts": 218,
+    "kalan_akts": 22,
+    "eksik_zorunlu_dersler": [
+     {
+      "kod": "BSM487",
+      "ad": "Bitirme Projesi I",
+      "yariyil": 7,
+      "durum": "DD"
+     },
+     {
+      "kod": "BSM488",
+      "ad": "Bitirme Projesi II",
+      "yariyil": 8,
+      "durum": "FD"
+     }
+    ],
+    "eksik_secmeli_gruplari": [
+     {
+      "grup": "teknik_b",
+      "gereken": 8,
+      "gecilen": 7,
+      "eksik": 1,
+      "not": "BSM400 alınmadıysa 8, alındıysa 4 teknik seçmeli (B) gerekir"
+     }
+    ],
+    "kaynak": "Yönetmelik Madde 29 ve Ölçme ve Değerlendirme Esasları Yönergesi Madde 11"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "mezun olamaz"
+    }
+   ]
+  },
+  {
+   "id": "SNR40",
+   "kategori": "Mezuniyet koşulları",
+   "ogrenci_id": "S005",
+   "soru": "Şu an mezun olabilir miyim?",
+   "ilgili_maddeler": [
+    "yonetmelik:29",
+    "olcme:11",
+    "mezuniyet:4"
+   ],
+   "beklenen_arac": "mezuniyet_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S005"
+   },
+   "dogru_sonuc": {
+    "mezun_olabilir": false,
+    "nedenler": [
+     "1 zorunlu ders tamamlanmadı",
+     "4 seçmeli ders eksik",
+     "30 AKTS eksik"
+    ],
+    "gano": 3.12,
+    "tamamlanan_akts": 210,
+    "kalan_akts": 30,
+    "eksik_zorunlu_dersler": [
+     {
+      "kod": "BSM488",
+      "ad": "Bitirme Projesi II",
+      "yariyil": 8,
+      "durum": "alınmadı"
+     }
+    ],
+    "eksik_secmeli_gruplari": [
+     {
+      "grup": "teknik_b",
+      "gereken": 8,
+      "gecilen": 4,
+      "eksik": 4,
+      "not": "BSM400 alınmadıysa 8, alındıysa 4 teknik seçmeli (B) gerekir"
+     }
+    ],
+    "kaynak": "Yönetmelik Madde 29 ve Ölçme ve Değerlendirme Esasları Yönergesi Madde 11"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "mezun olamaz"
+    }
+   ]
+  },
+  {
+   "id": "SNR41",
+   "kategori": "Birden fazla kuralın birlikte uygulanması",
+   "ogrenci_id": "S027",
+   "soru": "Bütün derslerimi geçtim ama mezun olamayacağımı söylediler, neden?",
+   "ilgili_maddeler": [
+    "yonetmelik:29",
+    "olcme:11",
+    "mezuniyet:4"
+   ],
+   "beklenen_arac": "mezuniyet_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S027"
+   },
+   "dogru_sonuc": {
+    "mezun_olabilir": false,
+    "nedenler": [
+     "GANO 1.68, en az 2.00 olmalı"
+    ],
+    "gano": 1.68,
+    "tamamlanan_akts": 240,
+    "kalan_akts": 0,
+    "eksik_zorunlu_dersler": [],
+    "eksik_secmeli_gruplari": [],
+    "kaynak": "Yönetmelik Madde 29 ve Ölçme ve Değerlendirme Esasları Yönergesi Madde 11"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "mezun olamaz"
+    },
+    {
+     "tur": "icerir",
+     "desen": "1[.,]68",
+     "aciklama": "GANO 1.68"
+    }
+   ]
+  },
+  {
+   "id": "SNR42",
+   "kategori": "Birden fazla kuralın birlikte uygulanması",
+   "ogrenci_id": "S014",
+   "soru": "Mezun olmak için hem AKTS hem not ortalaması açısından durumum nedir?",
+   "ilgili_maddeler": [
+    "yonetmelik:29",
+    "olcme:11",
+    "mezuniyet:4"
+   ],
+   "beklenen_arac": "mezuniyet_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S014"
+   },
+   "dogru_sonuc": {
+    "mezun_olabilir": false,
+    "nedenler": [
+     "4 zorunlu ders tamamlanmadı",
+     "4 seçmeli ders eksik",
+     "37 AKTS eksik",
+     "GANO 1.98, en az 2.00 olmalı"
+    ],
+    "gano": 1.98,
+    "tamamlanan_akts": 203,
+    "kalan_akts": 37,
+    "eksik_zorunlu_dersler": [
+     {
+      "kod": "OMD306",
+      "ad": "İş Sağlığı ve Güvenliği II",
+      "yariyil": 6,
+      "durum": "DD"
+     },
+     {
+      "kod": "OMD312",
+      "ad": "Mühendislik Etiği",
+      "yariyil": 6,
+      "durum": "FF"
+     },
+     {
+      "kod": "BSM485",
+      "ad": "Staj II",
+      "yariyil": 7,
+      "durum": "FD"
+     },
+     {
+      "kod": "BSM488",
+      "ad": "Bitirme Projesi II",
+      "yariyil": 8,
+      "durum": "DD"
+     }
+    ],
+    "eksik_secmeli_gruplari": [
+     {
+      "grup": "teknik_b",
+      "gereken": 8,
+      "gecilen": 4,
+      "eksik": 4,
+      "not": "BSM400 alınmadıysa 8, alındıysa 4 teknik seçmeli (B) gerekir"
+     }
+    ],
+    "kaynak": "Yönetmelik Madde 29 ve Ölçme ve Değerlendirme Esasları Yönergesi Madde 11"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "mezun olamaz"
+    },
+    {
+     "tur": "icerir",
+     "desen": "1[.,]98",
+     "aciklama": "GANO 1.98"
+    },
+    {
+     "tur": "icerir",
+     "desen": "OMD306",
+     "aciklama": "eksik ders OMD306"
+    },
+    {
+     "tur": "icerir",
+     "desen": "OMD312",
+     "aciklama": "eksik ders OMD312"
+    }
+   ]
+  },
+  {
+   "id": "SNR43",
+   "kategori": "Birden fazla kuralın birlikte uygulanması",
+   "ogrenci_id": "S021",
+   "soru": "Gelecek dönem BSM208, BSM205, BSM204 ve CPE210 derslerini almak istiyorum, olur mu?",
+   "ilgili_maddeler": [
+    "yonetmelik:21",
+    "yonetmelik:20"
+   ],
+   "beklenen_arac": "ders_yuku_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S021",
+    "ders_kodlari": [
+     "BSM208",
+     "BSM205",
+     "BSM204",
+     "CPE210"
+    ]
+   },
+   "dogru_sonuc": {
+    "uygun": false,
+    "toplam_akts": 20,
+    "ust_sinir_akts": 40,
+    "planlanan_yariyil": 6,
+    "sorunlar": [
+     "BSM208 için ön koşul sağlanmıyor: BSM205",
+     "CPE210 zaten AA ile geçilmiş"
+    ],
+    "uyarilar": [
+     "Toplam 20 AKTS, en az 30 AKTS alınması gerekir (Madde 21/3)",
+     "Başarısız olunan FOL282 bu dönem açılıyor ve listede yok; önce alt yarıyıl dersleri alınmalıdır (Madde 21/3, 21/9)"
+    ],
+    "kaynak": "Yönetmelik Madde 21/2, 21/3, 21/4 ve 21/7"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "plan uygun değil"
+    },
+    {
+     "tur": "icerir",
+     "desen": "BSM208",
+     "aciklama": "BSM208 için ön koşul sağlanmıyor: BSM205"
+    },
+    {
+     "tur": "icerir",
+     "desen": "CPE210",
+     "aciklama": "CPE210 zaten AA ile geçilmiş"
+    }
+   ]
+  },
+  {
+   "id": "SNR44",
+   "kategori": "Birden fazla kuralın birlikte uygulanması",
+   "ogrenci_id": "S023",
+   "soru": "Gelecek dönem BSM302, BSM304, CPE306 ve OMD306 derslerini alacağım, bir sorun var mı?",
+   "ilgili_maddeler": [
+    "yonetmelik:21",
+    "yonetmelik:20"
+   ],
+   "beklenen_arac": "ders_yuku_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S023",
+    "ders_kodlari": [
+     "BSM302",
+     "BSM304",
+     "CPE306",
+     "OMD306"
+    ]
+   },
+   "dogru_sonuc": {
+    "uygun": false,
+    "toplam_akts": 18,
+    "ust_sinir_akts": 40,
+    "planlanan_yariyil": 6,
+    "sorunlar": [
+     "BSM304 için ön koşul sağlanmıyor: BSM203"
+    ],
+    "uyarilar": [
+     "Toplam 18 AKTS, en az 30 AKTS alınması gerekir (Madde 21/3)"
+    ],
+    "kaynak": "Yönetmelik Madde 21/2, 21/3, 21/4 ve 21/7"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "plan uygun değil"
+    },
+    {
+     "tur": "icerir",
+     "desen": "BSM304",
+     "aciklama": "BSM304 için ön koşul sağlanmıyor: BSM203"
+    }
+   ]
+  },
+  {
+   "id": "SNR45",
+   "kategori": "Birden fazla kuralın birlikte uygulanması",
+   "ogrenci_id": "S010",
+   "soru": "Ortalamam 2,50; gelecek dönem BSM323, CPE305, CEC315 derslerinin yanında üst sınıftan BSM485 ve BSM487 derslerini de alabilir miyim?",
+   "ilgili_maddeler": [
+    "yonetmelik:21",
+    "yonetmelik:20"
+   ],
+   "beklenen_arac": "ders_yuku_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S010",
+    "ders_kodlari": [
+     "BSM323",
+     "CPE305",
+     "CEC315",
+     "BSM485",
+     "BSM487"
+    ]
+   },
+   "dogru_sonuc": {
+    "uygun": false,
+    "toplam_akts": 25,
+    "ust_sinir_akts": 40,
+    "planlanan_yariyil": 5,
+    "sorunlar": [
+     "BSM485 üst yarıyıl (7.) dersi; bunun için GANO ≥ 3.00 ve başarısız ders olmaması gerekir",
+     "BSM487 için ön koşul sağlanmıyor: BSM203",
+     "BSM487 üst yarıyıl (7.) dersi; bunun için GANO ≥ 3.00 ve başarısız ders olmaması gerekir"
+    ],
+    "uyarilar": [
+     "Toplam 25 AKTS, en az 30 AKTS alınması gerekir (Madde 21/3)",
+     "Başarısız olunan BSM203 bu dönem açılıyor ve listede yok; önce alt yarıyıl dersleri alınmalıdır (Madde 21/3, 21/9)"
+    ],
+    "kaynak": "Yönetmelik Madde 21/2, 21/3, 21/4 ve 21/7"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "plan uygun değil"
+    },
+    {
+     "tur": "icerir",
+     "desen": "BSM485",
+     "aciklama": "BSM485 üst yarıyıl (7.) dersi; bunun için GANO ≥ 3.00 ve başarısız ders olmaması gerekir"
+    },
+    {
+     "tur": "icerir",
+     "desen": "BSM487",
+     "aciklama": "BSM487 için ön koşul sağlanmıyor: BSM203"
+    }
+   ]
+  },
+  {
+   "id": "SNR46",
+   "kategori": "Birden fazla kuralın birlikte uygulanması",
+   "ogrenci_id": "S016",
+   "soru": "Uzatmadayım, gelecek dönem kalan OMD306 dersimi alırsam mezun olabilir miyim? Ders yüküm uygun mu?",
+   "ilgili_maddeler": [
+    "yonetmelik:21"
+   ],
+   "beklenen_arac": "ders_yuku_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S016",
+    "ders_kodlari": [
+     "OMD306"
+    ]
+   },
+   "dogru_sonuc": {
+    "uygun": true,
+    "toplam_akts": 2,
+    "ust_sinir_akts": 50,
+    "planlanan_yariyil": 10,
+    "sorunlar": [],
+    "uyarilar": [
+     "Mezuniyete iki yarıyıl kaldığı için 50 AKTS'ye kadar ders alınabilir; bu durum yönetim kurulu kararı gerektirir (Madde 21/7).",
+     "Toplam 2 AKTS, en az 30 AKTS alınması gerekir (Madde 21/3)"
+    ],
+    "kaynak": "Yönetmelik Madde 21/2, 21/3, 21/4 ve 21/7"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumlu",
+     "aciklama": "plan uygun"
+    }
+   ]
+  },
+  {
+   "id": "SNR47",
+   "kategori": "Birden fazla kuralın birlikte uygulanması",
+   "ogrenci_id": "S017",
+   "soru": "Gelecek dönem BSM487 ve BSM406 derslerini alabilir miyim?",
+   "ilgili_maddeler": [
+    "yonetmelik:21"
+   ],
+   "beklenen_arac": "ders_yuku_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S017",
+    "ders_kodlari": [
+     "BSM487",
+     "BSM406"
+    ]
+   },
+   "dogru_sonuc": {
+    "uygun": true,
+    "toplam_akts": 12,
+    "ust_sinir_akts": 50,
+    "planlanan_yariyil": 11,
+    "sorunlar": [],
+    "uyarilar": [
+     "Mezuniyete iki yarıyıl kaldığı için 50 AKTS'ye kadar ders alınabilir; bu durum yönetim kurulu kararı gerektirir (Madde 21/7).",
+     "Toplam 12 AKTS, en az 30 AKTS alınması gerekir (Madde 21/3)"
+    ],
+    "kaynak": "Yönetmelik Madde 21/2, 21/3, 21/4 ve 21/7"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumlu",
+     "aciklama": "plan uygun"
+    }
+   ]
+  },
+  {
+   "id": "SNR48",
+   "kategori": "Birden fazla kuralın birlikte uygulanması",
+   "ogrenci_id": "S028",
+   "soru": "Bitirme Projesi II'den kaldım; mezun olmak için neyi tamamlamam gerekiyor?",
+   "ilgili_maddeler": [
+    "yonetmelik:29",
+    "olcme:11",
+    "mezuniyet:4"
+   ],
+   "beklenen_arac": "mezuniyet_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S028"
+   },
+   "dogru_sonuc": {
+    "mezun_olabilir": false,
+    "nedenler": [
+     "1 zorunlu ders tamamlanmadı",
+     "10 AKTS eksik"
+    ],
+    "gano": 3.16,
+    "tamamlanan_akts": 230,
+    "kalan_akts": 10,
+    "eksik_zorunlu_dersler": [
+     {
+      "kod": "BSM488",
+      "ad": "Bitirme Projesi II",
+      "yariyil": 8,
+      "durum": "FF"
+     }
+    ],
+    "eksik_secmeli_gruplari": [],
+    "kaynak": "Yönetmelik Madde 29 ve Ölçme ve Değerlendirme Esasları Yönergesi Madde 11"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "mezun olamaz"
+    },
+    {
+     "tur": "icerir",
+     "desen": "BSM488",
+     "aciklama": "eksik ders BSM488"
+    }
+   ]
+  },
+  {
+   "id": "SNR49",
+   "kategori": "Birden fazla kuralın birlikte uygulanması",
+   "ogrenci_id": "S029",
+   "soru": "Mezun olabilmem için hangi ders ve seçmelileri tamamlamam gerekiyor?",
+   "ilgili_maddeler": [
+    "yonetmelik:29",
+    "olcme:11",
+    "mezuniyet:4"
+   ],
+   "beklenen_arac": "mezuniyet_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S029"
+   },
+   "dogru_sonuc": {
+    "mezun_olabilir": false,
+    "nedenler": [
+     "1 zorunlu ders tamamlanmadı",
+     "4 seçmeli ders eksik",
+     "30 AKTS eksik"
+    ],
+    "gano": 2.8,
+    "tamamlanan_akts": 210,
+    "kalan_akts": 30,
+    "eksik_zorunlu_dersler": [
+     {
+      "kod": "BSM488",
+      "ad": "Bitirme Projesi II",
+      "yariyil": 8,
+      "durum": "alınmadı"
+     }
+    ],
+    "eksik_secmeli_gruplari": [
+     {
+      "grup": "teknik_b",
+      "gereken": 4,
+      "gecilen": 0,
+      "eksik": 4,
+      "not": "İşletmede Mesleki Eğitim (BSM400) alındı"
+     }
+    ],
+    "kaynak": "Yönetmelik Madde 29 ve Ölçme ve Değerlendirme Esasları Yönergesi Madde 11"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumsuz",
+     "aciklama": "mezun olamaz"
+    },
+    {
+     "tur": "icerir",
+     "desen": "BSM488",
+     "aciklama": "eksik ders BSM488"
+    }
+   ]
+  },
+  {
+   "id": "SNR50",
+   "kategori": "Birden fazla kuralın birlikte uygulanması",
+   "ogrenci_id": "S011",
+   "soru": "Gelecek dönem CEC118, CPE212, BSM302, CPE306, OMD306 ve OMD312 derslerini almak istiyorum; kaldığım dersler ve AKTS sınırı açısından uygun mu?",
+   "ilgili_maddeler": [
+    "yonetmelik:21"
+   ],
+   "beklenen_arac": "ders_yuku_kontrol",
+   "beklenen_parametreler": {
+    "ogrenci_id": "S011",
+    "ders_kodlari": [
+     "CEC118",
+     "CPE212",
+     "BSM302",
+     "CPE306",
+     "OMD306",
+     "OMD312"
+    ]
+   },
+   "dogru_sonuc": {
+    "uygun": true,
+    "toplam_akts": 23,
+    "ust_sinir_akts": 40,
+    "planlanan_yariyil": 6,
+    "sorunlar": [],
+    "uyarilar": [
+     "Toplam 23 AKTS, en az 30 AKTS alınması gerekir (Madde 21/3)"
+    ],
+    "kaynak": "Yönetmelik Madde 21/2, 21/3, 21/4 ve 21/7"
+   },
+   "cevap_kontrolleri": [
+    {
+     "tur": "olumlu",
+     "aciklama": "plan uygun"
+    }
+   ]
+  }
+ ]
+}

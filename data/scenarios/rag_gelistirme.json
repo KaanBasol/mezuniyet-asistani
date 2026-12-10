@@ -1,0 +1,31 @@
+{
+  "aciklama": "Bilgi getirme (RAG) ayarlarını iyileştirmek için GELİŞTİRME soru seti. Nihai 50 test senaryosundan ayrıdır (TÜBİTAK formu, risk 3: nihai test koşulları sabit tutulur). 'ilgili' alanı, cevabın bulunduğu 'belge:madde' listesidir.",
+  "sorular": [
+    {"soru": "Mezun olabilmek için not ortalamamın en az kaç olması lazım?", "ilgili": ["yonetmelik:29", "olcme:11", "mezuniyet:4"]},
+    {"soru": "Lisans programından mezun olmak için toplam kaç AKTS gerekiyor?", "ilgili": ["mezuniyet:4"]},
+    {"soru": "Bir dönemde en fazla kaç AKTS ders alabilirim?", "ilgili": ["yonetmelik:21"]},
+    {"soru": "Ortalamam 3'ün üzerindeyse üst sınıftan ders seçebilir miyim?", "ilgili": ["yonetmelik:21"]},
+    {"soru": "Son iki dönemde mezun olabilecek durumdaysam 40 AKTS'den fazla ders alabilir miyim?", "ilgili": ["yonetmelik:21"]},
+    {"soru": "Güz döneminde kaldığım dersi bahar döneminde tekrar alabilir miyim?", "ilgili": ["yonetmelik:21"]},
+    {"soru": "Bir dersi tekrar aldığımda ortalamaya hangi not sayılır?", "ilgili": ["yonetmelik:21", "yaz_okulu:9"]},
+    {"soru": "Genel not ortalaması nasıl hesaplanıyor, virgülden sonra kaç basamak yuvarlanıyor?", "ilgili": ["yonetmelik:26"]},
+    {"soru": "DC notu geçer not mu sayılıyor?", "ilgili": ["olcme:10"]},
+    {"soru": "Ortalamam 2'nin altına düştü, hangi dersleri tekrar almam gerekiyor?", "ilgili": ["olcme:11"]},
+    {"soru": "Hangi harf notları dersten kaldığım anlamına geliyor?", "ilgili": ["olcme:10", "olcme:9"]},
+    {"soru": "Ham başarı notu 75 olursa mutlak değerlendirmede harf notum ne olur?", "ilgili": ["olcme:9"]},
+    {"soru": "Final sınavından 50'nin altında alırsam bağıl değerlendirmeye girmeden kalır mıyım?", "ilgili": ["olcme:8"]},
+    {"soru": "Vize ve finalin başarı notuna etkisi yüzde kaç?", "ilgili": ["olcme:7"]},
+    {"soru": "Ön koşullu ders ne demek, nasıl alınır?", "ilgili": ["yonetmelik:20"]},
+    {"soru": "Derslere devam zorunluluğu yüzde kaç, devamsızlıktan kalırsam ne olur?", "ilgili": ["yonetmelik:22"]},
+    {"soru": "Finale girmediysem bütünleme sınavına girebilir miyim?", "ilgili": ["yonetmelik:23"]},
+    {"soru": "Mezuniyetime tek dersim kaldı, tek ders sınavına girebilir miyim?", "ilgili": ["yonetmelik:23", "yaz_okulu:10"]},
+    {"soru": "Dört yıllık bölümü en fazla kaç yılda bitirmem gerekiyor?", "ilgili": ["yonetmelik:10"]},
+    {"soru": "Kaydımı kaç dönem dondurabilirim?", "ilgili": ["yonetmelik:27"]},
+    {"soru": "Onur öğrencisi olmak için ortalamanın kaç olması gerekir?", "ilgili": ["mezuniyet:5"]},
+    {"soru": "Yaz okulunda en fazla kaç ders alabilirim?", "ilgili": ["yaz_okulu:8"]},
+    {"soru": "DC aldığım dersi ortalamamı yükseltmek için yaz okulunda alabilir miyim?", "ilgili": ["yaz_okulu:8"]},
+    {"soru": "Yaz okulunda dersleri bitirirsem ne zaman mezun sayılırım?", "ilgili": ["yaz_okulu:11"]},
+    {"soru": "Üniversite seçmeli dersleri not ortalamama etki ediyor mu?", "ilgili": ["secmeli:7"]},
+    {"soru": "Toplam kaç tane üniversite seçmeli dersi alabilirim?", "ilgili": ["secmeli:6"]}
+  ]
+}

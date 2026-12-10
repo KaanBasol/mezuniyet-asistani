@@ -1,0 +1,154 @@
+"""FastAPI sunucusu: Flutter mobil uygulamasının bağlandığı arayüz (TÜBİTAK formu 2.6).
+
+Dil modelleri ve hesaplama araçları bu bilgisayarda çalışır; mobil uygulama yalnızca bu API'yi çağırır.
+
+Çalıştırma (aynı Wi-Fi'daki telefondan erişim için 0.0.0.0):
+  .\\.venv\\Scripts\\python.exe -m uvicorn api.main:app --host 0.0.0.0 --port 8000
+Belgeler: http://localhost:8000/docs
+"""
+import json
+import re
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+
+from src.tools import hesaplama as h
+from src.tools.arac_tanimlari import TRANSKRIPT_KLASORU, mufredat_yukle, transkript_yukle
+from src.tools.kurallar import GECERLI_NOTLAR
+
+app = FastAPI(title="Mezuniyet Planlama Asistanı API",
+              description="Küçük dil modelleriyle ajan tabanlı mezuniyet ve ders planlama asistanı (araştırma prototipi). "
+                          "Sonuçlar resmî akademik danışmanlık yerine geçmez.",
+              version="0.1.0")
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+
+MODELLER = {"lfm3:1.7b": "LFM3-1.7B", "qwen2.5:1.5b": "Qwen2.5-1.5B-Instruct", "gemma3:1b": "Gemma-3-1B-IT"}
+VARSAYILAN_MODEL = "lfm3:1.7b"
+
+
+class SoruIstegi(BaseModel):
+    ogrenci_id: str = Field(examples=["S028"])
+    soru: str = Field(examples=["Mezun olabilir miyim?"])
+    model: str = Field(default=VARSAYILAN_MODEL, examples=list(MODELLER))
+
+
+class DersPlani(BaseModel):
+    ders_kodlari: list[str] = Field(examples=[["BSM323", "CPE305"]])
+
+
+class TranskriptDers(BaseModel):
+    kod: str
+    yariyil: int = Field(ge=1, le=14)
+    donem: str = Field(pattern="^(guz|bahar)$")
+    harf: str
+
+
+class TranskriptYukleme(BaseModel):
+    tamamlanan_yariyil: int = Field(ge=0, le=14)
+    dersler: list[TranskriptDers]
+    aciklama: str = ""
+
+
+def _ogrenci(ogrenci_id: str) -> dict:
+    try:
+        return transkript_yukle(ogrenci_id)
+    except h.AracHatasi as e:
+        raise HTTPException(404, str(e))
+
+
+def _ozet(t: dict, m: dict) -> dict:
+    mez = h.mezuniyet_kontrol(t, m) if t["dersler"] else None
+    return {
+        "ogrenci_id": t["ogrenci_id"], "aciklama": t.get("aciklama", ""),
+        "tamamlanan_yariyil": t["tamamlanan_yariyil"],
+        "gano": mez["gano"] if mez else None,
+        "tamamlanan_akts": mez["tamamlanan_akts"] if mez else 0,
+        "kalan_akts": mez["kalan_akts"] if mez else m["mezuniyet"]["toplam_akts"],
+        "mezun_olabilir": mez["mezun_olabilir"] if mez else False,
+    }
+
+
+@app.get("/saglik")
+def saglik():
+    return {"durum": "çalışıyor"}
+
+
+@app.get("/modeller")
+def modeller():
+    return [{"id": k, "ad": v} for k, v in MODELLER.items()]
+
+
+@app.get("/ogrenciler")
+def ogrenciler():
+    m = mufredat_yukle()
+    dosyalar = sorted(TRANSKRIPT_KLASORU.glob("[SY][0-9][0-9][0-9].json"))
+    return [_ozet(json.loads(f.read_text(encoding="utf-8")), m) for f in dosyalar]
+
+
+@app.get("/ogrenciler/{ogrenci_id}")
+def ogrenci(ogrenci_id: str):
+    t, m = _ogrenci(ogrenci_id), mufredat_yukle()
+    dersler = h.ders_sozlugu(m)
+    return {**_ozet(t, m), "dersler": [{**d, "ad": dersler[d["kod"]]["ad"], "akts": dersler[d["kod"]]["akts"]}
+                                       for d in t["dersler"]]}
+
+
+@app.get("/ogrenciler/{ogrenci_id}/mezuniyet")
+def mezuniyet(ogrenci_id: str):
+    return h.mezuniyet_kontrol(_ogrenci(ogrenci_id), mufredat_yukle())
+
+
+@app.get("/ogrenciler/{ogrenci_id}/basarisiz-dersler")
+def basarisiz(ogrenci_id: str):
+    return h.basarisiz_dersler(_ogrenci(ogrenci_id), mufredat_yukle())
+
+
+@app.post("/ogrenciler/{ogrenci_id}/ders-plani")
+def ders_plani(ogrenci_id: str, plan: DersPlani):
+    try:
+        return h.ders_yuku_kontrol(_ogrenci(ogrenci_id), mufredat_yukle(), plan.ders_kodlari)
+    except h.AracHatasi as e:
+        raise HTTPException(422, str(e))
+
+
+@app.post("/transkript", status_code=201)
+def transkript_yukle_uc(veri: TranskriptYukleme):
+    """Sentetik bir transkript yükler; Y001, Y002... numarası verilir. Gerçek kişisel veri yüklenmemelidir."""
+    m = mufredat_yukle()
+    kodlar = h.ders_sozlugu(m)
+    for d in veri.dersler:
+        if d.kod.upper() not in kodlar:
+            raise HTTPException(422, f"Müfredatta olmayan ders: {d.kod}")
+        if d.harf.upper() not in GECERLI_NOTLAR:
+            raise HTTPException(422, f"Geçersiz harf notu: {d.harf}")
+    mevcut = [int(re.sub(r"\D", "", f.stem)) for f in TRANSKRIPT_KLASORU.glob("Y[0-9][0-9][0-9].json")]
+    yeni_id = f"Y{(max(mevcut) + 1 if mevcut else 1):03d}"
+    t = {"ogrenci_id": yeni_id, "profil": "yuklenen", "aciklama": veri.aciklama or "Yüklenen transkript",
+         "program": m["program"], "tamamlanan_yariyil": veri.tamamlanan_yariyil,
+         "dersler": [{"kod": d.kod.upper(), "yariyil": d.yariyil, "donem": d.donem, "harf": d.harf.upper()}
+                     for d in veri.dersler]}
+    (TRANSKRIPT_KLASORU / f"{yeni_id}.json").write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding="utf-8")
+    return _ozet(t, m)
+
+
+@app.post("/sor")
+def sor(istek: SoruIstegi):
+    """Öğrencinin sorusunu ajan ile cevaplar: RAG + küçük dil modeli + hesaplama aracı."""
+    if istek.model not in MODELLER:
+        raise HTTPException(422, f"Desteklenmeyen model. Seçenekler: {list(MODELLER)}")
+    _ogrenci(istek.ogrenci_id)
+    from src.agent.ajan import cevapla
+    from src.rag.indeks import ara
+    parcalar = ara(istek.soru, 5)
+    k = cevapla(istek.model, istek.soru, istek.ogrenci_id.upper(), parcalar)
+    return {
+        "cevap": k["cevap"],
+        "model": MODELLER[istek.model],
+        "arac": k["arac"], "parametreler": k["parametreler"], "arac_sonucu": k["arac_sonucu"],
+        "ilgili_maddeler": [{"belge": p["belge_adi"], "madde": p["madde"], "baslik": p["baslik"],
+                             "metin": p["metin"]} for p in parcalar],
+        "sure_sn": k["sure_toplam_sn"],
+        "uyari": "Bu cevap araştırma prototipi tarafından üretilmiştir; resmî danışmanlık yerine geçmez.",
+    }
