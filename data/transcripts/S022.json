@@ -1,0 +1,221 @@
+{
+ "ogrenci_id": "S022",
+ "profil": "on_kosul",
+ "aciklama": "Lineer Cebir'den kalmış, Numerical Analysis'i alamayan öğrenci",
+ "program": "Bilgisayar Mühendisliği (%30 İngilizce)",
+ "giris_yili": 2024,
+ "tamamlanan_yariyil": 4,
+ "dersler": [
+  {
+   "kod": "BSM101",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "BB"
+  },
+  {
+   "kod": "CPE103",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "CC"
+  },
+  {
+   "kod": "FIZ195",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "BA"
+  },
+  {
+   "kod": "FOL183",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "BA"
+  },
+  {
+   "kod": "KIM195",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "BA"
+  },
+  {
+   "kod": "MAT195",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "CC"
+  },
+  {
+   "kod": "TUR181",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "DC"
+  },
+  {
+   "kod": "BSM104",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2024-2025",
+   "harf": "CB"
+  },
+  {
+   "kod": "CEC118",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2024-2025",
+   "harf": "CC"
+  },
+  {
+   "kod": "FIZ196",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2024-2025",
+   "harf": "AA"
+  },
+  {
+   "kod": "FOL184",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2024-2025",
+   "harf": "CC"
+  },
+  {
+   "kod": "MAT196",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2024-2025",
+   "harf": "BB"
+  },
+  {
+   "kod": "MAT198",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2024-2025",
+   "harf": "FF"
+  },
+  {
+   "kod": "TUR182",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2024-2025",
+   "harf": "DD"
+  },
+  {
+   "kod": "AIT181",
+   "yariyil": 3,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "FD"
+  },
+  {
+   "kod": "BSM203",
+   "yariyil": 3,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "DC"
+  },
+  {
+   "kod": "BSM205",
+   "yariyil": 3,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "AA"
+  },
+  {
+   "kod": "CPE207",
+   "yariyil": 3,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "BB"
+  },
+  {
+   "kod": "CPE209",
+   "yariyil": 3,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "CB"
+  },
+  {
+   "kod": "FOL281",
+   "yariyil": 3,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "CB"
+  },
+  {
+   "kod": "MAT289",
+   "yariyil": 3,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "DC"
+  },
+  {
+   "kod": "MAT198",
+   "yariyil": 4,
+   "donem": "bahar",
+   "akademik_yil": "2025-2026",
+   "harf": "DD"
+  },
+  {
+   "kod": "TUR182",
+   "yariyil": 4,
+   "donem": "bahar",
+   "akademik_yil": "2025-2026",
+   "harf": "AA"
+  },
+  {
+   "kod": "AIT182",
+   "yariyil": 4,
+   "donem": "bahar",
+   "akademik_yil": "2025-2026",
+   "harf": "CB"
+  },
+  {
+   "kod": "BSM204",
+   "yariyil": 4,
+   "donem": "bahar",
+   "akademik_yil": "2025-2026",
+   "harf": "BB"
+  },
+  {
+   "kod": "BSM206",
+   "yariyil": 4,
+   "donem": "bahar",
+   "akademik_yil": "2025-2026",
+   "harf": "BA"
+  },
+  {
+   "kod": "BSM208",
+   "yariyil": 4,
+   "donem": "bahar",
+   "akademik_yil": "2025-2026",
+   "harf": "CB"
+  },
+  {
+   "kod": "CPE210",
+   "yariyil": 4,
+   "donem": "bahar",
+   "akademik_yil": "2025-2026",
+   "harf": "BB"
+  },
+  {
+   "kod": "CPE212",
+   "yariyil": 4,
+   "donem": "bahar",
+   "akademik_yil": "2025-2026",
+   "harf": "CB"
+  },
+  {
+   "kod": "FOL282",
+   "yariyil": 4,
+   "donem": "bahar",
+   "akademik_yil": "2025-2026",
+   "harf": "CC"
+  }
+ ],
+ "uretim_tohumu": 220922000
+}

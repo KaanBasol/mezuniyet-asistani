@@ -1,0 +1,158 @@
+{
+ "ogrenci_id": "S009",
+ "profil": "basarisiz_dersli",
+ "aciklama": "2. sınıf ortasında, kalan dersleri olan öğrenci",
+ "program": "Bilgisayar Mühendisliği (%30 İngilizce)",
+ "giris_yili": 2024,
+ "tamamlanan_yariyil": 3,
+ "dersler": [
+  {
+   "kod": "BSM101",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "BB"
+  },
+  {
+   "kod": "CPE103",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "CC"
+  },
+  {
+   "kod": "FIZ195",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "AA"
+  },
+  {
+   "kod": "FOL183",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "CB"
+  },
+  {
+   "kod": "KIM195",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "CB"
+  },
+  {
+   "kod": "MAT195",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "CB"
+  },
+  {
+   "kod": "TUR181",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "BA"
+  },
+  {
+   "kod": "BSM104",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2024-2025",
+   "harf": "AA"
+  },
+  {
+   "kod": "CEC118",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2024-2025",
+   "harf": "BA"
+  },
+  {
+   "kod": "FIZ196",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2024-2025",
+   "harf": "DD"
+  },
+  {
+   "kod": "FOL184",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2024-2025",
+   "harf": "CC"
+  },
+  {
+   "kod": "MAT196",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2024-2025",
+   "harf": "DC"
+  },
+  {
+   "kod": "MAT198",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2024-2025",
+   "harf": "CB"
+  },
+  {
+   "kod": "TUR182",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2024-2025",
+   "harf": "DC"
+  },
+  {
+   "kod": "AIT181",
+   "yariyil": 3,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "CB"
+  },
+  {
+   "kod": "BSM203",
+   "yariyil": 3,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "BA"
+  },
+  {
+   "kod": "BSM205",
+   "yariyil": 3,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "BB"
+  },
+  {
+   "kod": "CPE207",
+   "yariyil": 3,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "FF"
+  },
+  {
+   "kod": "CPE209",
+   "yariyil": 3,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "CC"
+  },
+  {
+   "kod": "FOL281",
+   "yariyil": 3,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "CC"
+  },
+  {
+   "kod": "MAT289",
+   "yariyil": 3,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "CB"
+  }
+ ],
+ "uretim_tohumu": 220909001
+}

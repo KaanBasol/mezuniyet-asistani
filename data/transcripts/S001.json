@@ -1,0 +1,109 @@
+{
+ "ogrenci_id": "S001",
+ "profil": "basarili",
+ "aciklama": "2. sınıf başında, başarılı öğrenci",
+ "program": "Bilgisayar Mühendisliği (%30 İngilizce)",
+ "giris_yili": 2025,
+ "tamamlanan_yariyil": 2,
+ "dersler": [
+  {
+   "kod": "BSM101",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "AA"
+  },
+  {
+   "kod": "CPE103",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "AA"
+  },
+  {
+   "kod": "FIZ195",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "BB"
+  },
+  {
+   "kod": "FOL183",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "BA"
+  },
+  {
+   "kod": "KIM195",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "BA"
+  },
+  {
+   "kod": "MAT195",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "BA"
+  },
+  {
+   "kod": "TUR181",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "BB"
+  },
+  {
+   "kod": "BSM104",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2025-2026",
+   "harf": "BA"
+  },
+  {
+   "kod": "CEC118",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2025-2026",
+   "harf": "BB"
+  },
+  {
+   "kod": "FIZ196",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2025-2026",
+   "harf": "BB"
+  },
+  {
+   "kod": "FOL184",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2025-2026",
+   "harf": "BA"
+  },
+  {
+   "kod": "MAT196",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2025-2026",
+   "harf": "BA"
+  },
+  {
+   "kod": "MAT198",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2025-2026",
+   "harf": "CB"
+  },
+  {
+   "kod": "TUR182",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2025-2026",
+   "harf": "AA"
+  }
+ ],
+ "uretim_tohumu": 220901000
+}

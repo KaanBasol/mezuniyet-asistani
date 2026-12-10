@@ -1,0 +1,60 @@
+{
+ "ogrenci_id": "S007",
+ "profil": "basarisiz_dersli",
+ "aciklama": "1. sınıf güzünde dersten kalmış öğrenci",
+ "program": "Bilgisayar Mühendisliği (%30 İngilizce)",
+ "giris_yili": 2025,
+ "tamamlanan_yariyil": 1,
+ "dersler": [
+  {
+   "kod": "BSM101",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "DD"
+  },
+  {
+   "kod": "CPE103",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "CC"
+  },
+  {
+   "kod": "FIZ195",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "DC"
+  },
+  {
+   "kod": "FOL183",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "FF"
+  },
+  {
+   "kod": "KIM195",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "BA"
+  },
+  {
+   "kod": "MAT195",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "BB"
+  },
+  {
+   "kod": "TUR181",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "FD"
+  }
+ ],
+ "uretim_tohumu": 220907000
+}

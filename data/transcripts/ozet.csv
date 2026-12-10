@@ -1,0 +1,31 @@
+﻿ogrenci_id,profil,aciklama,tamamlanan_yariyil,gano,tamamlanan_akts,kalan_akts,basarisiz,kosullu_dc,mezun_olabilir
+S001,basarili,"2. sınıf başında, başarılı öğrenci",2,3.43,60,180,,0,False
+S002,basarili,"2. sınıfı bitirmiş, başarılı öğrenci",4,3.35,120,120,,0,False
+S003,basarili,"3. sınıf ortasında, başarılı öğrenci",5,3.38,150,90,,2,False
+S004,basarili,"3. sınıfı bitirmiş, başarılı öğrenci",6,3.21,180,60,,2,False
+S005,basarili,"4. sınıf ortasında, başarılı öğrenci",7,3.12,210,30,,4,False
+S006,basarili,"1. sınıfı bitirmiş, ortalaması yüksek öğrenci",2,3.31,60,180,,1,False
+S007,basarisiz_dersli,1. sınıf güzünde dersten kalmış öğrenci,1,1.87,20,220,BSM101 FOL183 TUR181,1,False
+S008,basarisiz_dersli,"1. sınıfı bitirmiş, birkaç dersten kalmış öğrenci",2,1.63,45,195,KIM195 MAT195 MAT198 TUR181,3,False
+S009,basarisiz_dersli,"2. sınıf ortasında, kalan dersleri olan öğrenci",3,2.52,79,161,CPE207 FIZ196,2,False
+S010,basarisiz_dersli,"2. sınıfı bitirmiş, kalan dersleri olan öğrenci",4,2.5,115,125,BSM203,3,False
+S011,basarisiz_dersli,"3. sınıf ortasında, kalan dersleri olan öğrenci",5,2.13,131,109,BSM385 CEC118 CPE212 MAT289 OMD305,4,False
+S012,basarisiz_dersli,"3. sınıfı bitirmiş, kalan dersleri olan öğrenci",6,2.56,168,72,BSM323 CPE305,6,False
+S013,eksik_akts,"8 yarıyılı bitirmiş, mezuniyet için AKTS eksiği olan öğrenci",8,2.3,212,28,BSM406 CPE310 OMD312,8,False
+S014,eksik_akts,"8 yarıyılı bitirmiş, çok sayıda eksik dersi olan öğrenci",8,1.98,203,37,BSM408 BSM412 BSM415 BSM418 BSM485 BSM488 OMD306 OMD312,15,False
+S015,eksik_akts,"Uzatmaya kalmış (9. yarıyıl), AKTS eksiği olan öğrenci",9,2.18,203,37,BSM404 BSM412 BSM421,8,False
+S016,eksik_akts,"Uzatmaya kalmış (9. yarıyıl), işletmede eğitim almış öğrenci",9,2.47,228,12,OMD306,11,False
+S017,eksik_akts,"Uzatmaya kalmış (10. yarıyıl), AKTS eksiği olan öğrenci",10,2.19,218,22,BSM406 BSM487 BSM488,9,False
+S018,eksik_akts,"4. sınıf ortasında, geriden gelen öğrenci",7,2.12,194,46,BSM304 CPE314,11,False
+S019,on_kosul,"Matematik I'den kalmış, Diferansiyel Denklemler'i alamayan öğrenci",2,2.09,40,200,BSM101 FIZ195 KIM195 MAT195,0,False
+S020,on_kosul,"Programlama Dilleri II'den kalmış, Data Structures'ı alamayan öğrenci",2,2.22,44,196,BSM104 FOL183 MAT195,1,False
+S021,on_kosul,"Devre Analizi'nden iki kez kalmış, Elektronik Devreler'i alamayan öğrenci",5,2.28,124,116,BSM204 BSM205 BSM385 CPE317 FOL282 OMD305,4,False
+S022,on_kosul,"Lineer Cebir'den kalmış, Numerical Analysis'i alamayan öğrenci",4,2.66,114,126,AIT181 MAT198,3,False
+S023,on_kosul,"Mantık Devreleri'nden iki kez kalmış, Bilgisayar Mimarisi'ni alamayan öğrenci",5,2.53,139,101,BSM203 CPE305,5,False
+S024,on_kosul,1-2. sınıftan kalan dersi olduğu için Bitirme Projesi I'i alamayan öğrenci,6,2.44,169,71,CPE316 FIZ196 MSD310,5,False
+S025,mezuniyet,"Tüm koşulları sağlamış, mezun olabilecek öğrenci",8,3.25,240,0,,1,True
+S026,mezuniyet,İşletmede Mesleki Eğitim ile mezun olabilecek öğrenci,8,2.56,240,0,,9,True
+S027,mezuniyet,"Ortalaması 2,00'nin altında kalan, dersleri tamam öğrenci",8,1.68,240,0,,40,False
+S028,mezuniyet,Son dönemde tek dersten kalmış öğrenci,8,3.16,230,10,BSM488,1,False
+S029,mezuniyet,"7. yarıyılda, son döneminde mezun olabilecek öğrenci",7,2.8,210,30,,2,False
+S030,mezuniyet,Uzatmada son derslerini tamamlayıp mezun olabilecek öğrenci,9,2.63,240,0,,6,True

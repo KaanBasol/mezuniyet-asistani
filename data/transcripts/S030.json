@@ -1,0 +1,459 @@
+{
+ "ogrenci_id": "S030",
+ "profil": "mezuniyet",
+ "aciklama": "Uzatmada son derslerini tamamlayıp mezun olabilecek öğrenci",
+ "program": "Bilgisayar Mühendisliği (%30 İngilizce)",
+ "giris_yili": 2021,
+ "tamamlanan_yariyil": 9,
+ "dersler": [
+  {
+   "kod": "BSM101",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2021-2022",
+   "harf": "BA"
+  },
+  {
+   "kod": "CPE103",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2021-2022",
+   "harf": "DC"
+  },
+  {
+   "kod": "FIZ195",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2021-2022",
+   "harf": "BB"
+  },
+  {
+   "kod": "FOL183",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2021-2022",
+   "harf": "CB"
+  },
+  {
+   "kod": "KIM195",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2021-2022",
+   "harf": "CC"
+  },
+  {
+   "kod": "MAT195",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2021-2022",
+   "harf": "BA"
+  },
+  {
+   "kod": "TUR181",
+   "yariyil": 1,
+   "donem": "guz",
+   "akademik_yil": "2021-2022",
+   "harf": "BB"
+  },
+  {
+   "kod": "BSM104",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2021-2022",
+   "harf": "DD"
+  },
+  {
+   "kod": "CEC118",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2021-2022",
+   "harf": "CB"
+  },
+  {
+   "kod": "FIZ196",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2021-2022",
+   "harf": "DD"
+  },
+  {
+   "kod": "FOL184",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2021-2022",
+   "harf": "DC"
+  },
+  {
+   "kod": "MAT196",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2021-2022",
+   "harf": "DD"
+  },
+  {
+   "kod": "MAT198",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2021-2022",
+   "harf": "CC"
+  },
+  {
+   "kod": "TUR182",
+   "yariyil": 2,
+   "donem": "bahar",
+   "akademik_yil": "2021-2022",
+   "harf": "FD"
+  },
+  {
+   "kod": "AIT181",
+   "yariyil": 3,
+   "donem": "guz",
+   "akademik_yil": "2022-2023",
+   "harf": "CB"
+  },
+  {
+   "kod": "BSM203",
+   "yariyil": 3,
+   "donem": "guz",
+   "akademik_yil": "2022-2023",
+   "harf": "BA"
+  },
+  {
+   "kod": "BSM205",
+   "yariyil": 3,
+   "donem": "guz",
+   "akademik_yil": "2022-2023",
+   "harf": "FF"
+  },
+  {
+   "kod": "CPE207",
+   "yariyil": 3,
+   "donem": "guz",
+   "akademik_yil": "2022-2023",
+   "harf": "BA"
+  },
+  {
+   "kod": "FOL281",
+   "yariyil": 3,
+   "donem": "guz",
+   "akademik_yil": "2022-2023",
+   "harf": "CC"
+  },
+  {
+   "kod": "MAT289",
+   "yariyil": 3,
+   "donem": "guz",
+   "akademik_yil": "2022-2023",
+   "harf": "BA"
+  },
+  {
+   "kod": "BSM104",
+   "yariyil": 4,
+   "donem": "bahar",
+   "akademik_yil": "2022-2023",
+   "harf": "BA"
+  },
+  {
+   "kod": "FIZ196",
+   "yariyil": 4,
+   "donem": "bahar",
+   "akademik_yil": "2022-2023",
+   "harf": "CB"
+  },
+  {
+   "kod": "MAT196",
+   "yariyil": 4,
+   "donem": "bahar",
+   "akademik_yil": "2022-2023",
+   "harf": "CB"
+  },
+  {
+   "kod": "TUR182",
+   "yariyil": 4,
+   "donem": "bahar",
+   "akademik_yil": "2022-2023",
+   "harf": "BA"
+  },
+  {
+   "kod": "AIT182",
+   "yariyil": 4,
+   "donem": "bahar",
+   "akademik_yil": "2022-2023",
+   "harf": "DC"
+  },
+  {
+   "kod": "BSM204",
+   "yariyil": 4,
+   "donem": "bahar",
+   "akademik_yil": "2022-2023",
+   "harf": "BB"
+  },
+  {
+   "kod": "BSM206",
+   "yariyil": 4,
+   "donem": "bahar",
+   "akademik_yil": "2022-2023",
+   "harf": "BA"
+  },
+  {
+   "kod": "CPE210",
+   "yariyil": 4,
+   "donem": "bahar",
+   "akademik_yil": "2022-2023",
+   "harf": "BA"
+  },
+  {
+   "kod": "BSM205",
+   "yariyil": 5,
+   "donem": "guz",
+   "akademik_yil": "2023-2024",
+   "harf": "CB"
+  },
+  {
+   "kod": "CPE209",
+   "yariyil": 5,
+   "donem": "guz",
+   "akademik_yil": "2023-2024",
+   "harf": "BB"
+  },
+  {
+   "kod": "BSM323",
+   "yariyil": 5,
+   "donem": "guz",
+   "akademik_yil": "2023-2024",
+   "harf": "CB"
+  },
+  {
+   "kod": "BSM385",
+   "yariyil": 5,
+   "donem": "guz",
+   "akademik_yil": "2023-2024",
+   "harf": "BB"
+  },
+  {
+   "kod": "CEC315",
+   "yariyil": 5,
+   "donem": "guz",
+   "akademik_yil": "2023-2024",
+   "harf": "CC"
+  },
+  {
+   "kod": "CPE305",
+   "yariyil": 5,
+   "donem": "guz",
+   "akademik_yil": "2023-2024",
+   "harf": "BA"
+  },
+  {
+   "kod": "CPE311",
+   "yariyil": 5,
+   "donem": "guz",
+   "akademik_yil": "2023-2024",
+   "harf": "CC"
+  },
+  {
+   "kod": "CPE317",
+   "yariyil": 5,
+   "donem": "guz",
+   "akademik_yil": "2023-2024",
+   "harf": "BA"
+  },
+  {
+   "kod": "MSD307",
+   "yariyil": 5,
+   "donem": "guz",
+   "akademik_yil": "2023-2024",
+   "harf": "FF"
+  },
+  {
+   "kod": "BSM208",
+   "yariyil": 6,
+   "donem": "bahar",
+   "akademik_yil": "2023-2024",
+   "harf": "AA"
+  },
+  {
+   "kod": "CPE212",
+   "yariyil": 6,
+   "donem": "bahar",
+   "akademik_yil": "2023-2024",
+   "harf": "BB"
+  },
+  {
+   "kod": "FOL282",
+   "yariyil": 6,
+   "donem": "bahar",
+   "akademik_yil": "2023-2024",
+   "harf": "CB"
+  },
+  {
+   "kod": "BSM302",
+   "yariyil": 6,
+   "donem": "bahar",
+   "akademik_yil": "2023-2024",
+   "harf": "DD"
+  },
+  {
+   "kod": "BSM304",
+   "yariyil": 6,
+   "donem": "bahar",
+   "akademik_yil": "2023-2024",
+   "harf": "CC"
+  },
+  {
+   "kod": "CPE306",
+   "yariyil": 6,
+   "donem": "bahar",
+   "akademik_yil": "2023-2024",
+   "harf": "CB"
+  },
+  {
+   "kod": "CPE314",
+   "yariyil": 6,
+   "donem": "bahar",
+   "akademik_yil": "2023-2024",
+   "harf": "CB"
+  },
+  {
+   "kod": "CPE316",
+   "yariyil": 6,
+   "donem": "bahar",
+   "akademik_yil": "2023-2024",
+   "harf": "BB"
+  },
+  {
+   "kod": "MSD310",
+   "yariyil": 6,
+   "donem": "bahar",
+   "akademik_yil": "2023-2024",
+   "harf": "BB"
+  },
+  {
+   "kod": "OMD306",
+   "yariyil": 6,
+   "donem": "bahar",
+   "akademik_yil": "2023-2024",
+   "harf": "CC"
+  },
+  {
+   "kod": "MSD307",
+   "yariyil": 7,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "CC"
+  },
+  {
+   "kod": "OMD305",
+   "yariyil": 7,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "DC"
+  },
+  {
+   "kod": "BSM411",
+   "yariyil": 7,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "FF"
+  },
+  {
+   "kod": "BSM413",
+   "yariyil": 7,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "BB"
+  },
+  {
+   "kod": "BSM414",
+   "yariyil": 7,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "CB"
+  },
+  {
+   "kod": "BSM453",
+   "yariyil": 7,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "FD"
+  },
+  {
+   "kod": "BSM485",
+   "yariyil": 7,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "BB"
+  },
+  {
+   "kod": "BSM487",
+   "yariyil": 7,
+   "donem": "guz",
+   "akademik_yil": "2024-2025",
+   "harf": "CC"
+  },
+  {
+   "kod": "BSM302",
+   "yariyil": 8,
+   "donem": "bahar",
+   "akademik_yil": "2024-2025",
+   "harf": "CC"
+  },
+  {
+   "kod": "OMD312",
+   "yariyil": 8,
+   "donem": "bahar",
+   "akademik_yil": "2024-2025",
+   "harf": "CC"
+  },
+  {
+   "kod": "BSM404",
+   "yariyil": 8,
+   "donem": "bahar",
+   "akademik_yil": "2024-2025",
+   "harf": "CB"
+  },
+  {
+   "kod": "BSM406",
+   "yariyil": 8,
+   "donem": "bahar",
+   "akademik_yil": "2024-2025",
+   "harf": "CB"
+  },
+  {
+   "kod": "BSM417",
+   "yariyil": 8,
+   "donem": "bahar",
+   "akademik_yil": "2024-2025",
+   "harf": "CC"
+  },
+  {
+   "kod": "BSM420",
+   "yariyil": 8,
+   "donem": "bahar",
+   "akademik_yil": "2024-2025",
+   "harf": "CC"
+  },
+  {
+   "kod": "BSM488",
+   "yariyil": 8,
+   "donem": "bahar",
+   "akademik_yil": "2024-2025",
+   "harf": "DC"
+  },
+  {
+   "kod": "BSM411",
+   "yariyil": 9,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "CC"
+  },
+  {
+   "kod": "BSM453",
+   "yariyil": 9,
+   "donem": "guz",
+   "akademik_yil": "2025-2026",
+   "harf": "DC"
+  }
+ ],
+ "uretim_tohumu": 220930002
+}
