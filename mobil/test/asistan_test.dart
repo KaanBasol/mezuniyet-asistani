@@ -20,7 +20,7 @@ void main() {
     // LFM3'e hazır soru gönder (test ortamında sunucu yok; bekleme durumunda kalır)
     await tester.tap(find.text('Mezun olabilir miyim?'));
     await tester.pump();
-    expect(find.text('LFM3 (1)'), findsOneWidget);
+    expect(find.text('LFM3 •'), findsOneWidget);
     expect(tester.takeException(), isNull);
 
     // Gemma'ya geç: boş, kendi sayfası
@@ -30,7 +30,7 @@ void main() {
     expect(tester.takeException(), isNull);
 
     // LFM3'e geri dön: soru hâlâ orada
-    await tester.tap(find.text('LFM3 (1)'));
+    await tester.tap(find.text('LFM3 •'));
     await tester.pump();
     expect(find.text('Mezun olabilir miyim?'), findsWidgets);
     expect(tester.takeException(), isNull);

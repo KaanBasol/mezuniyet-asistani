@@ -169,11 +169,9 @@ class _AsistanSekmesiState extends State<AsistanSekmesi> {
     ]);
   }
 
-  /// Sekme adında o modelle kaç soru sorulduğunu gösterir: "LFM3 (2)"
-  String _sekmeAdi(String model, String ad) {
-    final n = _sohbetler[model]!.where((m) => m['kim'] == 'ogrenci').length;
-    return n == 0 ? ad : '$ad ($n)';
-  }
+  /// Sohbeti olan modelin adının yanına küçük nokta koyar: "LFM3 •" (düğme tek satırda kalsın diye sayı yok)
+  String _sekmeAdi(String model, String ad) =>
+      _sohbetler[model]!.any((m) => m['kim'] == 'ogrenci') ? '$ad •' : ad;
 }
 
 class _BosEkran extends StatelessWidget {
