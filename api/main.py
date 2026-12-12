@@ -195,6 +195,9 @@ def sor(istek: SoruIstegi):
         "ham_cevap": k["cevap"],
         "model": MODELLER[istek.model],
         "arac": k["arac"], "parametreler": k["parametreler"], "arac_sonucu": k["arac_sonucu"],
+        # Araç gerçekten çalıştı mı? (ör. Gemma'nın uydurduğu "mezun_kontrol" gibi adlar çalışmaz)
+        "arac_basarili": isinstance(k["arac_sonucu"], dict) and "hata" not in k["arac_sonucu"]
+                         and k["arac"] not in (None, "yok", "none", "null"),
         "ilgili_maddeler": [{"belge": p["belge_adi"], "madde": p["madde"], "baslik": p["baslik"],
                              "metin": p["metin"]} for p in parcalar],
         "sure_sn": k["sure_toplam_sn"],

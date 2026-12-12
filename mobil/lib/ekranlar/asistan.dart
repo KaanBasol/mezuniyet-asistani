@@ -22,110 +22,170 @@ class AsistanSekmesi extends StatefulWidget {
 
 class _AsistanSekmesiState extends State<AsistanSekmesi> {
   final _soru = TextEditingController();
-  final _kaydir = ScrollController();
-  final _mesajlar = <Map<String, dynamic>>[];
   String _model = 'lfm3:1.7b';
-  bool _bekliyor = false;
+
+  // Her modelin kendi sohbet sayfası: geçmişi, bekleme durumu ve kaydırma konumu ayrı tutulur.
+  final _sohbetler = {for (final m in _modeller.keys) m: <Map<String, dynamic>>[]};
+  final _bekleyen = <String>{};
+  final _kaydiricilar = {for (final m in _modeller.keys) m: ScrollController()};
+
+  List<Map<String, dynamic>> get _mesajlar => _sohbetler[_model]!;
 
   Future<void> _gonder([String? hazir]) async {
+    final model = _model; // cevap gelene kadar başka modele geçilse de cevap doğru sayfaya yazılır
     final soru = (hazir ?? _soru.text).trim();
-    if (soru.isEmpty || _bekliyor) return;
+    if (soru.isEmpty || _bekleyen.contains(model)) return;
     setState(() {
-      _mesajlar.add({'kim': 'ogrenci', 'metin': soru});
-      _bekliyor = true;
+      _sohbetler[model]!.add({'kim': 'ogrenci', 'metin': soru});
+      _bekleyen.add(model);
       _soru.clear();
     });
-    _asagi();
+    _asagi(model);
     try {
-      final c = await api.sor(widget.ogrenciId, soru, _model);
-      _mesajlar.add({'kim': 'asistan', ...c});
+      final c = await api.sor(widget.ogrenciId, soru, model);
+      _sohbetler[model]!.add({'kim': 'asistan', ...c});
     } catch (e) {
-      _mesajlar.add({'kim': 'hata', 'metin': '$e'});
+      _sohbetler[model]!.add({'kim': 'hata', 'metin': '$e'});
     }
-    setState(() => _bekliyor = false);
-    _asagi();
+    if (!mounted) return;
+    setState(() => _bekleyen.remove(model));
+    _asagi(model);
   }
 
-  void _asagi() => WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (_kaydir.hasClients) {
-          _kaydir.animateTo(_kaydir.position.maxScrollExtent,
-              duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+  void _asagi(String model) => WidgetsBinding.instance.addPostFrameCallback((_) {
+        final k = _kaydiricilar[model]!;
+        if (k.hasClients) {
+          k.animateTo(k.position.maxScrollExtent, duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
         }
       });
 
   @override
-  Widget build(BuildContext context) => Column(children: [
-        Container(
-          color: Colors.white,
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-          child: Row(children: [
-            const Icon(Icons.memory, size: 18, color: Renk.ana),
-            const SizedBox(width: 8),
-            const Text('Dil modeli:', style: TextStyle(fontWeight: FontWeight.w600)),
-            const SizedBox(width: 8),
-            Expanded(
-              child: SegmentedButton<String>(
-                showSelectedIcon: false,
-                style: const ButtonStyle(visualDensity: VisualDensity.compact),
-                segments: [
-                  for (final e in _modeller.entries)
-                    ButtonSegment(value: e.key, label: Text(e.value, style: const TextStyle(fontSize: 12))),
-                ],
-                selected: {_model},
-                onSelectionChanged: (s) => setState(() => _model = s.first),
+  void dispose() {
+    _soru.dispose();
+    for (final k in _kaydiricilar.values) {
+      k.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bekliyor = _bekleyen.contains(_model);
+    return Column(children: [
+      Container(
+        color: Colors.white,
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+        child: Row(children: [
+          const Icon(Icons.memory, size: 18, color: Renk.ana),
+          const SizedBox(width: 8),
+          const Text('Dil modeli:', style: TextStyle(fontWeight: FontWeight.w600)),
+          const SizedBox(width: 8),
+          Expanded(
+            child: SegmentedButton<String>(
+              showSelectedIcon: false,
+              style: const ButtonStyle(visualDensity: VisualDensity.compact),
+              segments: [
+                for (final e in _modeller.entries)
+                  ButtonSegment(
+                    value: e.key,
+                    label: Text(_sekmeAdi(e.key, e.value), style: const TextStyle(fontSize: 12)),
+                  ),
+              ],
+              selected: {_model},
+              onSelectionChanged: (s) => setState(() => _model = s.first),
+            ),
+          ),
+        ]),
+      ),
+      Expanded(
+        child: _mesajlar.isEmpty
+            ? _BosEkran(onSec: _gonder, modelAdi: _modeller[_model]!)
+            : ListView(
+                key: PageStorageKey(_model),
+                controller: _kaydiricilar[_model],
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                children: [for (final m in _mesajlar) _Balon(m: m)],
               ),
+      ),
+      if (bekliyor)
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+          child: Row(children: [
+            const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text('${_modeller[_model]} düşünüyor: yönetmelik aranıyor, hesaplama yapılıyor…',
+                  style: const TextStyle(color: Colors.black54, fontSize: 13)),
             ),
           ]),
         ),
-        Expanded(
-          child: _mesajlar.isEmpty
-              ? _BosEkran(onSec: _gonder)
-              : ListView(
-                  controller: _kaydir,
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  children: [for (final m in _mesajlar) _Balon(m: m)],
-                ),
-        ),
-        if (_bekliyor)
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            child: Row(children: [
-              SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
-              SizedBox(width: 10),
-              Text('Yönetmelik aranıyor, hesaplama yapılıyor…', style: TextStyle(color: Colors.black54)),
-            ]),
-          ),
-        SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 6, 12, 10),
-            child: Row(children: [
-              Expanded(
-                child: TextField(
-                  controller: _soru,
-                  onSubmitted: (_) => _gonder(),
-                  textInputAction: TextInputAction.send,
-                  decoration: const InputDecoration(hintText: 'Sorunuzu yazın…'),
+      // Sohbet başladıktan sonra da hazır sorular tek dokunuşla sorulabilsin
+      if (_mesajlar.isNotEmpty)
+        SizedBox(
+          height: 44,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: ActionChip(
+                  avatar: const Icon(Icons.refresh, size: 16),
+                  label: const Text('Yeni sohbet', style: TextStyle(fontSize: 12)),
+                  tooltip: 'Bu modelin sohbetini temizle',
+                  onPressed: bekliyor ? null : () => setState(_mesajlar.clear),
                 ),
               ),
-              const SizedBox(width: 8),
-              IconButton.filled(
-                  onPressed: _bekliyor ? null : _gonder, icon: const Icon(Icons.send), tooltip: 'Gönder'),
-            ]),
+              for (final o in _oneriler)
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ActionChip(
+                    label: Text(o, style: const TextStyle(fontSize: 12)),
+                    onPressed: bekliyor ? null : () => _gonder(o),
+                  ),
+                ),
+            ],
           ),
         ),
-      ]);
+      SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 6, 12, 10),
+          child: Row(children: [
+            Expanded(
+              child: TextField(
+                controller: _soru,
+                onSubmitted: (_) => _gonder(),
+                textInputAction: TextInputAction.send,
+                decoration: InputDecoration(hintText: '${_modeller[_model]} modeline sorun…'),
+              ),
+            ),
+            const SizedBox(width: 8),
+            IconButton.filled(
+                onPressed: bekliyor ? null : _gonder, icon: const Icon(Icons.send), tooltip: 'Gönder'),
+          ]),
+        ),
+      ),
+    ]);
+  }
+
+  /// Sekme adında o modelle kaç soru sorulduğunu gösterir: "LFM3 (2)"
+  String _sekmeAdi(String model, String ad) {
+    final n = _sohbetler[model]!.where((m) => m['kim'] == 'ogrenci').length;
+    return n == 0 ? ad : '$ad ($n)';
+  }
 }
 
 class _BosEkran extends StatelessWidget {
-  const _BosEkran({required this.onSec});
+  const _BosEkran({required this.onSec, required this.modelAdi});
   final void Function(String) onSec;
+  final String modelAdi;
   @override
   Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(24), children: [
         const Icon(Icons.forum_outlined, size: 56, color: Renk.ana),
         const SizedBox(height: 12),
-        const Text('Akademik durumunuzla ilgili soru sorun',
-            textAlign: TextAlign.center, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+        Text('$modelAdi modeline soru sorun',
+            textAlign: TextAlign.center, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
         const SizedBox(height: 6),
         const Text(
           'Asistan ilgili yönetmelik maddelerini bulur, hesaplamayı Python araçlarıyla yapar ve sonucu açıklar.',
@@ -180,8 +240,12 @@ class _Balon extends StatelessWidget {
           const SizedBox(height: 10),
           Wrap(spacing: 6, runSpacing: 6, children: [
             Etiket('${m['model']}', renk: Renk.ana, ikon: Icons.memory),
-            Etiket(arac == null ? 'araç çağrılmadı' : '$arac',
-                renk: arac == null ? Renk.kosullu : Renk.basarili, ikon: Icons.build_outlined),
+            if (arac == null || arac == 'yok')
+              const Etiket('araç çağrılmadı', renk: Renk.kosullu, ikon: Icons.build_outlined)
+            else if (m['arac_basarili'] == false)
+              Etiket('geçersiz araç: $arac', renk: Renk.basarisiz, ikon: Icons.error_outline)
+            else
+              Etiket('$arac', renk: Renk.basarili, ikon: Icons.build_outlined),
             Etiket('${sayi(m['sure_sn'] as num?, 1)} sn', renk: Colors.blueGrey, ikon: Icons.timer_outlined),
           ]),
           Theme(
