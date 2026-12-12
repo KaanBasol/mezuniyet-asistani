@@ -1,0 +1,41 @@
+{
+  // Türkçe karakterler (ı, ş, ğ, ö...) sarı kutu içinde gösterilmesin
+  "editor.unicodeHighlight.nonBasicASCII": false,
+  "editor.unicodeHighlight.ambiguousCharacters": false,
+  "editor.unicodeHighlight.allowedLocales": { "tr": true },
+
+  // Okunaklı görünüm (sunumda projeksiyonda da rahat okunur)
+  "workbench.colorTheme": "Default Dark Modern",
+  "editor.fontSize": 15,
+  "editor.lineHeight": 1.6,
+  "editor.wordWrap": "on",
+  "editor.minimap.enabled": false,
+  "editor.renderWhitespace": "none",
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.stickyScroll.enabled": true,
+  "workbench.tree.indent": 14,
+  "workbench.startupEditor": "readme",
+  "breadcrumbs.enabled": true,
+
+  // Gezgin panelinde sadece önemli dosyalar görünsün
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    ".venv": true,
+    "mobil/build": true,
+    "mobil/.dart_tool": true,
+    "data/processed/chroma": true
+  },
+  "files.encoding": "utf8",
+
+  // Python: projenin sanal ortamı kullanılsın
+  "python.defaultInterpreterPath": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+  "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": ["tests"],
+
+  // Markdown dosyaları (README, rapor) önizlemede güzel görünsün
+  "markdown.preview.fontSize": 15,
+  "[markdown]": { "editor.wordWrap": "on" },
+  "[json]": { "editor.wordWrap": "off" }
+}
