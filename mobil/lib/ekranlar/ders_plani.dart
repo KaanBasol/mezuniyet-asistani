@@ -54,7 +54,12 @@ class _DersPlaniSekmesiState extends State<DersPlaniSekmesi> {
               _ => true,
             };
           }).toList()
-            ..sort((a, b) => ((a['yariyil'] as int?) ?? 99).compareTo((b['yariyil'] as int?) ?? 99));
+            // Önce başarısız (tekrar alınması gereken) dersler, sonra zorunlular, sonra yarıyıl sırası
+            ..sort((a, b) {
+              int oncelik(Map d) => (sonNot[d['kod']] == 'Başarısız' ? 0 : 2) + (d['tur'] == 'zorunlu' ? 0 : 1);
+              final o = oncelik(a).compareTo(oncelik(b));
+              return o != 0 ? o : ((a['yariyil'] as int?) ?? 99).compareTo((b['yariyil'] as int?) ?? 99);
+            });
           final akts = mufredat.where((d) => _secili.contains(d['kod'])).fold<num>(0, (t, d) => t + d['akts']);
 
           return Column(children: [

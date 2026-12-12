@@ -164,6 +164,22 @@ def transkript_yukle_uc(veri: TranskriptYukleme):
     return _ozet(t, m)
 
 
+def cevap_sadelestir(cevap: str) -> str:
+    """Uygulamada gösterilecek cevap: modelin cevaptan sonra eklediği başlıklı tekrar bölümlerini atar.
+
+    Küçük modeller bazen asıl cevabın ardından "# Başlık" ya da "**Madde ...**" ile başlayan ve aynı bilgiyi
+    tekrarlayan bölümler yazar. İlk paragraf korunur; başlıkla başlayan ilk paragraftan sonrası gösterilmez.
+    Deney puanlaması bu işlemden etkilenmez (ham cevap puanlanır ve "ham_cevap" alanında döner).
+    """
+    paragraflar = [p.strip() for p in re.split(r"\n\s*\n", cevap.strip()) if p.strip()]
+    tutulan = []
+    for p in paragraflar:
+        if tutulan and re.match(r"(#|\*\*|__)", p):
+            break
+        tutulan.append(p)
+    return "\n\n".join(tutulan) or cevap.strip()
+
+
 @app.post("/sor")
 def sor(istek: SoruIstegi):
     """Öğrencinin sorusunu ajan ile cevaplar: RAG + küçük dil modeli + hesaplama aracı."""
@@ -175,7 +191,8 @@ def sor(istek: SoruIstegi):
     parcalar = ara(istek.soru, 5)
     k = cevapla(istek.model, istek.soru, istek.ogrenci_id.upper(), parcalar)
     return {
-        "cevap": k["cevap"],
+        "cevap": cevap_sadelestir(k["cevap"]),
+        "ham_cevap": k["cevap"],
         "model": MODELLER[istek.model],
         "arac": k["arac"], "parametreler": k["parametreler"], "arac_sonucu": k["arac_sonucu"],
         "ilgili_maddeler": [{"belge": p["belge_adi"], "madde": p["madde"], "baslik": p["baslik"],

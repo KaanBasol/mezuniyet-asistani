@@ -1,11 +1,11 @@
 {
-    "name": "mezuniyet_asistani",
-    "short_name": "mezuniyet_asistani",
+    "name": "Mezuniyet Asistanı",
+    "short_name": "Mezuniyet",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#1F4E79",
+    "theme_color": "#1F4E79",
+    "description": "Küçük dil modelleriyle mezuniyet ve ders planlama asistanı",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

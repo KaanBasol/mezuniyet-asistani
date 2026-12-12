@@ -4,7 +4,7 @@ import '../api.dart';
 import '../bilesenler.dart';
 import '../tema.dart';
 
-const _modeller = {'lfm3:1.7b': 'LFM3 1.7B', 'qwen2.5:1.5b': 'Qwen2.5 1.5B', 'gemma3:1b': 'Gemma 3 1B'};
+const _modeller = {'lfm3:1.7b': 'LFM3', 'qwen2.5:1.5b': 'Qwen2.5', 'gemma3:1b': 'Gemma 3'};
 const _oneriler = [
   'Mezun olabilir miyim?',
   'Genel not ortalamam kaç?',

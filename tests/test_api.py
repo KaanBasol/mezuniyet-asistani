@@ -64,6 +64,14 @@ def test_hatali_transkript_reddedilir():
     assert r.status_code == 422
 
 
+def test_cevap_sadelestir():
+    from api.main import cevap_sadelestir
+    ham = "Hayır, mezun olamazsınız, çünkü BSM488 eksik.\n\n# Mezuniyet Kontrolü\n\n**Madde 29**\nTekrar."
+    assert cevap_sadelestir(ham) == "Hayır, mezun olamazsınız, çünkü BSM488 eksik."
+    assert cevap_sadelestir("Evet.\n\nİkinci paragraf.") == "Evet.\n\nİkinci paragraf."
+    assert cevap_sadelestir("# Başlık\nMetin") == "# Başlık\nMetin"
+
+
 def test_mufredat_listesi():
     dersler = istemci.get("/mufredat").json()
     assert len(dersler) == 87 and sum(d["akts"] for d in dersler if d["tur"] == "zorunlu") > 0
