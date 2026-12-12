@@ -145,7 +145,7 @@ def test_gano_2nin_altinda_mezun_olamaz(mufredat):
     t = mezun_transkript(mufredat, harf="DC")  # tüm dersler koşullu geçer, GANO 1.50
     sonuc = mezuniyet_kontrol(t, mufredat)
     assert sonuc["mezun_olabilir"] is False
-    assert sonuc["nedenler"] == ["GANO 1.50, en az 2.00 olmalı"]
+    assert sonuc["nedenler"] == ["GANO 1.50; mezuniyet için en az 2.00 olmalı"]
     assert basarisiz_dersler(t, mufredat)["dc_tekrari_gerekli"] is True
 
 

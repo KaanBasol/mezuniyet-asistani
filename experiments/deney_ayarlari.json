@@ -16,5 +16,11 @@
   },
   "arac_cagirma_bicimi": "Tüm modellerde ortak, sistem yönergesiyle tanımlanan JSON biçimi (src/agent/ajan.py)",
   "dusunme_modu": "Kapalı (think=False). LFM3-1.7B düşünme (reasoning) destekler; Qwen2.5 ve Gemma 3'te bu mod yoktur. Eşit koşul için kapatılmıştır.",
-  "maks_uretim_belirteci": {"arac_adimi": 200, "cevap_adimi": 400}
+  "maks_uretim_belirteci": {"arac_adimi": 200, "cevap_adimi": 250},
+  "durdurma_dizileri": ["\nSoru:", "\nCevap:", "\n**Cevap"],
+  "cevap_yonergesi_surumu": 2,
+  "surum_gecmisi": {
+    "1": "2026-12-10. Kısa cevap yönergesi ('Türkçe, kısa ve net cevapla'). Sonuçlar: experiments/results/v1/. Modeller sık sık çelişkili cümle kurdu (ör. 'Hayır, mezun olabiliyorsunuz').",
+    "2": "2026-12-12. Yapılandırılmış cevap kuralları; araç sonucundaki evet/hayır kararı ve buna uygun cümle başlangıcı yönergeye eklendi ('Hayır, şu an mezun olamazsınız, çünkü ...'). Örnek cevap verilmedi: geliştirme denemelerinde (yalnızca deneyde kullanılmayan S000 öğrencisiyle) modellerin örnekteki dersleri kopyaladığı görüldü. Araç çıktısındaki 'nedenler' ders adlarını içerecek şekilde Türkçeleştirildi."
+  }
 }

@@ -28,7 +28,10 @@ MODELLER = {
 SECENEKLER = {"temperature": 0, "seed": 42, "num_ctx": 8192}
 # Küçük modeller bazen durmadan üretmeye devam eder; her adım için üst sınır konur.
 ARAC_ADIMI_MAKS_BELIRTEC = 200
-CEVAP_ADIMI_MAKS_BELIRTEC = 400
+CEVAP_ADIMI_MAKS_BELIRTEC = 250
+# Model cevabı bitirdikten sonra yeni bir başlık / yeni soru / ikinci bir "Cevap" üretmeye başlarsa
+# üretim durdurulur. Üç modele de aynı şekilde uygulanır (adil karşılaştırma).
+DURDURMA_DIZILERI = ["\nSoru:", "\nCevap:", "\n**Cevap"]
 
 
 def _arac_listesi() -> str:
@@ -57,8 +60,15 @@ Cevabın YALNIZCA tek bir JSON nesnesi olsun, başka hiçbir şey yazma. Biçim:
 Örnek: {{"arac": "on_kosul_kontrol", "parametreler": {{"ogrenci_id": "S000", "ders_kodu": "BSM208"}}}}"""
 
 CEVAP_SISTEM = """Sen Karabük Üniversitesi Bilgisayar Mühendisliği öğrencilerine yardım eden bir akademik danışman asistanısın.
-Öğrencinin sorusunu, aşağıdaki ARAÇ SONUCU ve YÖNETMELİK MADDELERİNE dayanarak Türkçe, kısa ve net cevapla.
-Sayıları araç sonucundan aynen al, kendin hesaplama yapma. Dayandığın maddeyi belirt (ör. "Yönetmelik Madde 29").
+Öğrencinin sorusunu, aşağıdaki ARAÇ SONUCU ve YÖNETMELİK MADDELERİNE dayanarak cevapla.
+
+Cevap kuralları:
+1. {karar_kurali}
+2. Ardından nedenleri açıkla. Dersleri kodu ve adıyla yaz. Sayıları araç sonucundan aynen al, hesaplama yapma.
+3. Dayandığın maddeyi belirt (ör. "Yönetmelik Madde 29").
+4. Öğrenciye "siz" diye hitap et. Normal Türkçe cümlelerle düz metin yaz; JSON, kod, başlık, madde imi,
+   ** veya # kullanma.
+5. En fazla 4 cümlelik tek bir cevap yaz ve bitir.
 
 İLGİLİ YÖNETMELİK MADDELERİ:
 {maddeler}
@@ -66,6 +76,31 @@ Sayıları araç sonucundan aynen al, kendin hesaplama yapma. Dayandığın madd
 ARAÇ: {arac}
 ARAÇ SONUCU:
 {sonuc}"""
+
+# Araç sonucundaki evet/hayır alanı. Karar Python tarafından verilmiştir; model yalnızca cümleye döker.
+KARAR_ALANLARI = {"mezuniyet_kontrol": "mezun_olabilir", "on_kosul_kontrol": "alinabilir",
+                  "ders_yuku_kontrol": "uygun"}
+
+
+CEVAP_BASLANGICLARI = {
+    ("mezuniyet_kontrol", True): "Evet, mezun olabilirsiniz, çünkü",
+    ("mezuniyet_kontrol", False): "Hayır, şu an mezun olamazsınız, çünkü",
+    ("on_kosul_kontrol", True): "Evet, bu dersi alabilirsiniz, çünkü",
+    ("on_kosul_kontrol", False): "Hayır, bu dersi şu an alamazsınız, çünkü",
+    ("ders_yuku_kontrol", True): "Evet, bu ders planı uygundur, çünkü",
+    ("ders_yuku_kontrol", False): "Hayır, bu ders planı uygun değildir, çünkü",
+}
+
+
+def karar_kurali(arac: str | None, sonuc: dict) -> str:
+    """Python aracının evet/hayır kararını cevabın ilk cümlesine yansıtacak yönergeyi üretir."""
+    alan = KARAR_ALANLARI.get(arac or "")
+    if not alan or not isinstance(sonuc, dict) or alan not in sonuc:
+        return "Soruya ilk cümlede doğrudan ve tam bir cümleyle cevap ver."
+    baslangic = CEVAP_BASLANGICLARI[(arac, bool(sonuc[alan]))]
+    return (f"Araç sonucuna göre karar: {'EVET' if sonuc[alan] else 'HAYIR'} ({alan} = "
+            f"{'true' if sonuc[alan] else 'false'}). Cevabın ilk cümlesi \"{baslangic} ...\" diye başlasın "
+            "ve nedenlerle tamamlansın.")
 
 
 def maddeleri_bicimle(parcalar: list[dict]) -> str:
@@ -117,7 +152,8 @@ def _sohbet(model: str, sistem: str, soru: str, secenekler: dict | None, maks_be
     t0 = time.perf_counter()
     ek = {"think": False} if dusunme_destegi(model) else {}
     try:
-        r = ollama.chat(model=model, **ek, options={**(secenekler or SECENEKLER), "num_predict": maks_belirtec},
+        r = ollama.chat(model=model, **ek, options={**(secenekler or SECENEKLER), "num_predict": maks_belirtec,
+                                                    "stop": DURDURMA_DIZILERI},
                         messages=[{"role": "system", "content": sistem}, {"role": "user", "content": soru}])
     except ollama.ResponseError as e:
         # Ör. "token repeat limit reached": model aynı belirteci döngüyle tekrarladı; Ollama üretimi kesti.
@@ -153,7 +189,7 @@ def cevapla(model: str, soru: str, ogrenci_id: str, parcalar: list[dict],
         sonuc = arac_cagir(cagri["arac"], dict(cagri["parametreler"]))
 
     ham2, olcum2 = _sohbet(model, CEVAP_SISTEM.format(
-        maddeler=maddeler, arac=cagri["arac"],
+        maddeler=maddeler, arac=cagri["arac"], karar_kurali=karar_kurali(cagri["arac"], sonuc),
         sonuc=json.dumps(sonuc, ensure_ascii=False, indent=1)), soru, secenekler, CEVAP_ADIMI_MAKS_BELIRTEC)
 
     return {

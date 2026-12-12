@@ -1642,7 +1642,7 @@
    "dogru_sonuc": {
     "mezun_olabilir": false,
     "nedenler": [
-     "GANO 1.68, en az 2.00 olmalı"
+     "GANO 1.68; mezuniyet için en az 2.00 olmalı"
     ],
     "gano": 1.68,
     "tamamlanan_akts": 240,
@@ -1675,8 +1675,8 @@
    "dogru_sonuc": {
     "mezun_olabilir": false,
     "nedenler": [
-     "1 zorunlu ders tamamlanmadı",
-     "10 AKTS eksik"
+     "1 zorunlu ders henüz başarılmadı: BSM488 Bitirme Projesi II (notu FF)",
+     "Toplam 230 AKTS tamamlandı; mezuniyet için 240 AKTS gerekir, 10 AKTS eksik"
     ],
     "gano": 3.16,
     "tamamlanan_akts": 230,
@@ -1716,9 +1716,9 @@
    "dogru_sonuc": {
     "mezun_olabilir": false,
     "nedenler": [
-     "1 zorunlu ders tamamlanmadı",
-     "4 seçmeli ders eksik",
-     "30 AKTS eksik"
+     "1 zorunlu ders henüz başarılmadı: BSM488 Bitirme Projesi II (hiç alınmadı)",
+     "Seçmeli ders eksiği var: teknik seçmeli (B) grubundan 4 ders",
+     "Toplam 210 AKTS tamamlandı; mezuniyet için 240 AKTS gerekir, 30 AKTS eksik"
     ],
     "gano": 2.8,
     "tamamlanan_akts": 210,
@@ -1797,9 +1797,9 @@
    "dogru_sonuc": {
     "mezun_olabilir": false,
     "nedenler": [
-     "3 zorunlu ders tamamlanmadı",
-     "2 seçmeli ders eksik",
-     "28 AKTS eksik"
+     "3 zorunlu ders henüz başarılmadı: OMD312 Mühendislik Etiği (notu FD), BSM487 Bitirme Projesi I (hiç alınmadı), BSM488 Bitirme Projesi II (hiç alınmadı)",
+     "Seçmeli ders eksiği var: bahar dönemi teknik seçmeli (A) grubundan 1 ders, teknik seçmeli (B) grubundan 1 ders",
+     "Toplam 212 AKTS tamamlandı; mezuniyet için 240 AKTS gerekir, 28 AKTS eksik"
     ],
     "gano": 2.3,
     "tamamlanan_akts": 212,
@@ -1865,8 +1865,8 @@
    "dogru_sonuc": {
     "mezun_olabilir": false,
     "nedenler": [
-     "2 zorunlu ders tamamlanmadı",
-     "12 AKTS eksik"
+     "2 zorunlu ders henüz başarılmadı: OMD306 İş Sağlığı ve Güvenliği II (notu FD), BSM488 Bitirme Projesi II (hiç alınmadı)",
+     "Toplam 228 AKTS tamamlandı; mezuniyet için 240 AKTS gerekir, 12 AKTS eksik"
     ],
     "gano": 2.47,
     "tamamlanan_akts": 228,
@@ -1912,9 +1912,9 @@
    "dogru_sonuc": {
     "mezun_olabilir": false,
     "nedenler": [
-     "2 zorunlu ders tamamlanmadı",
-     "1 seçmeli ders eksik",
-     "22 AKTS eksik"
+     "2 zorunlu ders henüz başarılmadı: BSM487 Bitirme Projesi I (notu DD), BSM488 Bitirme Projesi II (notu FD)",
+     "Seçmeli ders eksiği var: teknik seçmeli (B) grubundan 1 ders",
+     "Toplam 218 AKTS tamamlandı; mezuniyet için 240 AKTS gerekir, 22 AKTS eksik"
     ],
     "gano": 2.19,
     "tamamlanan_akts": 218,
@@ -1968,9 +1968,9 @@
    "dogru_sonuc": {
     "mezun_olabilir": false,
     "nedenler": [
-     "1 zorunlu ders tamamlanmadı",
-     "4 seçmeli ders eksik",
-     "30 AKTS eksik"
+     "1 zorunlu ders henüz başarılmadı: BSM488 Bitirme Projesi II (hiç alınmadı)",
+     "Seçmeli ders eksiği var: teknik seçmeli (B) grubundan 4 ders",
+     "Toplam 210 AKTS tamamlandı; mezuniyet için 240 AKTS gerekir, 30 AKTS eksik"
     ],
     "gano": 3.12,
     "tamamlanan_akts": 210,
@@ -2018,7 +2018,7 @@
    "dogru_sonuc": {
     "mezun_olabilir": false,
     "nedenler": [
-     "GANO 1.68, en az 2.00 olmalı"
+     "GANO 1.68; mezuniyet için en az 2.00 olmalı"
     ],
     "gano": 1.68,
     "tamamlanan_akts": 240,
@@ -2056,10 +2056,10 @@
    "dogru_sonuc": {
     "mezun_olabilir": false,
     "nedenler": [
-     "4 zorunlu ders tamamlanmadı",
-     "4 seçmeli ders eksik",
-     "37 AKTS eksik",
-     "GANO 1.98, en az 2.00 olmalı"
+     "4 zorunlu ders henüz başarılmadı: OMD306 İş Sağlığı ve Güvenliği II (notu DD), OMD312 Mühendislik Etiği (notu FF), BSM485 Staj II (notu FD) ve 1 ders daha",
+     "Seçmeli ders eksiği var: teknik seçmeli (B) grubundan 4 ders",
+     "Toplam 203 AKTS tamamlandı; mezuniyet için 240 AKTS gerekir, 37 AKTS eksik",
+     "GANO 1.98; mezuniyet için en az 2.00 olmalı"
     ],
     "gano": 1.98,
     "tamamlanan_akts": 203,
@@ -2357,8 +2357,8 @@
    "dogru_sonuc": {
     "mezun_olabilir": false,
     "nedenler": [
-     "1 zorunlu ders tamamlanmadı",
-     "10 AKTS eksik"
+     "1 zorunlu ders henüz başarılmadı: BSM488 Bitirme Projesi II (notu FF)",
+     "Toplam 230 AKTS tamamlandı; mezuniyet için 240 AKTS gerekir, 10 AKTS eksik"
     ],
     "gano": 3.16,
     "tamamlanan_akts": 230,
@@ -2403,9 +2403,9 @@
    "dogru_sonuc": {
     "mezun_olabilir": false,
     "nedenler": [
-     "1 zorunlu ders tamamlanmadı",
-     "4 seçmeli ders eksik",
-     "30 AKTS eksik"
+     "1 zorunlu ders henüz başarılmadı: BSM488 Bitirme Projesi II (hiç alınmadı)",
+     "Seçmeli ders eksiği var: teknik seçmeli (B) grubundan 4 ders",
+     "Toplam 210 AKTS tamamlandı; mezuniyet için 240 AKTS gerekir, 30 AKTS eksik"
     ],
     "gano": 2.8,
     "tamamlanan_akts": 210,

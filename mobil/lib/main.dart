@@ -70,6 +70,12 @@ class _OgrenciSecimiState extends State<OgrenciSecimi> {
       );
 }
 
+/// Modelin bazen eklediği Markdown işaretlerini (**, #, madde imi) ekranda göstermemek için temizler.
+String _duzMetin(String s) => s
+    .replaceAll(RegExp(r'\*\*|__'), '')
+    .replaceAll(RegExp(r'^#+\s*', multiLine: true), '')
+    .replaceAll(RegExp(r'^\s*[-*]\s+', multiLine: true), '• ');
+
 /// 2. ekran: soru-cevap; cevabın dayandığı araç ve yönetmelik maddeleri gösterilir.
 class Sohbet extends StatefulWidget {
   const Sohbet({super.key, required this.ogrenciId});
@@ -109,7 +115,7 @@ class _SohbetState extends State<Sohbet> {
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(m['cevap'] ?? ''),
+          Text(_duzMetin(m['cevap'] ?? '')),
           const SizedBox(height: 8),
           Text('${m['model']} · araç: ${m['arac']} · ${m['sure_sn']?.toStringAsFixed(1)} sn',
               style: Theme.of(context).textTheme.bodySmall),

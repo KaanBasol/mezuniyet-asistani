@@ -178,7 +178,7 @@ PROFILLER = {
 MEZUNIYET_DOGRULAMA = [
     lambda t, m: _mez(t, m)["mezun_olabilir"],
     lambda t, m: _mez(t, m)["mezun_olabilir"] and any(d["kod"] == "BSM400" for d in t["dersler"]),
-    lambda t, m: _mez(t, m)["nedenler"] == [f"GANO {_mez(t, m)['gano']:.2f}, en az 2.00 olmalı"],
+    lambda t, m: len(_mez(t, m)["nedenler"]) == 1 and _mez(t, m)["nedenler"][0].startswith("GANO "),
     lambda t, m: [d["kod"] for d in _mez(t, m)["eksik_zorunlu_dersler"]] == ["BSM488"]
                  and not _mez(t, m)["eksik_secmeli_gruplari"],
     lambda t, m: not _mez(t, m)["mezun_olabilir"] and _mez(t, m)["kalan_akts"] <= 30

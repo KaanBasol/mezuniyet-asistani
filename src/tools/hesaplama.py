@@ -137,6 +137,13 @@ def on_kosul_kontrol(transkript: dict, mufredat: dict, ders_kodu: str) -> dict:
     }
 
 
+SECMELI_GRUP_ADLARI = {
+    "teknik_a_guz": "güz dönemi teknik seçmeli (A)", "teknik_a_bahar": "bahar dönemi teknik seçmeli (A)",
+    "sosyal_guz": "güz dönemi sosyal seçmeli", "sosyal_bahar": "bahar dönemi sosyal seçmeli",
+    "teknik_b": "teknik seçmeli (B)", "isletme": "işletmede mesleki eğitim",
+}
+
+
 def mezuniyet_kontrol(transkript: dict, mufredat: dict) -> dict:
     """Öğrencinin mezuniyet koşullarını (zorunlu dersler, seçmeliler, AKTS, GANO) kontrol eder."""
     dersler = ders_sozlugu(mufredat)
@@ -170,13 +177,21 @@ def mezuniyet_kontrol(transkript: dict, mufredat: dict) -> dict:
     gno = gno_hesapla(transkript, mufredat)["ortalama"]
     nedenler = []
     if eksik_zorunlu:
-        nedenler.append(f"{len(eksik_zorunlu)} zorunlu ders tamamlanmadı")
+        def _ders(d):
+            durum = "hiç alınmadı" if d["durum"] == "alınmadı" else f"notu {d['durum']}"
+            return f"{d['kod']} {d['ad']} ({durum})"
+        ilk = ", ".join(_ders(d) for d in eksik_zorunlu[:3])
+        devam = f" ve {len(eksik_zorunlu) - 3} ders daha" if len(eksik_zorunlu) > 3 else ""
+        nedenler.append(f"{len(eksik_zorunlu)} zorunlu ders henüz başarılmadı: {ilk}{devam}")
     if eksik_secmeli:
-        nedenler.append(f"{sum(e['eksik'] for e in eksik_secmeli)} seçmeli ders eksik")
+        gruplar = ", ".join(f"{SECMELI_GRUP_ADLARI.get(e['grup'], e['grup'])} grubundan {e['eksik']} ders"
+                            for e in eksik_secmeli)
+        nedenler.append(f"Seçmeli ders eksiği var: {gruplar}")
     if akts["kalan_akts"] > 0:
-        nedenler.append(f"{akts['kalan_akts']} AKTS eksik")
+        nedenler.append(f"Toplam {akts['tamamlanan_akts']} AKTS tamamlandı; mezuniyet için "
+                        f"{akts['mezuniyet_icin_gereken_akts']} AKTS gerekir, {akts['kalan_akts']} AKTS eksik")
     if gno < MEZUNIYET_MIN_GNO:
-        nedenler.append(f"GANO {gno:.2f}, en az {MEZUNIYET_MIN_GNO:.2f} olmalı")
+        nedenler.append(f"GANO {gno:.2f}; mezuniyet için en az {MEZUNIYET_MIN_GNO:.2f} olmalı")
 
     return {
         "mezun_olabilir": not nedenler,
