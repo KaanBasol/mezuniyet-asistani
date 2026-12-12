@@ -63,6 +63,59 @@ def degiskenlik_tablosu(df):
     return pd.DataFrame(satirlar).set_index("Model").round(2)
 
 
+def model_bilgileri_tablosu():
+    """Model sürümleri ve nicemleme biçimleri (TÜBİTAK formu 2.4: tekrarlanabilirlik)."""
+    import ollama
+    satirlar = []
+    for etiket, ad in AD.items():
+        try:
+            s = ollama.show(etiket)
+            satirlar.append({"Model": ad, "Ollama etiketi": etiket, "Parametre": s.details.parameter_size,
+                             "Nicemleme": s.details.quantization_level, "Biçim": s.details.format,
+                             "Aile": s.details.family})
+        except Exception as e:  # Ollama kapalıysa rapor yine üretilsin
+            satirlar.append({"Model": ad, "Ollama etiketi": etiket, "Parametre": "?", "Nicemleme": str(e)[:40]})
+    return pd.DataFrame(satirlar).set_index("Model")
+
+
+def madde_atfi_tablosu(df):
+    if "madde_atfi" not in df:
+        return pd.DataFrame()
+    t = pd.crosstab(df["Model"], df["madde_atfi"], normalize="index") * 100
+    return t.rename(columns={"dogru": "İlgili madde gösterildi (%)", "yanlis": "İlgisiz madde (%)",
+                             "yok": "Madde gösterilmedi (%)"}).round(1)
+
+
+def getirme_katkisi_tablosu(df):
+    """İlgili madde ilk 5 sonuçta bulunduğunda / bulunmadığında kural uygulama doğruluğu (form 2.2)."""
+    d = df.assign(Getirme=df["recall@5"].map(lambda r: "İlgili madde getirildi" if r > 0
+                                              else "İlgili madde getirilemedi"))
+    return (d.pivot_table(index="Model", columns="Getirme", values="kural_dogru", aggfunc="mean",
+                          observed=True) * 100).round(1)
+
+
+def surum_karsilastirma_tablosu(df):
+    """Cevap yönergesi 1. ve 2. sürüm sonuçları (experiments/results/v1)."""
+    eski = CIKTI / "v1" / "deney_sonuclari.jsonl"
+    if not eski.exists():
+        return pd.DataFrame()
+    v1 = pd.DataFrame([json.loads(s) for s in eski.read_text(encoding="utf-8").splitlines()])
+    v1["Model"] = v1["model"].map(AD)
+    satirlar = []
+    for ad in SIRA:
+        a, b = v1[v1["Model"] == ad], df[df["Model"] == ad]
+        if a.empty or b.empty:
+            continue
+        satirlar.append({"Model": ad,
+                         "Kural doğruluğu v1 (%)": a["kural_dogru"].mean() * 100,
+                         "Kural doğruluğu v2 (%)": b["kural_dogru"].mean() * 100,
+                         "Araç başarısı v1 (%)": a["arac_cagirma_basari"].mean() * 100,
+                         "Araç başarısı v2 (%)": b["arac_cagirma_basari"].mean() * 100,
+                         "Yorum hatası v1": (a["hata_sinifi"] == "yanlis_sonuc_yorumlama").sum(),
+                         "Yorum hatası v2": (b["hata_sinifi"] == "yanlis_sonuc_yorumlama").sum()})
+    return pd.DataFrame(satirlar).set_index("Model").round(1)
+
+
 def grafikler(df, ozet):
     import matplotlib
     matplotlib.use("Agg")
@@ -110,6 +163,16 @@ def main():
         "## Kategorilere göre araç çağırma başarısı (%)\n", kategori_tablosu(df, "arac_cagirma_basari").to_markdown(), "",
         "## Hata sınıfları (çalıştırma sayısı)\n", hata_tablosu(df).to_markdown(), "",
         "## Üç tekrar arasındaki değişkenlik\n", degiskenlik_tablosu(df).to_markdown(), "",
+        "## Cevapta dayanılan yönetmelik maddesi\n",
+        "Cevapta gösterilen madde numarası, senaryonun ilgili maddelerinden biriyse \"ilgili\" sayılır.\n",
+        madde_atfi_tablosu(df).to_markdown(), "",
+        "## Bilgi getirmenin doğru cevaba katkısı (kural uygulama doğruluğu, %)\n",
+        getirme_katkisi_tablosu(df).to_markdown(), "",
+        "## Cevap yönergesi sürüm karşılaştırması (v1 → v2)\n",
+        "v1: kısa yönerge (2026-12-10); v2: karar ve cümle yapısı belirtilen yönerge (2026-12-12). "
+        "Ayrıntı: experiments/deney_ayarlari.json\n",
+        surum_karsilastirma_tablosu(df).to_markdown(), "",
+        "## Model sürümleri ve nicemleme\n", model_bilgileri_tablosu().to_markdown(), "",
         "## Grafikler\n",
         "![Başarı oranları](grafikler/basari_oranlari.png)\n",
         "![Kategori doğruluğu](grafikler/kategori_dogruluk.png)\n",

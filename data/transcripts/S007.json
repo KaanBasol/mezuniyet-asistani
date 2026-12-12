@@ -8,52 +8,73 @@
  "dersler": [
   {
    "kod": "BSM101",
+   "ad": "Programlama Dilleri I",
+   "akts": 6,
    "yariyil": 1,
    "donem": "guz",
    "akademik_yil": "2025-2026",
-   "harf": "DD"
+   "harf": "DD",
+   "basari_durumu": "Başarısız"
   },
   {
    "kod": "CPE103",
+   "ad": "Introduction to Computer Engineering",
+   "akts": 6,
    "yariyil": 1,
    "donem": "guz",
    "akademik_yil": "2025-2026",
-   "harf": "CC"
+   "harf": "CC",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "FIZ195",
+   "ad": "Genel Fizik I",
+   "akts": 5,
    "yariyil": 1,
    "donem": "guz",
    "akademik_yil": "2025-2026",
-   "harf": "DC"
+   "harf": "DC",
+   "basari_durumu": "Koşullu başarılı"
   },
   {
    "kod": "FOL183",
+   "ad": "Foreign Language I",
+   "akts": 2,
    "yariyil": 1,
    "donem": "guz",
    "akademik_yil": "2025-2026",
-   "harf": "FF"
+   "harf": "FF",
+   "basari_durumu": "Başarısız"
   },
   {
    "kod": "KIM195",
+   "ad": "Genel Kimya",
+   "akts": 5,
    "yariyil": 1,
    "donem": "guz",
    "akademik_yil": "2025-2026",
-   "harf": "BA"
+   "harf": "BA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "MAT195",
+   "ad": "Matematik I",
+   "akts": 4,
    "yariyil": 1,
    "donem": "guz",
    "akademik_yil": "2025-2026",
-   "harf": "BB"
+   "harf": "BB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "TUR181",
+   "ad": "Türk Dili I",
+   "akts": 2,
    "yariyil": 1,
    "donem": "guz",
    "akademik_yil": "2025-2026",
-   "harf": "FD"
+   "harf": "FD",
+   "basari_durumu": "Başarısız"
   }
  ],
  "uretim_tohumu": 220907000

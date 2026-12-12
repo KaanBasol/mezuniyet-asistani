@@ -67,6 +67,17 @@ def test_hata_siniflari():
                   s, OLUMLU, OLUMSUZ)["hata_sinifi"] == "yanlis_sonuc_yorumlama"
 
 
+def test_madde_atfi_ve_yanlis_kural():
+    from src.deney.puanlama import madde_atfi
+    s = SNR["SNR23"]  # ilgili madde: yonetmelik:20
+    assert madde_atfi("... (Yönetmelik Madde 20).", s["ilgili_maddeler"]) == "dogru"
+    assert madde_atfi("... (Yönetmelik Madde 27).", s["ilgili_maddeler"]) == "yanlis"
+    assert madde_atfi("Alamazsınız.", s["ilgili_maddeler"]) == "yok"
+    cevap = "Hayır, BSM205 dersini geçmediğiniz için alamazsınız (Yönetmelik Madde 27)."
+    p = puanla(kayit("on_kosul_kontrol", s["beklenen_parametreler"], cevap), s, OLUMLU, OLUMSUZ)
+    assert p["kural_dogru"] and p["hata_sinifi"] == "yanlis_kural"
+
+
 def test_referans_sonuclar_guncel():
     """Senaryo dosyasındaki doğru sonuçlar, araçların bugünkü çıktısıyla aynı olmalı."""
     from src.tools.arac_tanimlari import arac_cagir

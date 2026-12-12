@@ -8,395 +8,563 @@
  "dersler": [
   {
    "kod": "BSM101",
+   "ad": "Programlama Dilleri I",
+   "akts": 6,
    "yariyil": 1,
    "donem": "guz",
    "akademik_yil": "2022-2023",
-   "harf": "DC"
+   "harf": "DC",
+   "basari_durumu": "Koşullu başarılı"
   },
   {
    "kod": "CPE103",
+   "ad": "Introduction to Computer Engineering",
+   "akts": 6,
    "yariyil": 1,
    "donem": "guz",
    "akademik_yil": "2022-2023",
-   "harf": "BA"
+   "harf": "BA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "FIZ195",
+   "ad": "Genel Fizik I",
+   "akts": 5,
    "yariyil": 1,
    "donem": "guz",
    "akademik_yil": "2022-2023",
-   "harf": "AA"
+   "harf": "AA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "FOL183",
+   "ad": "Foreign Language I",
+   "akts": 2,
    "yariyil": 1,
    "donem": "guz",
    "akademik_yil": "2022-2023",
-   "harf": "BA"
+   "harf": "BA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "KIM195",
+   "ad": "Genel Kimya",
+   "akts": 5,
    "yariyil": 1,
    "donem": "guz",
    "akademik_yil": "2022-2023",
-   "harf": "AA"
+   "harf": "AA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "MAT195",
+   "ad": "Matematik I",
+   "akts": 4,
    "yariyil": 1,
    "donem": "guz",
    "akademik_yil": "2022-2023",
-   "harf": "CB"
+   "harf": "CB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "TUR181",
+   "ad": "Türk Dili I",
+   "akts": 2,
    "yariyil": 1,
    "donem": "guz",
    "akademik_yil": "2022-2023",
-   "harf": "AA"
+   "harf": "AA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM104",
+   "ad": "Programlama Dilleri II",
+   "akts": 10,
    "yariyil": 2,
    "donem": "bahar",
    "akademik_yil": "2022-2023",
-   "harf": "BB"
+   "harf": "BB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "CEC118",
+   "ad": "Probability and Statistics",
+   "akts": 3,
    "yariyil": 2,
    "donem": "bahar",
    "akademik_yil": "2022-2023",
-   "harf": "BA"
+   "harf": "BA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "FIZ196",
+   "ad": "Genel Fizik II",
+   "akts": 5,
    "yariyil": 2,
    "donem": "bahar",
    "akademik_yil": "2022-2023",
-   "harf": "AA"
+   "harf": "AA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "FOL184",
+   "ad": "Foreign Language II",
+   "akts": 2,
    "yariyil": 2,
    "donem": "bahar",
    "akademik_yil": "2022-2023",
-   "harf": "BA"
+   "harf": "BA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "MAT196",
+   "ad": "Matematik II",
+   "akts": 4,
    "yariyil": 2,
    "donem": "bahar",
    "akademik_yil": "2022-2023",
-   "harf": "BB"
+   "harf": "BB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "MAT198",
+   "ad": "Lineer Cebir",
+   "akts": 4,
    "yariyil": 2,
    "donem": "bahar",
    "akademik_yil": "2022-2023",
-   "harf": "FF"
+   "harf": "FF",
+   "basari_durumu": "Başarısız"
   },
   {
    "kod": "TUR182",
+   "ad": "Türk Dili II",
+   "akts": 2,
    "yariyil": 2,
    "donem": "bahar",
    "akademik_yil": "2022-2023",
-   "harf": "BB"
+   "harf": "BB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "AIT181",
+   "ad": "Atatürk İlkeleri ve İnkılap Tarihi I",
+   "akts": 2,
    "yariyil": 3,
    "donem": "guz",
    "akademik_yil": "2023-2024",
-   "harf": "AA"
+   "harf": "AA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM203",
+   "ad": "Mantık Devreleri",
+   "akts": 5,
    "yariyil": 3,
    "donem": "guz",
    "akademik_yil": "2023-2024",
-   "harf": "BA"
+   "harf": "BA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM205",
+   "ad": "Devre Analizi",
+   "akts": 5,
    "yariyil": 3,
    "donem": "guz",
    "akademik_yil": "2023-2024",
-   "harf": "CC"
+   "harf": "CC",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "CPE207",
+   "ad": "Object-Oriented Programming",
+   "akts": 6,
    "yariyil": 3,
    "donem": "guz",
    "akademik_yil": "2023-2024",
-   "harf": "BA"
+   "harf": "BA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "CPE209",
+   "ad": "Data Structures",
+   "akts": 6,
    "yariyil": 3,
    "donem": "guz",
    "akademik_yil": "2023-2024",
-   "harf": "CB"
+   "harf": "CB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "FOL281",
+   "ad": "Technical Foreign Language I",
+   "akts": 2,
    "yariyil": 3,
    "donem": "guz",
    "akademik_yil": "2023-2024",
-   "harf": "BA"
+   "harf": "BA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "MAT289",
+   "ad": "Diferansiyel Denklemler",
+   "akts": 4,
    "yariyil": 3,
    "donem": "guz",
    "akademik_yil": "2023-2024",
-   "harf": "BB"
+   "harf": "BB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "MAT198",
+   "ad": "Lineer Cebir",
+   "akts": 4,
    "yariyil": 4,
    "donem": "bahar",
    "akademik_yil": "2023-2024",
-   "harf": "AA"
+   "harf": "AA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "AIT182",
+   "ad": "Atatürk İlkeleri ve İnkılap Tarihi II",
+   "akts": 2,
    "yariyil": 4,
    "donem": "bahar",
    "akademik_yil": "2023-2024",
-   "harf": "CB"
+   "harf": "CB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM204",
+   "ad": "Ayrık Matematik",
+   "akts": 5,
    "yariyil": 4,
    "donem": "bahar",
    "akademik_yil": "2023-2024",
-   "harf": "AA"
+   "harf": "AA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM206",
+   "ad": "Algoritmalar",
+   "akts": 6,
    "yariyil": 4,
    "donem": "bahar",
    "akademik_yil": "2023-2024",
-   "harf": "BA"
+   "harf": "BA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM208",
+   "ad": "Elektronik Devreler",
+   "akts": 5,
    "yariyil": 4,
    "donem": "bahar",
    "akademik_yil": "2023-2024",
-   "harf": "BA"
+   "harf": "BA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "CPE210",
+   "ad": "Database Systems",
+   "akts": 5,
    "yariyil": 4,
    "donem": "bahar",
    "akademik_yil": "2023-2024",
-   "harf": "BA"
+   "harf": "BA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "CPE212",
+   "ad": "Internet Based Programming",
+   "akts": 5,
    "yariyil": 4,
    "donem": "bahar",
    "akademik_yil": "2023-2024",
-   "harf": "AA"
+   "harf": "AA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "FOL282",
+   "ad": "Technical Foreign Language II",
+   "akts": 2,
    "yariyil": 4,
    "donem": "bahar",
    "akademik_yil": "2023-2024",
-   "harf": "BA"
+   "harf": "BA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM323",
+   "ad": "Mikroişlemciler",
+   "akts": 6,
    "yariyil": 5,
    "donem": "guz",
    "akademik_yil": "2024-2025",
-   "harf": "BB"
+   "harf": "BB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM385",
+   "ad": "Staj I",
+   "akts": 3,
    "yariyil": 5,
    "donem": "guz",
    "akademik_yil": "2024-2025",
-   "harf": "CB"
+   "harf": "CB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "CEC315",
+   "ad": "Numerical Analysis",
+   "akts": 3,
    "yariyil": 5,
    "donem": "guz",
    "akademik_yil": "2024-2025",
-   "harf": "AA"
+   "harf": "AA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "CPE305",
+   "ad": "Operating Systems",
+   "akts": 6,
    "yariyil": 5,
    "donem": "guz",
    "akademik_yil": "2024-2025",
-   "harf": "CB"
+   "harf": "CB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "CPE311",
+   "ad": "Computer Graphics",
+   "akts": 4,
    "yariyil": 5,
    "donem": "guz",
    "akademik_yil": "2024-2025",
-   "harf": "AA"
+   "harf": "AA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "CPE313",
+   "ad": "Robot Technologies",
+   "akts": 4,
    "yariyil": 5,
    "donem": "guz",
    "akademik_yil": "2024-2025",
-   "harf": "BB"
+   "harf": "BB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "MSD307",
+   "ad": "İletişim Becerileri",
+   "akts": 2,
    "yariyil": 5,
    "donem": "guz",
    "akademik_yil": "2024-2025",
-   "harf": "BA"
+   "harf": "BA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "OMD305",
+   "ad": "İş Sağlığı ve Güvenliği I",
+   "akts": 2,
    "yariyil": 5,
    "donem": "guz",
    "akademik_yil": "2024-2025",
-   "harf": "BB"
+   "harf": "BB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM302",
+   "ad": "Otomata Teorisi",
+   "akts": 6,
    "yariyil": 6,
    "donem": "bahar",
    "akademik_yil": "2024-2025",
-   "harf": "AA"
+   "harf": "AA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM304",
+   "ad": "Bilgisayar Mimarisi",
+   "akts": 5,
    "yariyil": 6,
    "donem": "bahar",
    "akademik_yil": "2024-2025",
-   "harf": "CB"
+   "harf": "CB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "CPE306",
+   "ad": "Computer Networks",
+   "akts": 5,
    "yariyil": 6,
    "donem": "bahar",
    "akademik_yil": "2024-2025",
-   "harf": "AA"
+   "harf": "AA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "CPE312",
+   "ad": "Introduction to Machine Learning",
+   "akts": 4,
    "yariyil": 6,
    "donem": "bahar",
    "akademik_yil": "2024-2025",
-   "harf": "CC"
+   "harf": "CC",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "CPE314",
+   "ad": "Remote Sensing Technologies",
+   "akts": 4,
    "yariyil": 6,
    "donem": "bahar",
    "akademik_yil": "2024-2025",
-   "harf": "CC"
+   "harf": "CC",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "MSD310",
+   "ad": "Kurumsal Davranış",
+   "akts": 2,
    "yariyil": 6,
    "donem": "bahar",
    "akademik_yil": "2024-2025",
-   "harf": "CC"
+   "harf": "CC",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "OMD306",
+   "ad": "İş Sağlığı ve Güvenliği II",
+   "akts": 2,
    "yariyil": 6,
    "donem": "bahar",
    "akademik_yil": "2024-2025",
-   "harf": "BA"
+   "harf": "BA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "OMD312",
+   "ad": "Mühendislik Etiği",
+   "akts": 2,
    "yariyil": 6,
    "donem": "bahar",
    "akademik_yil": "2024-2025",
-   "harf": "CC"
+   "harf": "CC",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM410",
+   "ad": "Sunucu Taraflı Programlama",
+   "akts": 5,
    "yariyil": 7,
    "donem": "guz",
    "akademik_yil": "2025-2026",
-   "harf": "CB"
+   "harf": "CB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM415",
+   "ad": "Derleyici Tasarımı",
+   "akts": 5,
    "yariyil": 7,
    "donem": "guz",
    "akademik_yil": "2025-2026",
-   "harf": "AA"
+   "harf": "AA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM419",
+   "ad": "Coğrafi Bilgi Sistemleri",
+   "akts": 5,
    "yariyil": 7,
    "donem": "guz",
    "akademik_yil": "2025-2026",
-   "harf": "BB"
+   "harf": "BB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM452",
+   "ad": "Endüstriyel Otomasyon Sistemleri I",
+   "akts": 5,
    "yariyil": 7,
    "donem": "guz",
    "akademik_yil": "2025-2026",
-   "harf": "BA"
+   "harf": "BA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM485",
+   "ad": "Staj II",
+   "akts": 3,
    "yariyil": 7,
    "donem": "guz",
    "akademik_yil": "2025-2026",
-   "harf": "AA"
+   "harf": "AA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM487",
+   "ad": "Bitirme Projesi I",
+   "akts": 7,
    "yariyil": 7,
    "donem": "guz",
    "akademik_yil": "2025-2026",
-   "harf": "BA"
+   "harf": "BA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM404",
+   "ad": "Paralel Programlama",
+   "akts": 5,
    "yariyil": 8,
    "donem": "bahar",
    "akademik_yil": "2025-2026",
-   "harf": "AA"
+   "harf": "AA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM416",
+   "ad": "Biyoenformatik",
+   "akts": 5,
    "yariyil": 8,
    "donem": "bahar",
    "akademik_yil": "2025-2026",
-   "harf": "BB"
+   "harf": "BB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM421",
+   "ad": "Bulut Bilişim",
+   "akts": 5,
    "yariyil": 8,
    "donem": "bahar",
    "akademik_yil": "2025-2026",
-   "harf": "CB"
+   "harf": "CB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM451",
+   "ad": "Radar Sistemleri Temelleri",
+   "akts": 5,
    "yariyil": 8,
    "donem": "bahar",
    "akademik_yil": "2025-2026",
-   "harf": "AA"
+   "harf": "AA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM488",
+   "ad": "Bitirme Projesi II",
+   "akts": 10,
    "yariyil": 8,
    "donem": "bahar",
    "akademik_yil": "2025-2026",
-   "harf": "BA"
+   "harf": "BA",
+   "basari_durumu": "Başarılı"
   }
  ],
  "uretim_tohumu": 220925000

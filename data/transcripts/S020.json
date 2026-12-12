@@ -8,101 +8,143 @@
  "dersler": [
   {
    "kod": "BSM101",
+   "ad": "Programlama Dilleri I",
+   "akts": 6,
    "yariyil": 1,
    "donem": "guz",
    "akademik_yil": "2025-2026",
-   "harf": "AA"
+   "harf": "AA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "CPE103",
+   "ad": "Introduction to Computer Engineering",
+   "akts": 6,
    "yariyil": 1,
    "donem": "guz",
    "akademik_yil": "2025-2026",
-   "harf": "BB"
+   "harf": "BB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "FIZ195",
+   "ad": "Genel Fizik I",
+   "akts": 5,
    "yariyil": 1,
    "donem": "guz",
    "akademik_yil": "2025-2026",
-   "harf": "CB"
+   "harf": "CB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "FOL183",
+   "ad": "Foreign Language I",
+   "akts": 2,
    "yariyil": 1,
    "donem": "guz",
    "akademik_yil": "2025-2026",
-   "harf": "FF"
+   "harf": "FF",
+   "basari_durumu": "Başarısız"
   },
   {
    "kod": "KIM195",
+   "ad": "Genel Kimya",
+   "akts": 5,
    "yariyil": 1,
    "donem": "guz",
    "akademik_yil": "2025-2026",
-   "harf": "BB"
+   "harf": "BB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "MAT195",
+   "ad": "Matematik I",
+   "akts": 4,
    "yariyil": 1,
    "donem": "guz",
    "akademik_yil": "2025-2026",
-   "harf": "FF"
+   "harf": "FF",
+   "basari_durumu": "Başarısız"
   },
   {
    "kod": "TUR181",
+   "ad": "Türk Dili I",
+   "akts": 2,
    "yariyil": 1,
    "donem": "guz",
    "akademik_yil": "2025-2026",
-   "harf": "CC"
+   "harf": "CC",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "BSM104",
+   "ad": "Programlama Dilleri II",
+   "akts": 10,
    "yariyil": 2,
    "donem": "bahar",
    "akademik_yil": "2025-2026",
-   "harf": "FD"
+   "harf": "FD",
+   "basari_durumu": "Başarısız"
   },
   {
    "kod": "CEC118",
+   "ad": "Probability and Statistics",
+   "akts": 3,
    "yariyil": 2,
    "donem": "bahar",
    "akademik_yil": "2025-2026",
-   "harf": "AA"
+   "harf": "AA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "FIZ196",
+   "ad": "Genel Fizik II",
+   "akts": 5,
    "yariyil": 2,
    "donem": "bahar",
    "akademik_yil": "2025-2026",
-   "harf": "CB"
+   "harf": "CB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "FOL184",
+   "ad": "Foreign Language II",
+   "akts": 2,
    "yariyil": 2,
    "donem": "bahar",
    "akademik_yil": "2025-2026",
-   "harf": "CB"
+   "harf": "CB",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "MAT196",
+   "ad": "Matematik II",
+   "akts": 4,
    "yariyil": 2,
    "donem": "bahar",
    "akademik_yil": "2025-2026",
-   "harf": "BA"
+   "harf": "BA",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "MAT198",
+   "ad": "Lineer Cebir",
+   "akts": 4,
    "yariyil": 2,
    "donem": "bahar",
    "akademik_yil": "2025-2026",
-   "harf": "CC"
+   "harf": "CC",
+   "basari_durumu": "Başarılı"
   },
   {
    "kod": "TUR182",
+   "ad": "Türk Dili II",
+   "akts": 2,
    "yariyil": 2,
    "donem": "bahar",
    "akademik_yil": "2025-2026",
-   "harf": "DC"
+   "harf": "DC",
+   "basari_durumu": "Koşullu başarılı"
   }
  ],
  "uretim_tohumu": 220920000

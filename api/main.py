@@ -4,6 +4,7 @@ Dil modelleri ve hesaplama araçları bu bilgisayarda çalışır; mobil uygulam
 
 Çalıştırma (aynı Wi-Fi'daki telefondan erişim için 0.0.0.0):
   .\\.venv\\Scripts\\python.exe -m uvicorn api.main:app --host 0.0.0.0 --port 8000
+Uygulama: http://<bilgisayarın IP adresi>:8000  (mobil/build/web derlenmişse)
 Belgeler: http://localhost:8000/docs
 """
 import json
@@ -13,11 +14,15 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from src.tools import hesaplama as h
 from src.tools.arac_tanimlari import TRANSKRIPT_KLASORU, mufredat_yukle, transkript_yukle
 from src.tools.kurallar import GECERLI_NOTLAR
+from src.veri.transkript_uretici import ders_satiri_zenginlestir
+
+WEB_UYGULAMA = Path(__file__).resolve().parent.parent / "mobil/build/web"
 
 app = FastAPI(title="Mezuniyet Planlama Asistanı API",
               description="Küçük dil modelleriyle ajan tabanlı mezuniyet ve ders planlama asistanı (araştırma prototipi). "
@@ -73,8 +78,29 @@ def _ozet(t: dict, m: dict) -> dict:
 
 @app.get("/", include_in_schema=False)
 def ana_sayfa():
-    """Ana adres açıldığında deneme sayfasına yönlendirir."""
-    return RedirectResponse("/docs")
+    """Ana adres: derlenmiş mobil uygulama varsa ona, yoksa API deneme sayfasına yönlendirir."""
+    return RedirectResponse("/app/" if (WEB_UYGULAMA / "index.html").exists() else "/docs")
+
+
+@app.get("/mufredat")
+def mufredat():
+    """Ders planlama ekranı için müfredattaki dersler."""
+    m = mufredat_yukle()
+    return [{"kod": d["kod"], "ad": d["ad"], "akts": d["akts"], "yariyil": d["yariyil"], "tur": d["tur"],
+             "secmeli_grup": d["secmeli_grup"], "on_kosul": d["on_kosul"]} for d in m["dersler"]]
+
+
+@app.get("/ogrenciler/{ogrenci_id}/donemler")
+def donemler(ogrenci_id: str):
+    """Her yarıyılın dönem ortalaması ve o yarıyıl sonundaki GANO (özet ekranındaki grafik için)."""
+    t, m = _ogrenci(ogrenci_id), mufredat_yukle()
+    sonuc = []
+    for yy in sorted({d["yariyil"] for d in t["dersler"]}):
+        donem = h.gno_hesapla(t, m, yariyil=yy)
+        kesit = {**t, "dersler": [d for d in t["dersler"] if d["yariyil"] <= yy]}
+        sonuc.append({"yariyil": yy, "donem_ortalamasi": donem["ortalama"],
+                      "akts": donem["hesaba_katilan_akts"], "gano": h.gno_hesapla(kesit, m)["ortalama"]})
+    return sonuc
 
 
 @app.get("/saglik")
@@ -97,9 +123,7 @@ def ogrenciler():
 @app.get("/ogrenciler/{ogrenci_id}")
 def ogrenci(ogrenci_id: str):
     t, m = _ogrenci(ogrenci_id), mufredat_yukle()
-    dersler = h.ders_sozlugu(m)
-    return {**_ozet(t, m), "dersler": [{**d, "ad": dersler[d["kod"]]["ad"], "akts": dersler[d["kod"]]["akts"]}
-                                       for d in t["dersler"]]}
+    return {**_ozet(t, m), "dersler": [ders_satiri_zenginlestir(d, m) for d in t["dersler"]]}
 
 
 @app.get("/ogrenciler/{ogrenci_id}/mezuniyet")
@@ -134,8 +158,8 @@ def transkript_yukle_uc(veri: TranskriptYukleme):
     yeni_id = f"Y{(max(mevcut) + 1 if mevcut else 1):03d}"
     t = {"ogrenci_id": yeni_id, "profil": "yuklenen", "aciklama": veri.aciklama or "Yüklenen transkript",
          "program": m["program"], "tamamlanan_yariyil": veri.tamamlanan_yariyil,
-         "dersler": [{"kod": d.kod.upper(), "yariyil": d.yariyil, "donem": d.donem, "harf": d.harf.upper()}
-                     for d in veri.dersler]}
+         "dersler": [ders_satiri_zenginlestir({"kod": d.kod.upper(), "yariyil": d.yariyil, "donem": d.donem,
+                                               "harf": d.harf.upper()}, m) for d in veri.dersler]}
     (TRANSKRIPT_KLASORU / f"{yeni_id}.json").write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding="utf-8")
     return _ozet(t, m)
 
@@ -159,3 +183,9 @@ def sor(istek: SoruIstegi):
         "sure_sn": k["sure_toplam_sn"],
         "uyari": "Bu cevap araştırma prototipi tarafından üretilmiştir; resmî danışmanlık yerine geçmez.",
     }
+
+
+# Derlenmiş Flutter web uygulaması (mobil/build/web) aynı adresten sunulur: telefon tarayıcısı
+# http://<bilgisayar IP>:8000 adresini açınca uygulama gelir. API uçları bundan önce tanımlanmıştır.
+if WEB_UYGULAMA.exists():
+    app.mount("/app", StaticFiles(directory=WEB_UYGULAMA, html=True), name="uygulama")

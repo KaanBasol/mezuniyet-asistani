@@ -90,6 +90,22 @@ class OgrenciSimulasyonu:
         return kayitlar
 
 
+def basari_durumu(harf: str) -> str:
+    """Ölçme ve Değerlendirme Yönergesi Madde 10: AA–CC başarılı, DC koşullu başarılı, DD–FF başarısız."""
+    if harf in h.KOSULLU_NOTLAR:
+        return "Koşullu başarılı"
+    return "Başarılı" if harf in h.BASARILI_NOTLAR else "Başarısız"
+
+
+def ders_satiri_zenginlestir(d: dict, mufredat: dict) -> dict:
+    """Transkript satırını TÜBİTAK formu 2.1'deki alanlarla düzenler:
+    ders kodu, ders adı, AKTS, harf notu, dönem ve başarı durumu."""
+    ders = h.ders_sozlugu(mufredat)[d["kod"]]
+    return {"kod": d["kod"], "ad": ders["ad"], "akts": ders["akts"], "yariyil": d["yariyil"],
+            "donem": d["donem"], "akademik_yil": d.get("akademik_yil"), "harf": d["harf"],
+            "basari_durumu": basari_durumu(d["harf"])}
+
+
 def transkript_olustur(ogrenci_id, profil, aciklama, mufredat, tohum, dagilim, yariyil_sayisi,
                        isletme=None, zorla=None) -> dict:
     rng = random.Random(tohum)
@@ -98,6 +114,7 @@ def transkript_olustur(ogrenci_id, profil, aciklama, mufredat, tohum, dagilim, y
     for d in dersler:
         y = giris + (d["yariyil"] - 1) // 2
         d["akademik_yil"] = f"{y}-{y + 1}"
+    dersler = [ders_satiri_zenginlestir(d, mufredat) for d in dersler]
     return {"ogrenci_id": ogrenci_id, "profil": profil, "aciklama": aciklama,
             "program": mufredat["program"], "giris_yili": giris,
             "tamamlanan_yariyil": yariyil_sayisi, "dersler": dersler}

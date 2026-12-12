@@ -64,6 +64,23 @@ def test_hatali_transkript_reddedilir():
     assert r.status_code == 422
 
 
+def test_mufredat_listesi():
+    dersler = istemci.get("/mufredat").json()
+    assert len(dersler) == 87 and sum(d["akts"] for d in dersler if d["tur"] == "zorunlu") > 0
+
+
+def test_donem_ortalamalari():
+    d = istemci.get("/ogrenciler/S011/donemler").json()
+    assert [x["yariyil"] for x in d] == sorted(x["yariyil"] for x in d)
+    son_gano = istemci.get("/ogrenciler/S011/mezuniyet").json()["gano"]
+    assert d[-1]["gano"] == son_gano
+
+
+def test_ana_adres_yonlendirir():
+    r = istemci.get("/", follow_redirects=False)
+    assert r.status_code == 307 and r.headers["location"] in ("/app/", "/docs")
+
+
 def test_desteklenmeyen_model():
     r = istemci.post("/sor", json={"ogrenci_id": "S001", "soru": "?", "model": "gpt-4"})
     assert r.status_code == 422

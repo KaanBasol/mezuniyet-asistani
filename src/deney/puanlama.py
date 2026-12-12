@@ -5,7 +5,8 @@
   * parametre_dogru     : beklenen parametreleri doğru gönderdi mi
   * arac_cagirma_basari : ikisi birden (doğru fonksiyon + doğru parametre)
   * kural_dogru         : nihai cevap, referans sonucun tüm olgularını içeriyor mu
-Hata sınıfları: eksik_arac_cagirma, yanlis_arac, hatali_parametre, yanlis_sonuc_yorumlama
+  * madde_atfi          : cevapta gösterilen yönetmelik maddesi ilgili maddelerden biri mi (dogru/yanlis/yok)
+Hata sınıfları: eksik_arac_cagirma, yanlis_arac, hatali_parametre, yanlis_sonuc_yorumlama, yanlis_kural
 """
 import re
 
@@ -55,11 +56,29 @@ def cevap_kontrolu(cevap: str, kontroller: list[dict], olumlu: str, olumsuz: str
     return not basarisiz, basarisiz
 
 
+MADDE_ATFI = re.compile(r"madde\s*(\d+)", re.IGNORECASE)
+
+
+def madde_atfi(cevap: str, ilgili_maddeler: list[str]) -> str:
+    """Cevapta gösterilen yönetmelik maddelerini senaryonun ilgili maddeleriyle karşılaştırır.
+
+    Döner: "dogru" (ilgili maddelerden en az biri gösterilmiş), "yanlis" (madde gösterilmiş ama hiçbiri
+    ilgili değil) veya "yok" (hiç madde gösterilmemiş). Karşılaştırma madde numarası üzerinden yapılır.
+    """
+    gosterilen = set(MADDE_ATFI.findall(cevap or ""))
+    if not gosterilen:
+        return "yok"
+    ilgili = {m.split(":")[1] for m in ilgili_maddeler}
+    return "dogru" if gosterilen & ilgili else "yanlis"
+
+
 def puanla(kayit: dict, senaryo: dict, olumlu: str, olumsuz: str) -> dict:
     arac_dogru = kayit["arac"] == senaryo["beklenen_arac"]
     param_dogru = arac_dogru and parametreler_dogru(senaryo["beklenen_parametreler"], kayit["parametreler"])
     kural_dogru, eksik_olgular = cevap_kontrolu(kayit["cevap"], senaryo["cevap_kontrolleri"], olumlu, olumsuz)
+    atif = madde_atfi(kayit["cevap"], senaryo["ilgili_maddeler"])
 
+    # Öncelik sırası: önce araç zinciri, sonra sonuç, en son dayanılan kural (TÜBİTAK formu 2.5)
     if kayit["ayristirma"] == "basarisiz" or kayit["arac"] in (None, "yok", "none", "null"):
         hata = "eksik_arac_cagirma"
     elif not arac_dogru:
@@ -68,6 +87,8 @@ def puanla(kayit: dict, senaryo: dict, olumlu: str, olumsuz: str) -> dict:
         hata = "hatali_parametre"
     elif not kural_dogru:
         hata = "yanlis_sonuc_yorumlama"
+    elif atif == "yanlis":
+        hata = "yanlis_kural"
     else:
         hata = None
     return {
@@ -76,5 +97,6 @@ def puanla(kayit: dict, senaryo: dict, olumlu: str, olumsuz: str) -> dict:
         "arac_cagirma_basari": arac_dogru and param_dogru,
         "kural_dogru": kural_dogru,
         "eksik_olgular": eksik_olgular,
+        "madde_atfi": atif,
         "hata_sinifi": hata,
     }
