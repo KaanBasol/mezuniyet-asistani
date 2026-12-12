@@ -167,11 +167,14 @@ def _sohbet(model: str, sistem: str, soru: str, secenekler: dict | None, maks_be
 
 
 def cevapla(model: str, soru: str, ogrenci_id: str, parcalar: list[dict],
-            secenekler: dict | None = None) -> dict:
+            secenekler: dict | None = None, ogrenci_sabit: bool = False) -> dict:
     """Bir soruyu uçtan uca işler ve deney için gereken her şeyi kayıt olarak döndürür.
 
     parcalar: RAG ile önceden getirilmiş yönetmelik parçaları (tüm modellere aynısı verilir).
     secenekler: Ollama üretim ayarları (sıcaklık, tohum vb.); verilmezse SECENEKLER.
+    ogrenci_sabit: Uygulamada True. Öğrenci yalnızca kendi verisine erişebilsin diye modelin yazdığı
+        ogrenci_id, oturumdaki öğrencinin numarasıyla değiştirilir (gizlilik önlemi). Deneyde False:
+        modelin yazdığı parametre olduğu gibi kullanılır ve hatalı_parametre olarak ölçülür.
     """
     maddeler = maddeleri_bicimle(parcalar)
     t0 = time.perf_counter()
@@ -180,6 +183,11 @@ def cevapla(model: str, soru: str, ogrenci_id: str, parcalar: list[dict],
                                                      ogrenci_id=ogrenci_id), soru, secenekler,
                            ARAC_ADIMI_MAKS_BELIRTEC)
     cagri = arac_cagrisini_ayristir(ham1)
+    duzeltilen_ogrenci = None
+    if (ogrenci_sabit and cagri["durum"] != "basarisiz" and isinstance(cagri["parametreler"], dict)
+            and cagri["parametreler"].get("ogrenci_id") != ogrenci_id):
+        duzeltilen_ogrenci = cagri["parametreler"].get("ogrenci_id")
+        cagri["parametreler"] = {**cagri["parametreler"], "ogrenci_id": ogrenci_id}
 
     if cagri["durum"] == "basarisiz":
         sonuc = {"hata": "Model çıktısı araç çağrısı olarak okunamadı", "hata_turu": "bicim_hatasi"}
@@ -202,6 +210,7 @@ def cevapla(model: str, soru: str, ogrenci_id: str, parcalar: list[dict],
         "arac": cagri["arac"],
         "parametreler": cagri["parametreler"],
         "arac_sonucu": sonuc,
+        "duzeltilen_ogrenci_id": duzeltilen_ogrenci,
         "hata_turu": sonuc.get("hata_turu"),
         "cevap": ham2.strip(),
         "sure_arac_secimi_sn": olcum1["sure_sn"],

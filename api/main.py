@@ -164,20 +164,39 @@ def transkript_yukle_uc(veri: TranskriptYukleme):
     return _ozet(t, m)
 
 
-def cevap_sadelestir(cevap: str) -> str:
-    """Uygulamada gösterilecek cevap: modelin cevaptan sonra eklediği başlıklı tekrar bölümlerini atar.
+JSON_CEVAP_UYARISI = ("Model cevabı Türkçe cümle yerine veri biçiminde (JSON) yazdı; bu bir biçim hatasıdır. "
+                      "Doğru değerler için Durum ekranına bakın.")
 
-    Küçük modeller bazen asıl cevabın ardından "# Başlık" ya da "**Madde ...**" ile başlayan ve aynı bilgiyi
-    tekrarlayan bölümler yazar. İlk paragraf korunur; başlıkla başlayan ilk paragraftan sonrası gösterilmez.
+
+def cevap_sadelestir(cevap: str) -> tuple[str, str | None]:
+    """Uygulamada gösterilecek cevabı hazırlar; (cevap, uyarı) döndürür.
+
+    Küçük modeller bazen asıl cevabın başına "# Başlık" koyar ya da cevaptan sonra "# Başlık" ile başlayan
+    ve aynı bilgiyi tekrarlayan bölümler yazar. Baştaki başlık atılır; sonraki ilk başlıktan itibaren
+    gösterilmez. Cevap yalnızca JSON'dan oluşuyorsa (ör. Gemma) kullanıcıya açıklayıcı bir uyarı verilir.
     Deney puanlaması bu işlemden etkilenmez (ham cevap puanlanır ve "ham_cevap" alanında döner).
     """
-    paragraflar = [p.strip() for p in re.split(r"\n\s*\n", cevap.strip()) if p.strip()]
+    metin = re.sub(r"```(?:json)?\s*(.*?)```", r"\1", cevap.strip(), flags=re.DOTALL).strip()
+    if re.fullmatch(r"\{.*\}", metin, flags=re.DOTALL):
+        return "", JSON_CEVAP_UYARISI
+    # Metnin arasına karışmış JSON nesnelerini ayıkla (ör. {"hata": "Bilinmeyen araç: ..."})
+    temiz = re.sub(r"\{[^{}]*\"\w+\"\s*:[^{}]*\}", "", metin).strip()
+    if temiz != metin:
+        sonuc, _ = cevap_sadelestir(temiz) if temiz else ("", None)
+        return sonuc, JSON_CEVAP_UYARISI
+    paragraflar = [p.strip() for p in re.split(r"\n\s*\n", metin) if p.strip()]
+    while paragraflar and re.match(r"#+\s", paragraflar[0]):
+        ilk = re.sub(r"^#+\s.*(\n|$)", "", paragraflar[0], count=1).strip()
+        paragraflar = ([ilk] if ilk else []) + paragraflar[1:]
     tutulan = []
     for p in paragraflar:
-        if tutulan and re.match(r"(#|\*\*|__)", p):
+        if tutulan and re.match(r"#+\s", p):
             break
         tutulan.append(p)
-    return "\n\n".join(tutulan) or cevap.strip()
+    sonuc = "\n\n".join(tutulan).strip()
+    if re.search(r"\{\s*\"\w+\"\s*:", sonuc):
+        return sonuc, JSON_CEVAP_UYARISI
+    return (sonuc or cevap.strip()), None
 
 
 @app.post("/sor")
@@ -189,15 +208,19 @@ def sor(istek: SoruIstegi):
     from src.agent.ajan import cevapla
     from src.rag.indeks import ara
     parcalar = ara(istek.soru, 5)
-    k = cevapla(istek.model, istek.soru, istek.ogrenci_id.upper(), parcalar)
+    # ogrenci_sabit: öğrenci yalnızca kendi verisini görebilir (model başka numara yazsa da)
+    k = cevapla(istek.model, istek.soru, istek.ogrenci_id.upper(), parcalar, ogrenci_sabit=True)
+    cevap, cevap_uyarisi = cevap_sadelestir(k["cevap"])
     return {
-        "cevap": cevap_sadelestir(k["cevap"]),
+        "cevap": cevap,
+        "cevap_uyarisi": cevap_uyarisi,
         "ham_cevap": k["cevap"],
         "model": MODELLER[istek.model],
         "arac": k["arac"], "parametreler": k["parametreler"], "arac_sonucu": k["arac_sonucu"],
         # Araç gerçekten çalıştı mı? (ör. Gemma'nın uydurduğu "mezun_kontrol" gibi adlar çalışmaz)
         "arac_basarili": isinstance(k["arac_sonucu"], dict) and "hata" not in k["arac_sonucu"]
                          and k["arac"] not in (None, "yok", "none", "null"),
+        "duzeltilen_ogrenci_id": k.get("duzeltilen_ogrenci_id"),
         "ilgili_maddeler": [{"belge": p["belge_adi"], "madde": p["madde"], "baslik": p["baslik"],
                              "metin": p["metin"]} for p in parcalar],
         "sure_sn": k["sure_toplam_sn"],

@@ -67,9 +67,31 @@ def test_hatali_transkript_reddedilir():
 def test_cevap_sadelestir():
     from api.main import cevap_sadelestir
     ham = "Hayır, mezun olamazsınız, çünkü BSM488 eksik.\n\n# Mezuniyet Kontrolü\n\n**Madde 29**\nTekrar."
-    assert cevap_sadelestir(ham) == "Hayır, mezun olamazsınız, çünkü BSM488 eksik."
-    assert cevap_sadelestir("Evet.\n\nİkinci paragraf.") == "Evet.\n\nİkinci paragraf."
-    assert cevap_sadelestir("# Başlık\nMetin") == "# Başlık\nMetin"
+    assert cevap_sadelestir(ham) == ("Hayır, mezun olamazsınız, çünkü BSM488 eksik.", None)
+    assert cevap_sadelestir("Evet.\n\nİkinci paragraf.") == ("Evet.\n\nİkinci paragraf.", None)
+    # Baştaki başlık atılır, kalın yazılı liste korunur (eskiden yanlışlıkla siliniyordu)
+    ham = "# Başarısız Dersler\n\n**BSM488** Bitirme Projesi II (FF)\n**MAT195** Matematik I (DD)"
+    assert cevap_sadelestir(ham) == ("**BSM488** Bitirme Projesi II (FF)\n**MAT195** Matematik I (DD)", None)
+    assert cevap_sadelestir("# Başlık\nMetin") == ("Metin", None)
+    # Yalnızca JSON'dan oluşan cevap: açıklayıcı uyarı
+    metin, uyari = cevap_sadelestir('```json\n{\n "hata": "Bilinmeyen araç: mezun_kontrol"\n}\n```')
+    assert metin == "" and "JSON" in uyari
+    # Metne karışmış JSON ayıklanır, metin kalır
+    metin, uyari = cevap_sadelestir('{\n "hata": "Bilinmeyen araç"\n}\n\nBu cevap bir hata durumunu gösteriyor.')
+    assert metin == "Bu cevap bir hata durumunu gösteriyor." and "JSON" in uyari
+
+
+def test_sor_ogrenci_numarasi_sabitlenir(monkeypatch):
+    """Model başka öğrencinin numarasını yazsa da araç oturumdaki öğrenci için çalışır (gizlilik)."""
+    import src.agent.ajan as ajan
+    import src.rag.indeks as indeks
+    cevaplar = iter(['{"arac": "gno_hesapla", "parametreler": {"ogrenci_id": "S000"}}',
+                     "Genel not ortalamanız 3,16."])
+    monkeypatch.setattr(ajan, "_sohbet", lambda *a, **k: (next(cevaplar), {"sure_sn": 0.1}))
+    monkeypatch.setattr(indeks, "ara", lambda soru, k: [])
+    r = istemci.post("/sor", json={"ogrenci_id": "S028", "soru": "GANO?", "model": "lfm3:1.7b"}).json()
+    assert r["parametreler"]["ogrenci_id"] == "S028" and r["duzeltilen_ogrenci_id"] == "S000"
+    assert r["arac_sonucu"]["ortalama"] == 3.16 and r["arac_basarili"]
 
 
 def test_mufredat_listesi():

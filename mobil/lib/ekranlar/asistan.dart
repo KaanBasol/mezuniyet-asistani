@@ -236,7 +236,17 @@ class _Balon extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(duzMetin(m['cevap'] ?? ''), style: const TextStyle(height: 1.4)),
+          if ((m['cevap'] ?? '').toString().isNotEmpty)
+            Text(duzMetin(m['cevap']), style: const TextStyle(height: 1.4)),
+          if (m['cevap_uyarisi'] != null)
+            _UyariSatiri(metin: '${m['cevap_uyarisi']}', ikon: Icons.data_object, renk: Renk.basarisiz),
+          if (m['duzeltilen_ogrenci_id'] != null)
+            _UyariSatiri(
+              metin: 'Model aracı başka bir öğrenci numarasıyla (${m['duzeltilen_ogrenci_id']}) çağırdı; '
+                  'gizlilik için ${m['parametreler']?['ogrenci_id'] ?? 'sizin'} numaranızla düzeltildi.',
+              ikon: Icons.shield_outlined,
+              renk: Renk.kosullu,
+            ),
           const SizedBox(height: 10),
           Wrap(spacing: 6, runSpacing: 6, children: [
             Etiket('${m['model']}', renk: Renk.ana, ikon: Icons.memory),
@@ -287,4 +297,24 @@ class _Balon extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Cevabın altında küçük renkli açıklama satırı (biçim hatası, gizlilik düzeltmesi vb.)
+class _UyariSatiri extends StatelessWidget {
+  const _UyariSatiri({required this.metin, required this.ikon, required this.renk});
+  final String metin;
+  final IconData ikon;
+  final Color renk;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        margin: const EdgeInsets.only(top: 8),
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(color: renk.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(10)),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(ikon, size: 18, color: renk),
+          const SizedBox(width: 8),
+          Expanded(child: Text(metin, style: TextStyle(fontSize: 13, color: renk.withValues(alpha: 0.9)))),
+        ]),
+      );
 }

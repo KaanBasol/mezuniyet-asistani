@@ -62,7 +62,10 @@ Modeller [Ollama](https://ollama.com) ile yerelde çalıştırılır.
 - [x] Adım 11 — Türkçe cevap kalitesi: yönerge v2, Türkçe neden cümleleri, ikinci tam deney
 - [x] Adım 12 — Forma uyum: transkriptlerde ders adı/AKTS/başarı durumu, "yanlış kural" hata sınıfı,
       bilgi getirme katkısı ve model nicemleme tabloları, açık erişimli veri kümesi (`data/README.md`)
-- [ ] Adım 13 — Örneklemin elle doğrulanması, bulguların tez/rapor metnine aktarılması (2. dönem)
+- [x] Adım 13 — Uygulama kabul kontrolü: 4 hazır soru × 6 öğrenci × 3 model = 72 cevabın elle
+      değerlendirilmesi (doğruluk, Türkçe, anlaşılırlık) ve bulunan uygulama hatalarının düzeltilmesi
+      ([`experiments/results/uygulama_kontrolu.md`](experiments/results/uygulama_kontrolu.md))
+- [ ] Adım 13b — Deney örnekleminin elle doğrulanması, bulguların tez/rapor metnine aktarılması (2. dönem)
 - [ ] Adım 14 — Android APK, kullanıcı denemesi, makale/rapor yazımı (2. dönem)
 
 Toplam 77 otomatik test: `.\.venv\Scripts\python.exe -m pytest`
@@ -79,7 +82,10 @@ Flutter ile yazıldı; modeller bilgisayardaki sunucuda çalışır, telefon ayn
 | Durum | Mezuniyet kararı ve nedenleri, AKTS halkası, GANO, dönem grafiği, tekrar alınacak dersler |
 | Transkript | Yarıyıllara göre dersler: kod, ad, AKTS, harf notu, başarı durumu |
 | Ders planı | Ders seçimi ve yönetmeliğe uygunluk kontrolü (AKTS sınırı, ön koşul) |
-| Asistan | Küçük dil modeliyle soru-cevap, model seçimi, dayanak yönetmelik maddeleri |
+| Asistan | Her modelin ayrı sohbet sayfası, hazır sorular, dayanak yönetmelik maddeleri, araç ve biçim hatası uyarıları |
+
+Uygulamada model, araç çağrısına başka bir öğrenci numarası yazsa da araç yalnızca seçili öğrenci için
+çalışır (gizlilik önlemi); deneyde bu önlem kapalıdır, böylece modelin parametre hatası ölçülmeye devam eder.
 
 ## Güncel deney sonuçları (cevap yönergesi v2, 450 çalıştırma, 2026-12-12)
 
@@ -99,6 +105,9 @@ Flutter ile yazıldı; modeller bilgisayardaki sunucuda çalışır, telefon ayn
   olduğundan fark güvenilir değildir; hesap araçla yapıldığı için madde metni cevabın doğruluğunu sınırlı
   etkiliyor olabilir. 2. dönemde ayrıntılı incelenecek.
 - Tüm modeller 4-bit (Q4_K_M) GGUF. Ayrıntılar: [`experiments/results/rapor.md`](experiments/results/rapor.md)
+- Uygulamadaki hazır sorularla yapılan elle kontrolde (72 cevap) doğru cevap sayısı: LFM3 14/24,
+  Qwen 9/24, Gemma 2/24. En zor soru GANO; LFM3 dönem ortalamasını genel ortalama sanıyor.
+  Ayrıntı: [`experiments/results/uygulama_kontrolu.md`](experiments/results/uygulama_kontrolu.md)
 
 ## İlk deney sonuçları (yönerge v1, 450 çalıştırma, 2026-12-10, `experiments/results/v1/`)
 
