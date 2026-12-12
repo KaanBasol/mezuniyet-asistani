@@ -12,6 +12,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 
 from src.tools import hesaplama as h
@@ -68,6 +69,12 @@ def _ozet(t: dict, m: dict) -> dict:
         "kalan_akts": mez["kalan_akts"] if mez else m["mezuniyet"]["toplam_akts"],
         "mezun_olabilir": mez["mezun_olabilir"] if mez else False,
     }
+
+
+@app.get("/", include_in_schema=False)
+def ana_sayfa():
+    """Ana adres açıldığında deneme sayfasına yönlendirir."""
+    return RedirectResponse("/docs")
 
 
 @app.get("/saglik")
