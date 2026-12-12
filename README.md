@@ -32,6 +32,7 @@ Deney: 50 senaryo × 3 model × 3 tekrar = 450 çalıştırma
 | `experiments/` | Deney scriptleri ve sonuç CSV'leri |
 | `tests/` | Birim testleri |
 | `api/` | FastAPI sunucusu (Flutter uygulaması buraya bağlanır) |
+| `mobil/` | Flutter mobil uygulama |
 
 ## Kurulum
 
@@ -55,12 +56,51 @@ Modeller [Ollama](https://ollama.com) ile yerelde çalıştırılır.
 - [x] Adım 6 — Ortak JSON araç çağırma biçimli ajan (`src/agent/ajan.py`, `scripts/demo.py`)
 - [x] Adım 7 — 50 senaryo (`scripts/uret_senaryolar.py`), puanlama (`src/deney/puanlama.py`),
       deney (`scripts/deney.py`), analiz (`scripts/analiz.py` → `experiments/results/rapor.md`)
-- [x] Adım 8 — FastAPI sunucusu (`api/main.py`); toplam 73 test
-- [~] Adım 9 — Flutter mobil prototip kaynak kodu (`mobil/`; Flutter SDK kurulunca derlenecek)
-- [x] Adım 10 — İlk tam deney (450 çalıştırma) ve analiz raporu
-- [ ] Adım 11 — Örneklemin elle doğrulanması, bulguların tez/rapor metnine aktarılması
+- [x] Adım 8 — FastAPI sunucusu (`api/main.py`)
+- [x] Adım 9 — Flutter mobil uygulama: 6 ekran, telefondan tarayıcıyla erişim (`mobil/`, `CALISTIRMA.md`)
+- [x] Adım 10 — İlk tam deney (450 çalıştırma) ve analiz raporu (cevap yönergesi v1)
+- [x] Adım 11 — Türkçe cevap kalitesi: yönerge v2, Türkçe neden cümleleri, ikinci tam deney
+- [x] Adım 12 — Forma uyum: transkriptlerde ders adı/AKTS/başarı durumu, "yanlış kural" hata sınıfı,
+      bilgi getirme katkısı ve model nicemleme tabloları, açık erişimli veri kümesi (`data/README.md`)
+- [ ] Adım 13 — Örneklemin elle doğrulanması, bulguların tez/rapor metnine aktarılması (2. dönem)
+- [ ] Adım 14 — Android APK, kullanıcı denemesi, makale/rapor yazımı (2. dönem)
 
-## İlk deney sonuçları (450 çalıştırma, 2026-12-10)
+Toplam 77 otomatik test: `.\.venv\Scripts\python.exe -m pytest`
+
+## Mobil uygulama
+
+Flutter ile yazıldı; modeller bilgisayardaki sunucuda çalışır, telefon aynı Wi-Fi'dan
+`http://<bilgisayar IP>:8000` adresini açar (ayrıntı: [`CALISTIRMA.md`](CALISTIRMA.md)).
+
+| Ekran | İşlev |
+|---|---|
+| Ana sayfa | Sentetik öğrenci listesi, arama, GANO ve AKTS ilerlemesi |
+| Transkript yükle | JSON transkript yükleme ve doğrulama |
+| Durum | Mezuniyet kararı ve nedenleri, AKTS halkası, GANO, dönem grafiği, tekrar alınacak dersler |
+| Transkript | Yarıyıllara göre dersler: kod, ad, AKTS, harf notu, başarı durumu |
+| Ders planı | Ders seçimi ve yönetmeliğe uygunluk kontrolü (AKTS sınırı, ön koşul) |
+| Asistan | Küçük dil modeliyle soru-cevap, model seçimi, dayanak yönetmelik maddeleri |
+
+## Güncel deney sonuçları (cevap yönergesi v2, 450 çalıştırma, 2026-12-12)
+
+| Model | Kural uygulama doğruluğu | Araç çağırma başarısı | İlgili madde gösterme | Ortanca süre | Bellek |
+|---|---|---|---|---|---|
+| LFM3-1.7B | %62,7 | %54,7 | %53,3 | 3,2 sn | 1,2 GB |
+| Qwen2.5-1.5B-Instruct | %49,3 | %42,0 | %4,0 | 3,0 sn | 1,3 GB |
+| Gemma 3 1B IT | %31,3 | %18,7 | %7,3 | 3,9 sn | 0,9 GB |
+
+- Yönerge v2 (karar ve cümle başlangıcı verilir, Türkçe neden cümleleri) kural doğruluğunu üç modelde de
+  artırdı (+8 ile +13 puan); sonuç yorumlama hataları yaklaşık yarıya indi. Araç seçimi değişmedi, çünkü
+  araç adımı yönergesi aynı kaldı. v2 yalnızca geliştirme öğrencisi S000 üzerinde ayarlandı.
+- Gemma'nın baskın hatası yine **yanlış araç** (91/150); Qwen'de **eksik araç çağırma** (50/150).
+- Yalnızca LFM3 cevaplarında düzenli olarak yönetmelik maddesi gösteriyor; 9 cevabında ilgisiz madde
+  gösterildi ("yanlış kural" sınıfı).
+- İlgili madde getirilemeyen senaryolarda doğruluk düşmedi. Bu senaryolar sayıca az (8/50)
+  olduğundan fark güvenilir değildir; hesap araçla yapıldığı için madde metni cevabın doğruluğunu sınırlı
+  etkiliyor olabilir. 2. dönemde ayrıntılı incelenecek.
+- Tüm modeller 4-bit (Q4_K_M) GGUF. Ayrıntılar: [`experiments/results/rapor.md`](experiments/results/rapor.md)
+
+## İlk deney sonuçları (yönerge v1, 450 çalıştırma, 2026-12-10, `experiments/results/v1/`)
 
 | Model | Kural uygulama doğruluğu | Araç çağırma başarısı | Ortanca yanıt süresi | Bellek |
 |---|---|---|---|---|
