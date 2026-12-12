@@ -1,10 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:material_ui/material_ui.dart';
 
 import 'api.dart';
 
 void main() => runApp(const Uygulama());
 
-final api = Api('http://10.0.2.2:8000');
+// Tarayıcıda sunucu aynı bilgisayardadır; Android emülatöründe bilgisayar 10.0.2.2 adresindedir.
+final api = Api(kIsWeb ? 'http://localhost:8000' : 'http://10.0.2.2:8000');
 
 class Uygulama extends StatelessWidget {
   const Uygulama({super.key});
