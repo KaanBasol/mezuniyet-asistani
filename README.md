@@ -5,6 +5,8 @@ Başarımlarının Karşılaştırılması: Ajan Tabanlı Mezuniyet Planlama Asi
 
 Kaan Başol — Karabük Üniversitesi Bilgisayar Mühendisliği (TÜBİTAK 2209-A)
 
+**Birinci dönem ilerleme raporu:** [`ILK_DONEM_RAPORU.md`](ILK_DONEM_RAPORU.md)
+
 ## Sistem nasıl çalışır?
 
 ```
@@ -68,7 +70,7 @@ Modeller [Ollama](https://ollama.com) ile yerelde çalıştırılır.
 - [ ] Adım 13b — Deney örnekleminin elle doğrulanması, bulguların tez/rapor metnine aktarılması (2. dönem)
 - [ ] Adım 14 — Android APK, kullanıcı denemesi, makale/rapor yazımı (2. dönem)
 
-Toplam 77 otomatik test: `.\.venv\Scripts\python.exe -m pytest`
+Toplam 79 otomatik test: `.\.venv\Scripts\python.exe -m pytest`
 
 ## Mobil uygulama
 
