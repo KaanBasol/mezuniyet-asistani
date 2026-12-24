@@ -92,6 +92,27 @@ def test_sor_ogrenci_numarasi_sabitlenir(monkeypatch):
     r = istemci.post("/sor", json={"ogrenci_id": "S028", "soru": "GANO?", "model": "lfm3:1.7b"}).json()
     assert r["parametreler"]["ogrenci_id"] == "S028" and r["duzeltilen_ogrenci_id"] == "S000"
     assert r["arac_sonucu"]["ortalama"] == 3.16 and r["arac_basarili"]
+    assert r["kontrol"] is None  # serbest soruda otomatik kontrol yapılmaz
+    assert r["arac_cikti_ham"].startswith('{"arac"') and r["ayristirma"] == "json"
+
+
+def test_sor_hazir_soruda_cevap_kontrol_edilir(monkeypatch):
+    """Hazır sorularda cevap Python araçlarının doğru sonucuyla karşılaştırılır (karşılaştırma ekranı)."""
+    import src.agent.ajan as ajan
+    import src.rag.indeks as indeks
+    monkeypatch.setattr(indeks, "ara", lambda soru, k: [])
+    for model_cevabi, beklenen_dogru in [("Genel not ortalamanız 3,16.", True),
+                                         ("Genel not ortalamanız 2,85.", False)]:
+        cevaplar = iter(['{"arac": "gno_hesapla", "parametreler": {"ogrenci_id": "S028"}}', model_cevabi])
+        monkeypatch.setattr(ajan, "_sohbet", lambda *a, **k: (next(cevaplar), {"sure_sn": 0.1}))
+        r = istemci.post("/sor", json={"ogrenci_id": "S028", "soru": "Genel not ortalamam kaç?",
+                                       "model": "lfm3:1.7b"}).json()
+        assert r["kontrol"] == {"dogru": beklenen_dogru, "beklenen": "GANO 3.16"}
+
+
+def test_ogrenci_ozeti_basarisiz_ders_sayisi():
+    ozet = {o["ogrenci_id"]: o for o in istemci.get("/ogrenciler").json()}
+    assert ozet["S028"]["basarisiz_ders_sayisi"] == 1 and ozet["S025"]["basarisiz_ders_sayisi"] == 0
 
 
 def test_mufredat_listesi():

@@ -94,6 +94,8 @@ def _ozet(t: dict, m: dict) -> dict:
         "tamamlanan_akts": mez["tamamlanan_akts"] if mez else 0,
         "kalan_akts": mez["kalan_akts"] if mez else m["mezuniyet"]["toplam_akts"],
         "mezun_olabilir": mez["mezun_olabilir"] if mez else False,
+        # Ana sayfadaki özet ve filtreler için
+        "basarisiz_ders_sayisi": len(h.basarisiz_dersler(t, m)["basarisiz_dersler"]) if t["dersler"] else 0,
     }
 
 
@@ -225,13 +227,19 @@ def sor(istek: SoruIstegi):
     """Öğrencinin sorusunu ajan ile cevaplar: RAG + küçük dil modeli + hesaplama aracı."""
     if istek.model not in MODELLER:
         raise HTTPException(422, f"Desteklenmeyen model. Seçenekler: {list(MODELLER)}")
-    _ogrenci(istek.ogrenci_id)
+    t = _ogrenci(istek.ogrenci_id)
     from src.agent.ajan import cevapla
+    from src.deney.cevap_kontrolu import SORU_TURU, dogru_mu
     from src.rag.indeks import ara
     parcalar = ara(istek.soru, 5)
     # ogrenci_sabit: öğrenci yalnızca kendi verisini görebilir (model başka numara yazsa da)
     k = cevapla(istek.model, istek.soru, istek.ogrenci_id.upper(), parcalar, ogrenci_sabit=True)
     cevap, cevap_uyarisi = cevap_sadelestir(k["cevap"])
+    # Hazır sorularda cevap, Python araçlarının doğru sonucuyla otomatik karşılaştırılır (karşılaştırma ekranı)
+    kontrol = None
+    if istek.soru.strip() in SORU_TURU:
+        dogru, beklenen = dogru_mu(SORU_TURU[istek.soru.strip()], cevap, t, mufredat_yukle())
+        kontrol = {"dogru": dogru, "beklenen": beklenen}
     return {
         "cevap": cevap,
         "cevap_uyarisi": cevap_uyarisi,
@@ -242,9 +250,13 @@ def sor(istek: SoruIstegi):
         "arac_basarili": isinstance(k["arac_sonucu"], dict) and "hata" not in k["arac_sonucu"]
                          and k["arac"] not in (None, "yok", "none", "null"),
         "duzeltilen_ogrenci_id": k.get("duzeltilen_ogrenci_id"),
+        # "Nasıl cevapladı?" paneli için ajanın ara adımları
+        "arac_cikti_ham": k["arac_cikti_ham"], "ayristirma": k["ayristirma"],
+        "sure_arac_secimi_sn": k["sure_arac_secimi_sn"],
         "ilgili_maddeler": [{"belge": p["belge_adi"], "madde": p["madde"], "baslik": p["baslik"],
                              "metin": p["metin"]} for p in parcalar],
         "sure_sn": k["sure_toplam_sn"],
+        "kontrol": kontrol,
         "uyari": "Bu cevap araştırma prototipi tarafından üretilmiştir; resmî danışmanlık yerine geçmez.",
     }
 

@@ -27,9 +27,9 @@ Formdaki üç küçük dil modeli (LFM3-1.7B, Qwen2.5-1.5B, Gemma 3 1B) 50 senar
 | 7 | 5 kategoride 50 test senaryosu ve otomatik puanlama hazırlandı. Hata sınıfları: yanlış araç, eksik araç, hatalı parametre, yanlış yorum, yanlış kural. | `data/scenarios/`, `src/deney/` |
 | 8 | Deney çalıştırıldı: 50 senaryo × 3 model × 3 tekrar, iki cevap yönergesi sürümüyle (v1, v2) | `experiments/results/rapor.md` |
 | 9 | FastAPI sunucusu yazıldı | `api/main.py` |
-| 10 | Flutter mobil uygulaması yapıldı, 6 ekran. Telefondan aynı Wi-Fi üzerinden açılıyor. | `mobil/` |
+| 10 | Flutter mobil uygulaması yapıldı, 7 ekran. Telefondan aynı Wi-Fi üzerinden açılıyor. | `mobil/` |
 | 11 | Uygulama kabul kontrolü yapıldı: 72 model cevabı elle değerlendirildi (doğruluk, Türkçe, anlaşılırlık). Bulunan hatalar düzeltildi. | `experiments/results/uygulama_kontrolu.md` |
-| 12 | 79 otomatik test yazıldı, hepsi geçiyor. Açık erişimli veri kümesi açıklaması hazırlandı (CC BY 4.0). | `tests/`, `data/README.md` |
+| 12 | 81 otomatik test yazıldı, hepsi geçiyor. Açık erişimli veri kümesi açıklaması hazırlandı (CC BY 4.0). | `tests/`, `data/README.md` |
 
 ## 3. Deney sonuçları (yönerge v2, 450 çalıştırma)
 
@@ -53,11 +53,12 @@ Tablo ve grafiklerin tamamı: [`experiments/results/rapor.md`](experiments/resul
 
 | Ekran | İşlev |
 |---|---|
-| Ana sayfa | Öğrenci listesi ve arama, GANO ve AKTS ilerlemesi |
+| Ana sayfa | Özet kutucukları, filtreler ve sınıflara göre gruplanmış öğrenci kartları |
 | Durum | Mezuniyet kararı ve gerekçeleri, AKTS halkası, dönem ortalamaları grafiği |
 | Transkript | Yarıyıllara göre dersler ve notlar |
 | Ders planı | Mezuniyet eksiklerine göre ders önerisi. Seçilen planın yönetmeliğe uygunluğu kontrol edilir (AKTS sınırı, ön koşul, açıldığı dönem). |
-| Asistan | Üç modelle ayrı ayrı sohbet: hazır sorular, dayanak yönetmelik maddeleri, araç ve hata etiketleri |
+| Asistan | Üç modelle ayrı ayrı sohbet: hazır sorular, araç ve hata etiketleri, "Nasıl cevapladı?" paneli (bulunan maddeler, modelin araç çağrısı, Python sonucu, cevap) |
+| Karşılaştır | Aynı soru üç modele sorulur; Python'un doğru cevabı üstte, her modelin araç ve sonuç doğruluğu ile süresi yan yana |
 | Transkript yükle | Yeni transkriptin JSON olarak yüklenmesi |
 
 **Gizlilik önlemi:** Uygulamada model başka bir öğrenci numarası yazsa bile araç yalnızca seçili öğrenci için çalışıyor.

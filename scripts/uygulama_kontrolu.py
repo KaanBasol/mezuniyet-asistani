@@ -9,7 +9,6 @@ experiments/results/uygulama_kontrolu.md dosyasına yazılır.
 Çıktı:      experiments/results/uygulama_kontrolu.jsonl
 """
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -20,48 +19,12 @@ sys.path.insert(0, str(KOK / "scripts"))
 from api.main import MODELLER, cevap_sadelestir  # noqa: E402
 from deney import serinlet  # noqa: E402  (ısınma molası: deneyle aynı kurallar)
 from src.agent.ajan import cevapla  # noqa: E402
+from src.deney.cevap_kontrolu import SORULAR, dogru_mu  # noqa: E402
 from src.rag.indeks import ara  # noqa: E402
-from src.tools import hesaplama as h  # noqa: E402
 from src.tools.arac_tanimlari import mufredat_yukle, transkript_yukle  # noqa: E402
 
 CIKTI = KOK / "experiments/results/uygulama_kontrolu.jsonl"
 OGRENCILER = ["S001", "S008", "S014", "S026", "S027", "S028"]  # farklı profiller
-SORULAR = {
-    "mezuniyet": "Mezun olabilir miyim?",
-    "gano": "Genel not ortalamam kaç?",
-    "basarisiz": "Hangi derslerden kaldım?",
-    "kalan_akts": "Mezuniyete kaç AKTS kaldı?",
-}
-OLUMSUZ = re.compile(r"\b(hayır|olamaz|olamıyor|olamayacak|değil|eksik|yok)", re.IGNORECASE)
-
-
-def sayi_var(metin, deger):
-    """3.16 sayısı metinde "3.16" ya da "3,16" olarak, başka bir sayının parçası olmadan geçiyor mu?
-    (ör. 0 aranırken "240" içindeki 0 sayılmaz)"""
-    d = f"{deger:.2f}" if isinstance(deger, float) else str(deger)
-    return any(re.search(rf"(?<![\d.,]){re.escape(x)}(?![\d]|[.,]\d)", metin) for x in {d, d.replace(".", ",")})
-
-
-def dogru_mu(tur, cevap, t, m):
-    """Cevabın araç sonucuyla uyumlu olup olmadığını basit kurallarla denetler (elle inceleme ön adımı)."""
-    if tur == "mezuniyet":
-        mez = h.mezuniyet_kontrol(t, m)["mezun_olabilir"]
-        ilk = re.split(r"(?<=[.!?])\s", cevap.strip(), maxsplit=1)[0]  # karar ilk cümlede
-        hayir = bool(re.search(r"\b(hayır|olamaz|olamıyor)", ilk, re.IGNORECASE))
-        evet = bool(re.search(r"\b(evet|elbette|olabilir)", ilk, re.IGNORECASE)) and not hayir
-        return (evet if mez else hayir), "mezun" if mez else "mezun değil"
-    if tur == "gano":
-        g = h.gno_hesapla(t, m)["ortalama"]
-        return sayi_var(cevap, g), f"GANO {g:.2f}"
-    if tur == "basarisiz":
-        kodlar = [d["kod"] for d in h.basarisiz_dersler(t, m)["basarisiz_dersler"]]
-        if not kodlar:
-            return bool(OLUMSUZ.search(cevap)) and not re.search(r"[A-Z]{3}\d{3}", cevap), "başarısız ders yok"
-        return all(k in cevap for k in kodlar), ", ".join(kodlar)
-    if tur == "kalan_akts":
-        k = h.mezuniyet_kontrol(t, m)["kalan_akts"]
-        return sayi_var(cevap, k), f"{k} AKTS kaldı"
-    raise ValueError(tur)
 
 
 def main():

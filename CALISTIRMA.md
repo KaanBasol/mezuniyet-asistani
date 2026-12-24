@@ -58,12 +58,13 @@ Geliştirirken anında görmek için: `cd mobil` → `flutter run -d chrome` (ka
 ## 5. Uygulamanın ekranları
 | Ekran | Ne gösterir | Arkada ne çalışır |
 |---|---|---|
-| Ana sayfa | 30 sentetik öğrenci, GANO, AKTS çubuğu, arama | Python hesaplama araçları |
+| Ana sayfa | Özet kutucukları, filtreler, sınıflara göre öğrenci kartları (GANO ve AKTS halkası) | Python hesaplama araçları |
 | Transkript yükle | JSON transkript yapıştır / örnek şablon | Kontrol + kayıt (`POST /transkript`) |
 | Durum | Mezuniyet kararı ve nedenleri, AKTS halkası, GANO, dönem grafiği, tekrar alınacak dersler | Python araçları (model yok, kesin sonuç) |
 | Transkript | Yarıyıllara göre dersler, harf notu, AKTS, başarı durumu | — |
 | Ders planı | Ders seç → "Planı kontrol et": AKTS sınırı, ön koşul, üst yarıyıl kuralları | `ders_yuku_kontrol` aracı |
-| Asistan | Soru → küçük dil modeli cevabı; model seçimi; dayanak maddeler (tıklayınca madde metni) | RAG + dil modeli + araç çağırma |
+| Asistan | Soru → küçük dil modeli cevabı; model seçimi; "Nasıl cevapladı?" paneliyle 4 adım | RAG + dil modeli + araç çağırma |
+| Karşılaştır | Aynı soru üç modele; doğru cevap ve her modelin araç/sonuç doğruluğu | Araştırmanın canlı gösterimi |
 
 ## 6. Hocaya gösterilecek dosyalar
 | Dosya | Ne anlatılır |

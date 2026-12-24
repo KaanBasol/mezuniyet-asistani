@@ -3,9 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'asistan.dart';
 import 'ders_plani.dart';
 import 'durum.dart';
+import 'karsilastir.dart';
 import 'transkript.dart';
 
-/// Bir öğrencinin sayfası: alttaki dört sekme (TÜBİTAK formu 2.6'daki ekranlar).
+/// Bir öğrencinin sayfası: alttaki beş sekme (TÜBİTAK formu 2.6'daki ekranlar).
 class OgrenciSayfasi extends StatefulWidget {
   const OgrenciSayfasi({super.key, required this.ogrenciId});
   final String ogrenciId;
@@ -15,7 +16,7 @@ class OgrenciSayfasi extends StatefulWidget {
 
 class _OgrenciSayfasiState extends State<OgrenciSayfasi> {
   int _sekme = 0;
-  static const _basliklar = ['Mezuniyet durumu', 'Transkript', 'Ders planı', 'Asistan'];
+  static const _basliklar = ['Mezuniyet durumu', 'Transkript', 'Ders planı', 'Asistan', 'Model karşılaştırma'];
 
   @override
   Widget build(BuildContext context) {
@@ -24,6 +25,7 @@ class _OgrenciSayfasiState extends State<OgrenciSayfasi> {
       TranskriptSekmesi(ogrenciId: widget.ogrenciId),
       DersPlaniSekmesi(ogrenciId: widget.ogrenciId),
       AsistanSekmesi(ogrenciId: widget.ogrenciId),
+      KarsilastirSekmesi(ogrenciId: widget.ogrenciId),
     ];
     return Scaffold(
       appBar: AppBar(
@@ -45,6 +47,8 @@ class _OgrenciSayfasiState extends State<OgrenciSayfasi> {
               icon: Icon(Icons.edit_calendar_outlined), selectedIcon: Icon(Icons.edit_calendar), label: 'Ders planı'),
           NavigationDestination(
               icon: Icon(Icons.chat_bubble_outline), selectedIcon: Icon(Icons.chat_bubble), label: 'Asistan'),
+          NavigationDestination(
+              icon: Icon(Icons.compare_arrows_outlined), selectedIcon: Icon(Icons.compare_arrows), label: 'Karşılaştır'),
         ],
       ),
     );

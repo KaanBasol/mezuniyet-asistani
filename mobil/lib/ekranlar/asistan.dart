@@ -1,16 +1,24 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../api.dart';
-import '../bilesenler.dart';
 import '../tema.dart';
+import 'cevap_karti.dart';
 
-const _modeller = {'lfm3:1.7b': 'LFM3', 'qwen2.5:1.5b': 'Qwen2.5', 'gemma3:1b': 'Gemma 3'};
-const _oneriler = [
+const modelAdlari = {'lfm3:1.7b': 'LFM3', 'qwen2.5:1.5b': 'Qwen2.5', 'gemma3:1b': 'Gemma 3'};
+const hazirSorular = [
   'Mezun olabilir miyim?',
   'Genel not ortalamam kaç?',
   'Hangi derslerden kaldım?',
   'Mezuniyete kaç AKTS kaldı?',
 ];
+
+/// Hazır soruların doğru cevabı için çağrılması gereken araç (karşılaştırmada "doğru araç" etiketi)
+const beklenenAraclar = {
+  'Mezun olabilir miyim?': 'mezuniyet_kontrol',
+  'Genel not ortalamam kaç?': 'gno_hesapla',
+  'Hangi derslerden kaldım?': 'basarisiz_dersler',
+  'Mezuniyete kaç AKTS kaldı?': 'akts_durumu',
+};
 
 /// Asistan: öğrencinin sorusu ajan (RAG + küçük dil modeli + Python aracı) ile cevaplanır.
 class AsistanSekmesi extends StatefulWidget {
@@ -25,9 +33,9 @@ class _AsistanSekmesiState extends State<AsistanSekmesi> {
   String _model = 'lfm3:1.7b';
 
   // Her modelin kendi sohbet sayfası: geçmişi, bekleme durumu ve kaydırma konumu ayrı tutulur.
-  final _sohbetler = {for (final m in _modeller.keys) m: <Map<String, dynamic>>[]};
+  final _sohbetler = {for (final m in modelAdlari.keys) m: <Map<String, dynamic>>[]};
   final _bekleyen = <String>{};
-  final _kaydiricilar = {for (final m in _modeller.keys) m: ScrollController()};
+  final _kaydiricilar = {for (final m in modelAdlari.keys) m: ScrollController()};
 
   List<Map<String, dynamic>> get _mesajlar => _sohbetler[_model]!;
 
@@ -85,7 +93,7 @@ class _AsistanSekmesiState extends State<AsistanSekmesi> {
               showSelectedIcon: false,
               style: const ButtonStyle(visualDensity: VisualDensity.compact),
               segments: [
-                for (final e in _modeller.entries)
+                for (final e in modelAdlari.entries)
                   ButtonSegment(
                     value: e.key,
                     label: Text(_sekmeAdi(e.key, e.value), style: const TextStyle(fontSize: 12)),
@@ -99,7 +107,7 @@ class _AsistanSekmesiState extends State<AsistanSekmesi> {
       ),
       Expanded(
         child: _mesajlar.isEmpty
-            ? _BosEkran(onSec: _gonder, modelAdi: _modeller[_model]!)
+            ? _BosEkran(onSec: _gonder, modelAdi: modelAdlari[_model]!)
             : ListView(
                 key: PageStorageKey(_model),
                 controller: _kaydiricilar[_model],
@@ -114,7 +122,7 @@ class _AsistanSekmesiState extends State<AsistanSekmesi> {
             const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
             const SizedBox(width: 10),
             Expanded(
-              child: Text('${_modeller[_model]} düşünüyor: yönetmelik aranıyor, hesaplama yapılıyor…',
+              child: Text('${modelAdlari[_model]} düşünüyor: yönetmelik aranıyor, hesaplama yapılıyor…',
                   style: const TextStyle(color: Colors.black54, fontSize: 13)),
             ),
           ]),
@@ -136,7 +144,7 @@ class _AsistanSekmesiState extends State<AsistanSekmesi> {
                   onPressed: bekliyor ? null : () => setState(_mesajlar.clear),
                 ),
               ),
-              for (final o in _oneriler)
+              for (final o in hazirSorular)
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: ActionChip(
@@ -157,7 +165,7 @@ class _AsistanSekmesiState extends State<AsistanSekmesi> {
                 controller: _soru,
                 onSubmitted: (_) => _gonder(),
                 textInputAction: TextInputAction.send,
-                decoration: InputDecoration(hintText: '${_modeller[_model]} modeline sorun…'),
+                decoration: InputDecoration(hintText: '${modelAdlari[_model]} modeline sorun…'),
               ),
             ),
             const SizedBox(width: 8),
@@ -195,7 +203,7 @@ class _BosEkran extends StatelessWidget {
           alignment: WrapAlignment.center,
           spacing: 8,
           runSpacing: 8,
-          children: [for (final o in _oneriler) ActionChip(label: Text(o), onPressed: () => onSec(o))],
+          children: [for (final o in hazirSorular) ActionChip(label: Text(o), onPressed: () => onSec(o))],
         ),
       ]);
 }
@@ -227,92 +235,6 @@ class _Balon extends StatelessWidget {
         child: ListTile(leading: const Icon(Icons.error_outline, color: Renk.basarisiz), title: Text(m['metin'])),
       );
     }
-    final maddeler = (m['ilgili_maddeler'] as List?) ?? [];
-    final arac = m['arac'];
-    return Card(
-      margin: const EdgeInsets.fromLTRB(16, 6, 40, 6),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          if ((m['cevap'] ?? '').toString().isNotEmpty)
-            Text(duzMetin(m['cevap']), style: const TextStyle(height: 1.4)),
-          if (m['cevap_uyarisi'] != null)
-            _UyariSatiri(metin: '${m['cevap_uyarisi']}', ikon: Icons.data_object, renk: Renk.basarisiz),
-          if (m['duzeltilen_ogrenci_id'] != null)
-            _UyariSatiri(
-              metin: 'Model aracı başka bir öğrenci numarasıyla (${m['duzeltilen_ogrenci_id']}) çağırdı; '
-                  'gizlilik için ${m['parametreler']?['ogrenci_id'] ?? 'sizin'} numaranızla düzeltildi.',
-              ikon: Icons.shield_outlined,
-              renk: Renk.kosullu,
-            ),
-          const SizedBox(height: 10),
-          Wrap(spacing: 6, runSpacing: 6, children: [
-            Etiket('${m['model']}', renk: Renk.ana, ikon: Icons.memory),
-            if (arac == null || arac == 'yok')
-              const Etiket('araç çağrılmadı', renk: Renk.kosullu, ikon: Icons.build_outlined)
-            else if (m['arac_basarili'] == false)
-              Etiket('geçersiz araç: $arac', renk: Renk.basarisiz, ikon: Icons.error_outline)
-            else
-              Etiket('$arac', renk: Renk.basarili, ikon: Icons.build_outlined),
-            Etiket('${sayi(m['sure_sn'] as num?, 1)} sn', renk: Colors.blueGrey, ikon: Icons.timer_outlined),
-          ]),
-          Theme(
-            data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-            child: ExpansionTile(
-              tilePadding: EdgeInsets.zero,
-              title: Text('Dayanak yönetmelik maddeleri (${maddeler.length})',
-                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
-              children: [
-                for (final p in maddeler)
-                  ListTile(
-                    dense: true,
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.gavel, size: 18),
-                    title: Text('${p['belge']} · Madde ${p['madde']}'),
-                    subtitle: Text('${p['baslik'] ?? ''}'),
-                    onTap: () => showModalBottomSheet(
-                      context: context,
-                      showDragHandle: true,
-                      isScrollControlled: true,
-                      builder: (_) => DraggableScrollableSheet(
-                        expand: false,
-                        initialChildSize: 0.6,
-                        builder: (_, c) => ListView(controller: c, padding: const EdgeInsets.all(20), children: [
-                          Text('${p['belge']} · Madde ${p['madde']}',
-                              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
-                          const SizedBox(height: 12),
-                          Text('${p['metin']}', style: const TextStyle(height: 1.45)),
-                        ]),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          Text(m['uyari'] ?? '', style: const TextStyle(fontSize: 11, color: Colors.black45)),
-          const SizedBox(height: 8),
-        ]),
-      ),
-    );
+    return CevapKarti(m: m, margin: const EdgeInsets.fromLTRB(16, 6, 40, 6));
   }
-}
-
-/// Cevabın altında küçük renkli açıklama satırı (biçim hatası, gizlilik düzeltmesi vb.)
-class _UyariSatiri extends StatelessWidget {
-  const _UyariSatiri({required this.metin, required this.ikon, required this.renk});
-  final String metin;
-  final IconData ikon;
-  final Color renk;
-
-  @override
-  Widget build(BuildContext context) => Container(
-        margin: const EdgeInsets.only(top: 8),
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(color: renk.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(10)),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(ikon, size: 18, color: renk),
-          const SizedBox(width: 8),
-          Expanded(child: Text(metin, style: TextStyle(fontSize: 13, color: renk.withValues(alpha: 0.9)))),
-        ]),
-      );
 }
