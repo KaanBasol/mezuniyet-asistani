@@ -51,7 +51,10 @@ def _modelleri_isit() -> None:
 
 @app.on_event("startup")
 def _baslangic() -> None:
+    import os
     import threading
+    if os.environ.get("MODEL_ISITMA", "1") == "0":  # ör. yalnızca ekranları denerken modeller yüklenmesin
+        return
     threading.Thread(target=_modelleri_isit, daemon=True).start()
 
 

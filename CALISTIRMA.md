@@ -65,6 +65,8 @@ Geliştirirken anında görmek için: `cd mobil` → `flutter run -d chrome` (ka
 | Ders planı | Ders seç → "Planı kontrol et": AKTS sınırı, ön koşul, üst yarıyıl kuralları | `ders_yuku_kontrol` aracı |
 | Asistan | Soru → küçük dil modeli cevabı; model seçimi; "Nasıl cevapladı?" paneliyle 4 adım | RAG + dil modeli + araç çağırma |
 | Karşılaştır | Aynı soru üç modele; doğru cevap ve her modelin araç/sonuç doğruluğu | Araştırmanın canlı gösterimi |
+| Araştırma sonuçları (ana sayfadaki kart) | 450 çalıştırmalık deneyin grafikleri ve uygulama testi | Deney sonuçları |
+| Yeni öğrenci (sağ alttaki düğme) | Tek dokunuşla hazır örnek öğrenci ekleme | Transkript yükleme |
 
 ## 6. Hocaya gösterilecek dosyalar
 | Dosya | Ne anlatılır |

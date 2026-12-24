@@ -59,7 +59,7 @@ Modeller [Ollama](https://ollama.com) ile yerelde çalıştırılır.
 - [x] Adım 7 — 50 senaryo (`scripts/uret_senaryolar.py`), puanlama (`src/deney/puanlama.py`),
       deney (`scripts/deney.py`), analiz (`scripts/analiz.py` → `experiments/results/rapor.md`)
 - [x] Adım 8 — FastAPI sunucusu (`api/main.py`)
-- [x] Adım 9 — Flutter mobil uygulama: 7 ekran, telefondan tarayıcıyla erişim (`mobil/`, `CALISTIRMA.md`)
+- [x] Adım 9 — Flutter mobil uygulama: 8 ekran, telefondan tarayıcıyla erişim (`mobil/`, `CALISTIRMA.md`)
 - [x] Adım 10 — İlk tam deney (450 çalıştırma) ve analiz raporu (cevap yönergesi v1)
 - [x] Adım 11 — Türkçe cevap kalitesi: yönerge v2, Türkçe neden cümleleri, ikinci tam deney
 - [x] Adım 12 — Forma uyum: transkriptlerde ders adı/AKTS/başarı durumu, "yanlış kural" hata sınıfı,
@@ -67,10 +67,12 @@ Modeller [Ollama](https://ollama.com) ile yerelde çalıştırılır.
 - [x] Adım 13 — Uygulama kabul kontrolü: 4 hazır soru × 6 öğrenci × 3 model = 72 cevabın elle
       değerlendirilmesi (doğruluk, Türkçe, anlaşılırlık) ve bulunan uygulama hatalarının düzeltilmesi
       ([`experiments/results/uygulama_kontrolu.md`](experiments/results/uygulama_kontrolu.md))
+- [x] Adım 13a — Uygulama yönergesi v3 (yalnızca uygulamada; deney v2 olarak kalır): 72 soruluk kontrolde
+      LFM3 14→21, Qwen 10→20, Gemma 2→14 doğru (/24). Araştırma sonuçları ekranı, hazır örnek öğrenciler
 - [ ] Adım 13b — Deney örnekleminin elle doğrulanması, bulguların tez/rapor metnine aktarılması (2. dönem)
 - [ ] Adım 14 — Android APK, kullanıcı denemesi, makale/rapor yazımı (2. dönem)
 
-Toplam 81 otomatik test: `.\.venv\Scripts\python.exe -m pytest`
+Toplam 91 otomatik test: `.\.venv\Scripts\python.exe -m pytest`
 
 ## Mobil uygulama
 
@@ -85,6 +87,8 @@ Flutter ile yazıldı; modeller bilgisayardaki sunucuda çalışır, telefon ayn
 | Transkript | Yarıyıllara göre dersler: kod, ad, AKTS, harf notu, başarı durumu |
 | Ders planı | Ders seçimi ve yönetmeliğe uygunluk kontrolü (AKTS sınırı, ön koşul) |
 | Asistan | Her modelin ayrı sohbet sayfası, hazır sorular, araç ve biçim hatası uyarıları, "Nasıl cevapladı?" paneli (bulunan maddeler → modelin araç çağrısı → Python sonucu → cevap) |
+| Araştırma sonuçları | Deneyin grafikleri: genel karşılaştırma, kategoriler, hata türleri, örnek senaryolar, uygulama testi (v2/v3) |
+| Yeni öğrenci | Tek dokunuşla 5 hazır örnek öğrenci ya da JSON transkript yükleme |
 | Karşılaştır | Aynı soru üç modele sırayla sorulur; Python'un doğru cevabı üstte, her model için "Araç" ve "Sonuç" doğru/yanlış işareti ve süre |
 
 Uygulamada model, araç çağrısına başka bir öğrenci numarası yazsa da araç yalnızca seçili öğrenci için
