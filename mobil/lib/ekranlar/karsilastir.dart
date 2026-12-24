@@ -252,7 +252,7 @@ class _Skorlar extends StatelessWidget {
     }
     final kontrol = c['kontrol'] as Map?;
     final aracDogru = beklenen != null
-        ? c['arac'] == beklenen && c['arac_basarili'] != false
+        ? c['arac'] == beklenen && c['arac_basarili'] != false && c['duzeltilen_arac'] == null
         : c['arac_basarili'] != false && c['arac'] != null && c['arac'] != 'yok';
     return SizedBox(
       height: 52,

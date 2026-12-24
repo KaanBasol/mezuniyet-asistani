@@ -13,7 +13,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import RedirectResponse
+from fastapi.responses import RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -167,6 +167,21 @@ def ders_plani(ogrenci_id: str, plan: DersPlani):
         raise HTTPException(422, str(e))
 
 
+@app.get("/ornek-transkriptler")
+def ornek_transkriptler():
+    """Transkript yükleme ekranındaki hazır sentetik öğrenciler (tek dokunuşla yeni öğrenci eklemek için)."""
+    from src.veri.ornek_senaryolar import ornek_senaryolar
+    m = mufredat_yukle()
+    sonuc = []
+    for s in ornek_senaryolar(m):
+        t = {"tamamlanan_yariyil": s["tamamlanan_yariyil"],
+             "dersler": [ders_satiri_zenginlestir(d, m) for d in s["dersler"]]}
+        mez = h.mezuniyet_kontrol(t, m)
+        sonuc.append({**s, "ders_sayisi": len(s["dersler"]), "gano": mez["gano"],
+                      "tamamlanan_akts": mez["tamamlanan_akts"], "mezun_olabilir": mez["mezun_olabilir"]})
+    return sonuc
+
+
 @app.post("/transkript", status_code=201)
 def transkript_yukle_uc(veri: TranskriptYukleme):
     """Sentetik bir transkript yükler; Y001, Y002... numarası verilir. Gerçek kişisel veri yüklenmemelidir."""
@@ -222,6 +237,13 @@ def cevap_sadelestir(cevap: str) -> tuple[str, str | None]:
     return (sonuc or cevap.strip()), None
 
 
+@app.get("/sonuclar")
+def sonuclar():
+    """Uygulamadaki "Araştırma sonuçları" sayfası: deney ve uygulama kontrolü özetleri (rapor.md ile aynı sayılar)."""
+    from src.deney.sonuc_ozeti import ozet
+    return ozet()
+
+
 @app.post("/sor")
 def sor(istek: SoruIstegi):
     """Öğrencinin sorusunu ajan ile cevaplar: RAG + küçük dil modeli + hesaplama aracı."""
@@ -233,7 +255,8 @@ def sor(istek: SoruIstegi):
     from src.rag.indeks import ara
     parcalar = ara(istek.soru, 5)
     # ogrenci_sabit: öğrenci yalnızca kendi verisini görebilir (model başka numara yazsa da)
-    k = cevapla(istek.model, istek.soru, istek.ogrenci_id.upper(), parcalar, ogrenci_sabit=True)
+    # Uygulama yönerge v3 kullanır (deney sonuçları v2 iledir; bkz. src/agent/ajan.py)
+    k = cevapla(istek.model, istek.soru, istek.ogrenci_id.upper(), parcalar, ogrenci_sabit=True, yonerge="v3")
     cevap, cevap_uyarisi = cevap_sadelestir(k["cevap"])
     # Hazır sorularda cevap, Python araçlarının doğru sonucuyla otomatik karşılaştırılır (karşılaştırma ekranı)
     kontrol = None
@@ -250,6 +273,7 @@ def sor(istek: SoruIstegi):
         "arac_basarili": isinstance(k["arac_sonucu"], dict) and "hata" not in k["arac_sonucu"]
                          and k["arac"] not in (None, "yok", "none", "null"),
         "duzeltilen_ogrenci_id": k.get("duzeltilen_ogrenci_id"),
+        "duzeltilen_arac": k.get("duzeltilen_arac"), "yonerge": k["yonerge"], "yeniden_denemeler": k.get("yeniden_denemeler", []),
         # "Nasıl cevapladı?" paneli için ajanın ara adımları
         "arac_cikti_ham": k["arac_cikti_ham"], "ayristirma": k["ayristirma"],
         "sure_arac_secimi_sn": k["sure_arac_secimi_sn"],
@@ -263,5 +287,32 @@ def sor(istek: SoruIstegi):
 
 # Derlenmiş Flutter web uygulaması (mobil/build/web) aynı adresten sunulur: telefon tarayıcısı
 # http://<bilgisayar IP>:8000 adresini açınca uygulama gelir. API uçları bundan önce tanımlanmıştır.
+#
+# Telefonda eski sürümün kalmaması için:
+# * Uygulama dosyaları "önce sunucuya sor" (no-cache) başlığıyla gönderilir.
+# * Eski derlemelerin kaydettiği Flutter service worker'ı yerine, önbelleği silip kendini kaldıran
+#   küçük bir betik sunulur (tarayıcı service worker'ı güncellerken bunu alır ve eski sürüm temizlenir).
+SW_TEMIZLEYICI = """self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (e) => e.waitUntil((async () => {
+  for (const k of await caches.keys()) await caches.delete(k);
+  await self.registration.unregister();
+  for (const c of await self.clients.matchAll({type: 'window'})) c.navigate(c.url);
+})()));
+"""
+
+
+@app.get("/app/flutter_service_worker.js", include_in_schema=False)
+def service_worker_temizleyici():
+    return Response(SW_TEMIZLEYICI, media_type="application/javascript", headers={"Cache-Control": "no-store"})
+
+
+@app.middleware("http")
+async def uygulama_onbellegi(istek, sonraki):
+    yanit = await sonraki(istek)
+    if istek.url.path.startswith("/app") and "cache-control" not in yanit.headers:
+        yanit.headers["Cache-Control"] = "no-cache"
+    return yanit
+
+
 if WEB_UYGULAMA.exists():
     app.mount("/app", StaticFiles(directory=WEB_UYGULAMA, html=True), name="uygulama")

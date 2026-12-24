@@ -96,3 +96,35 @@ genel bilgi veren cevap "doğru" sayıldı (Qwen, S001); (2) ilk sürümde "0 AK
    sorusu olarak: küçük modellerde hata düzeltme döngüsünün katkısı).
 3. **Türkçe kalite ölçütü:** "siz" hitabı, yazım hataları ve anlamsız cümleler için elle puanlama
    yönergesi hazırlanıp örneklem üzerinde iki değerlendiriciyle uygulanmalı.
+
+## 6. Uygulama yönergesi v3 (2026-12-24)
+
+Bu kontrolde görülen hatalar için yalnızca **mobil uygulamada** kullanılan bir yönerge sürümü (v3) yazıldı
+(`src/agent/ajan.py`, `yonerge="v3"`). Deney sonuçları v2 ile alındığı için deney kodu v2'de kaldı; v2 metinleri
+değiştirilmedi.
+
+v3'teki değişiklikler:
+- Araç listesinde parametre açıklamaları da verilir (LFM3 GANO sorusunda `yariyil` yazıyordu).
+- Soru türü → araç eşleştirmesi yazılır (Qwen/Gemma yanlış veya uydurma araç seçiyordu).
+- Örnekte S000 yerine öğrencinin kendi numarası kullanılır (Qwen örneği kopyalıyordu).
+- Her araç için ilk cümle Python sonucundan hazırlanır; mezun olabilen öğrenciye gerekçe de verilir
+  (gerekçe listesi boş olduğunda LFM3 yönerge metnini kopyalıyordu).
+- Uygulama önlemleri (ekranda gösterilir): "yok" anlamında yazılan `false/null/0` parametreler atılır; araç
+  çağrısı okunamazsa ya da cevap JSON olarak gelirse bir kez daha istenir; listede olmayan ama çok benzeyen
+  araç adı en yakın geçerli araca çevrilir.
+
+Aynı 72 soru v3 ile yeniden soruldu (`scripts/uygulama_kontrolu.py v3` → `uygulama_kontrolu_v3.jsonl`).
+Otomatik kontrol, doğru cevap sayısı / 24:
+
+| Model | v2 | v3 | Mezuniyet | GANO | Kaldığı dersler | Kalan AKTS |
+|---|---|---|---|---|---|---|
+| LFM3-1.7B | 14 | **21** | 6/6 | 6/6 | 3/6 | 6/6 |
+| Qwen2.5-1.5B | 10 | **20** | 6/6 | 6/6 | 2/6 | 6/6 |
+| Gemma-3-1B | 2 | **14** | 4/6 | 6/6 | 4/6 | 0/6 |
+
+- GANO sorusu üç modelde de 6/6 (v2'de 0, 2 ve 0).
+- 72 cevabın 10'unda bir adım ikinci kez istendi (6 araç adımı, 4 cevap adımı); araç adı düzeltmesi gerekmedi.
+- Kalan hatalar: başarısız dersi olmayan öğrencide LFM3 ve Qwen doğru ilk cümleden sonra çelişkili ek cümleler
+  yazıyor; Gemma "Kalan AKTS" sorusunda `akts_durumu` yerine `mezuniyet_kontrol` seçiyor (6/6) ve iki cevabı
+  JSON olarak veriyor.
+- Bu sayılar otomatik kontrolle elde edildi; v2 için yapılan elle değerlendirme v3 için 2. dönemde yapılacak.

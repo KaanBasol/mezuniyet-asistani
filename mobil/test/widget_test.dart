@@ -8,6 +8,6 @@ void main() {
   testWidgets('Ana ekran açılır', (WidgetTester tester) async {
     await tester.pumpWidget(const Uygulama());
     expect(find.text('Mezuniyet Asistanı'), findsOneWidget);
-    expect(find.text('Transkript yükle'), findsOneWidget);
+    expect(find.text('Yeni öğrenci'), findsOneWidget);
   });
 }

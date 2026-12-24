@@ -27,6 +27,20 @@ class CevapKarti extends StatelessWidget {
           if (cevap.isNotEmpty) Text(duzMetin(cevap), style: const TextStyle(height: 1.4)),
           if (m['cevap_uyarisi'] != null)
             UyariSatiri(metin: '${m['cevap_uyarisi']}', ikon: Icons.data_object, renk: Renk.basarisiz),
+          if (((m['yeniden_denemeler'] as List?) ?? []).isNotEmpty)
+            UyariSatiri(
+              metin: 'Model ilk denemede ${((m['yeniden_denemeler'] as List).contains('arac_adimi')) ? 'araç çağrısını doğru biçimde yazamadı' : 'düz metin yerine JSON yazdı'}; '
+                  'bir kez daha istendi.',
+              ikon: Icons.replay,
+              renk: Colors.blueGrey,
+            ),
+          if (m['duzeltilen_arac'] != null)
+            UyariSatiri(
+              metin: 'Model listede olmayan "${m['duzeltilen_arac']}" aracını yazdı; en yakın geçerli araç '
+                  '(${m['arac']}) kullanıldı.',
+              ikon: Icons.build_circle_outlined,
+              renk: Renk.kosullu,
+            ),
           if (m['duzeltilen_ogrenci_id'] != null)
             UyariSatiri(
               metin: 'Model aracı başka bir öğrenci numarasıyla (${m['duzeltilen_ogrenci_id']}) çağırdı; '
@@ -44,7 +58,7 @@ class CevapKarti extends StatelessWidget {
             else
               Etiket('$arac', renk: Renk.basarili, ikon: Icons.build_outlined),
             if (beklenenArac != null)
-              arac == beklenenArac && m['arac_basarili'] != false
+              arac == beklenenArac && m['arac_basarili'] != false && m['duzeltilen_arac'] == null
                   ? const Etiket('doğru araç', renk: Renk.basarili, ikon: Icons.check_circle_outline)
                   : const Etiket('yanlış araç', renk: Renk.basarisiz, ikon: Icons.cancel_outlined),
             if (beklenenArac != null && m['kontrol'] != null)
@@ -123,6 +137,8 @@ class NasilCevapladi extends StatelessWidget {
             aciklama: [
               if (ayristirma != null) 'Modelin çıktısı $ayristirma',
               if (aracSure != null) '${sayi(aracSure, 1)} sn',
+              if (((m['yeniden_denemeler'] as List?) ?? []).contains('arac_adimi')) 'ikinci denemede',
+              if (m['duzeltilen_arac'] != null) 'araç adı düzeltildi: ${m['duzeltilen_arac']} → ${m['arac']}',
             ].join(' · '),
             renk: aracHatali ? Renk.basarisiz : Renk.ana,
             child: _KodKutusu((m['arac_cikti_ham'] ?? '').toString().trim()),
@@ -142,6 +158,7 @@ class NasilCevapladi extends StatelessWidget {
             aciklama: [
               if (toplam != null) 'toplam ${sayi(toplam, 1)} sn',
               if (m['cevap_uyarisi'] != null) 'cevap biçimi düzeltildi',
+              if (((m['yeniden_denemeler'] as List?) ?? []).contains('cevap_adimi')) 'ikinci denemede',
             ].join(' · '),
             renk: Renk.ana,
             son: true,

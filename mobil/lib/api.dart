@@ -60,6 +60,8 @@ class Api {
       await _al('/ogrenciler/$id/basarisiz-dersler') as Map<String, dynamic>;
   Future<List<dynamic>> donemler(String id) async => await _al('/ogrenciler/$id/donemler') as List;
   Future<List<dynamic>> mufredat() async => await _al('/mufredat') as List;
+  Future<Map<String, dynamic>> sonuclar() async => await _al('/sonuclar') as Map<String, dynamic>;
+  Future<List<dynamic>> ornekTranskriptler() async => await _al('/ornek-transkriptler') as List;
 
   Future<Map<String, dynamic>> dersPlani(String id, List<String> kodlar) async =>
       await _gonder('/ogrenciler/$id/ders-plani', {'ders_kodlari': kodlar}) as Map<String, dynamic>;

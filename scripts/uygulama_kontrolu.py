@@ -5,8 +5,8 @@ Cevaplar uygulamanın gösterdiği biçimde (api.main.cevap_sadelestir) kaydedil
 doğru sonucuyla otomatik karşılaştırılır. Türkçe ve anlaşılırlık değerlendirmesi elle yapılır ve
 experiments/results/uygulama_kontrolu.md dosyasına yazılır.
 
-Çalıştırma: .\\.venv\\Scripts\\python.exe scripts\\uygulama_kontrolu.py
-Çıktı:      experiments/results/uygulama_kontrolu.jsonl
+Çalıştırma: .\\.venv\\Scripts\\python.exe scripts\\uygulama_kontrolu.py [v2|v3]
+Çıktı:      experiments/results/uygulama_kontrolu.jsonl (v2), uygulama_kontrolu_v3.jsonl (v3)
 """
 import json
 import sys
@@ -23,7 +23,9 @@ from src.deney.cevap_kontrolu import SORULAR, dogru_mu  # noqa: E402
 from src.rag.indeks import ara  # noqa: E402
 from src.tools.arac_tanimlari import mufredat_yukle, transkript_yukle  # noqa: E402
 
-CIKTI = KOK / "experiments/results/uygulama_kontrolu.jsonl"
+YONERGE = sys.argv[1] if len(sys.argv) > 1 else "v2"
+CIKTI = KOK / ("experiments/results/uygulama_kontrolu.jsonl" if YONERGE == "v2"
+               else f"experiments/results/uygulama_kontrolu_{YONERGE}.jsonl")
 OGRENCILER = ["S001", "S008", "S014", "S026", "S027", "S028"]  # farklı profiller
 
 
@@ -41,13 +43,15 @@ def main():
                     if (model, oid, tur) in yapilan:
                         continue
                     parcalar = ara(soru, 5)
-                    k = cevapla(model, soru, oid, parcalar, ogrenci_sabit=True)  # uygulamadaki gibi
+                    k = cevapla(model, soru, oid, parcalar, ogrenci_sabit=True, yonerge=YONERGE)  # uygulamadaki gibi
                     cevap, cevap_uyarisi = cevap_sadelestir(k["cevap"])
                     dogru, beklenen = dogru_mu(tur, cevap, t, m)
                     kayit = {"model": model, "ogrenci_id": oid, "soru_turu": tur, "soru": soru,
                              "arac": k["arac"], "parametreler": k["parametreler"],
                              "arac_hatasi": isinstance(k["arac_sonucu"], dict) and "hata" in k["arac_sonucu"],
-                             "duzeltilen_ogrenci_id": k["duzeltilen_ogrenci_id"],
+                             "duzeltilen_ogrenci_id": k["duzeltilen_ogrenci_id"], "duzeltilen_arac": k.get("duzeltilen_arac"),
+                             "yeniden_denemeler": k.get("yeniden_denemeler", []),
+                             "yonerge": YONERGE,
                              "beklenen": beklenen, "otomatik_dogru": dogru, "cevap": cevap,
                              "cevap_uyarisi": cevap_uyarisi, "ham_cevap": k["cevap"],
                              "sure_sn": round(k["sure_toplam_sn"], 2)}

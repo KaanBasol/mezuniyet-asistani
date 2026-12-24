@@ -4,6 +4,7 @@ import '../api.dart';
 import '../bilesenler.dart';
 import '../tema.dart';
 import 'ogrenci_sayfasi.dart';
+import 'sonuclar.dart';
 import 'transkript_yukle.dart';
 
 /// Ana sayfa: özet istatistikler, filtreler ve sınıflara göre gruplanmış sentetik öğrenci listesi.
@@ -74,8 +75,8 @@ class _AnaSayfaState extends State<AnaSayfa> {
   Widget build(BuildContext context) => Scaffold(
         floatingActionButton: FloatingActionButton.extended(
           onPressed: _yukle,
-          icon: const Icon(Icons.upload_file),
-          label: const Text('Transkript yükle'),
+          icon: const Icon(Icons.person_add_alt_1),
+          label: const Text('Yeni öğrenci'),
         ),
         body: FutureBuilder<List<dynamic>>(
           future: _liste,
@@ -244,6 +245,35 @@ class _Ust extends StatelessWidget {
                 _Kutucuk(deger: sentetik.isEmpty ? '–' : '$kalan', ad: 'Kalan\ndersi var', ikon: Icons.replay),
                 _Kutucuk(deger: sayi(ortGano), ad: 'Ortalama\nGANO', ikon: Icons.insights),
               ]),
+            ),
+            const SizedBox(height: 12),
+            // Araştırma sonuçları sayfası: deneyin grafikleri
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Material(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(16),
+                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SonuclarSayfasi())),
+                  child: const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    child: Row(children: [
+                      Icon(Icons.bar_chart_rounded, color: Renk.ana),
+                      SizedBox(width: 10),
+                      Expanded(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text('Araştırma sonuçları',
+                              style: TextStyle(fontWeight: FontWeight.w800, color: Renk.ana, fontSize: 14.5)),
+                          Text('450 çalıştırmalık model karşılaştırması ve grafikler',
+                              style: TextStyle(fontSize: 12, color: Colors.black54)),
+                        ]),
+                      ),
+                      Icon(Icons.chevron_right, color: Renk.ana),
+                    ]),
+                  ),
+                ),
+              ),
             ),
             const SizedBox(height: 12),
             const Row(children: [

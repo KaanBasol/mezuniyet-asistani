@@ -135,3 +135,32 @@ def test_ana_adres_yonlendirir():
 def test_desteklenmeyen_model():
     r = istemci.post("/sor", json={"ogrenci_id": "S001", "soru": "?", "model": "gpt-4"})
     assert r.status_code == 422
+
+
+def test_eski_service_worker_temizlenir():
+    """Telefonda eski sürüm kalmasın: service worker yerine kendini kaldıran betik sunulur."""
+    r = istemci.get("/app/flutter_service_worker.js")
+    assert r.status_code == 200 and "unregister" in r.text and r.headers["cache-control"] == "no-store"
+
+
+def test_sonuclar_ozeti_raporla_ayni():
+    o = istemci.get("/sonuclar").json()
+    genel = {g["model"]: g for g in o["deney"]["genel"]}
+    assert o["deney"]["calistirma"] == 450 and o["deney"]["senaryo_sayisi"] == 50
+    assert genel["lfm3:1.7b"]["kural_dogrulugu"] == 62.7 and genel["gemma3:1b"]["arac_basarisi"] == 18.7
+    assert len(o["deney"]["kategoriler"]) == 5 and len(o["deney"]["ornek_senaryolar"]) == 5
+
+
+def test_ornek_transkriptler_yuklenebilir(tmp_path, monkeypatch):
+    """Hazır örnek öğrenciler geçerli ders kodları içerir ve beklenen profilleri verir."""
+    ornekler = {o["id"]: o for o in istemci.get("/ornek-transkriptler").json()}
+    assert set(ornekler) == {"yeni", "matematik", "gano", "son_ders", "mezun"}
+    assert ornekler["mezun"]["mezun_olabilir"] and not ornekler["son_ders"]["mezun_olabilir"]
+    assert ornekler["gano"]["gano"] < 2 and ornekler["yeni"]["gano"] >= 3
+    import api.main as ana
+    monkeypatch.setattr(ana, "TRANSKRIPT_KLASORU", tmp_path)  # yükleme test klasörüne yazılsın
+    o = ornekler["matematik"]
+    r = istemci.post("/transkript", json={"tamamlanan_yariyil": o["tamamlanan_yariyil"], "aciklama": o["baslik"],
+                                          "dersler": [{k: d[k] for k in ("kod", "yariyil", "donem", "harf")}
+                                                      for d in o["dersler"]]})
+    assert r.status_code == 201 and r.json()["ogrenci_id"] == "Y001"
