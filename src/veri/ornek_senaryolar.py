@@ -1,4 +1,4 @@
-"""Uygulamadaki "Transkript yükle" ekranı için hazır örnek öğrenciler (tanıtımda yeni öğrenci eklemek için).
+"""Uygulamadaki "Yeni öğrenci" ekranı için hazır örnek öğrenciler (tanıtımda yeni öğrenci eklemek için).
 
 Her senaryo müfredattaki gerçek ders kodlarından ve sentetik notlardan oluşur; gerçek kişiye ait değildir.
 Son sınıf senaryoları, mezun olabilen sentetik öğrenci S025'in derslerinden türetilir.
