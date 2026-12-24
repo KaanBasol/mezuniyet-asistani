@@ -5,8 +5,6 @@ Başarımlarının Karşılaştırılması: Ajan Tabanlı Mezuniyet Planlama Asi
 
 Kaan Başol — Karabük Üniversitesi Bilgisayar Mühendisliği (TÜBİTAK 2209-A)
 
-**Birinci dönem ilerleme raporu:** [`ILK_DONEM_RAPORU.md`](ILK_DONEM_RAPORU.md)
-
 ## Sistem nasıl çalışır?
 
 ```
@@ -59,7 +57,7 @@ Modeller [Ollama](https://ollama.com) ile yerelde çalıştırılır.
 - [x] Adım 7 — 50 senaryo (`scripts/uret_senaryolar.py`), puanlama (`src/deney/puanlama.py`),
       deney (`scripts/deney.py`), analiz (`scripts/analiz.py` → `experiments/results/rapor.md`)
 - [x] Adım 8 — FastAPI sunucusu (`api/main.py`)
-- [x] Adım 9 — Flutter mobil uygulama: 8 ekran, telefondan tarayıcıyla erişim (`mobil/`, `CALISTIRMA.md`)
+- [x] Adım 9 — Flutter mobil uygulama: 8 ekran, telefondan tarayıcıyla erişim (`mobil/`)
 - [x] Adım 10 — İlk tam deney (450 çalıştırma) ve analiz raporu (cevap yönergesi v1)
 - [x] Adım 11 — Türkçe cevap kalitesi: yönerge v2, Türkçe neden cümleleri, ikinci tam deney
 - [x] Adım 12 — Forma uyum: transkriptlerde ders adı/AKTS/başarı durumu, "yanlış kural" hata sınıfı,
@@ -77,7 +75,8 @@ Toplam 91 otomatik test: `.\.venv\Scripts\python.exe -m pytest`
 ## Mobil uygulama
 
 Flutter ile yazıldı; modeller bilgisayardaki sunucuda çalışır, telefon aynı Wi-Fi'dan
-`http://<bilgisayar IP>:8000` adresini açar (ayrıntı: [`CALISTIRMA.md`](CALISTIRMA.md)).
+`http://<bilgisayar IP>:8000` adresini açar. Sunucu:
+`.\.venv\Scripts\python.exe -m uvicorn api.main:app --host 0.0.0.0 --port 8000`
 
 | Ekran | İşlev |
 |---|---|
