@@ -18,6 +18,7 @@ VS Code'da üst menü **Terminal → New Terminal**. Alttaki terminale:
 .\.venv\Scripts\python.exe -m uvicorn api.main:app --host 0.0.0.0 --port 8000
 ```
 `Uvicorn running on http://0.0.0.0:8000` yazınca hazırdır. **Bu terminali kapatma.**
+Sunucu açılırken üç model arka planda belleğe yüklenir (yaklaşık 30 sn); bundan sonra ilk soru da birkaç saniyede cevaplanır. Modeller 30 dakika kullanılmazsa bellekten çıkar.
 
 - Uygulama: Chrome'da **http://localhost:8000** (mobil uygulama derlenmişse açılır)
 - API deneme sayfası: **http://localhost:8000/docs**

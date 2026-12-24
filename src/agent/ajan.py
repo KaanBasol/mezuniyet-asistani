@@ -148,11 +148,16 @@ def dusunme_destegi(model: str) -> bool:
         return False
 
 
+# Model kullanılmadığında bellekte kalma süresi (Ollama varsayılanı 5 dk). Uzun tutmak, tanıtım sırasında
+# modelin yeniden yüklenmesini (ilk soruda ~30 sn) önler; cevapları etkilemez.
+BELLEKTE_KALMA = "30m"
+
+
 def _sohbet(model: str, sistem: str, soru: str, secenekler: dict | None, maks_belirtec: int) -> tuple[str, dict]:
     t0 = time.perf_counter()
     ek = {"think": False} if dusunme_destegi(model) else {}
     try:
-        r = ollama.chat(model=model, **ek, options={**(secenekler or SECENEKLER), "num_predict": maks_belirtec,
+        r = ollama.chat(model=model, **ek, keep_alive=BELLEKTE_KALMA, options={**(secenekler or SECENEKLER), "num_predict": maks_belirtec,
                                                     "stop": DURDURMA_DIZILERI},
                         messages=[{"role": "system", "content": sistem}, {"role": "user", "content": soru}])
     except ollama.ResponseError as e:

@@ -34,6 +34,27 @@ MODELLER = {"lfm3:1.7b": "LFM3-1.7B", "qwen2.5:1.5b": "Qwen2.5-1.5B-Instruct", "
 VARSAYILAN_MODEL = "lfm3:1.7b"
 
 
+def _modelleri_isit() -> None:
+    """Sunucu açılınca modelleri arka planda belleğe yükler; böylece uygulamada ilk soru beklemez.
+    Ollama kapalıysa ya da model yoksa sessizce geçer (sunucu yine çalışır)."""
+    import ollama
+
+    from src.agent.ajan import BELLEKTE_KALMA, SECENEKLER
+    for model in MODELLER:
+        try:
+            # Bağlam boyutu sohbetteki ile aynı olmalı; farklıysa Ollama modeli ilk soruda yeniden yükler.
+            ollama.generate(model=model, prompt="", keep_alive=BELLEKTE_KALMA,
+                            options={"num_ctx": SECENEKLER["num_ctx"]})
+        except Exception:
+            pass
+
+
+@app.on_event("startup")
+def _baslangic() -> None:
+    import threading
+    threading.Thread(target=_modelleri_isit, daemon=True).start()
+
+
 class SoruIstegi(BaseModel):
     ogrenci_id: str = Field(examples=["S028"])
     soru: str = Field(examples=["Mezun olabilir miyim?"])
